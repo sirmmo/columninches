@@ -99,6 +99,7 @@ writeFileSync(new URL('./legacy-games.json', import.meta.url), `${JSON.stringify
 
 // The relay's prompts, for the state of a game on day 1 and the end of one.
 const P = await import('../../relay/prompts.mjs');
+const { WIRE_SCHEMA, ENDING_SCHEMA } = await import('../../js/schema.js');
 const S = await import('../../relay/server.mjs').catch(() => null);
 const g0 = newGame(bank, { seed: 'prompts' });
 const req = compact(g0, 2);
@@ -106,4 +107,5 @@ const endReq = { ...games[0].summary, seed: games[0].seed, headlines: ['A headli
 writeFileSync(new URL('./legacy-prompts.json', import.meta.url), `${JSON.stringify({
   commit: 'd714b68', wireSystem: P.WIRE_SYSTEM, endingSystem: P.ENDING_SYSTEM, request: req, wireUser: P.wireUser(S ? S.wireRequest(req) : req),
   endingRequest: endReq, endingUser: P.endingUser(S ? S.endingRequest(endReq) : endReq), parsed: !!S,
+  wireSchema: WIRE_SCHEMA, endingSchema: ENDING_SCHEMA,
 }, null, 1)}\n`);
