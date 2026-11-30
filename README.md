@@ -8,16 +8,22 @@ costs a little of the trust that makes the moving possible.
 The owner wants the paper on their line. The government wants less criticism. The readers want the
 truth, mostly. Thirty editions; elections on days 10, 20 and 30.
 
-The stories come from a hand-written archive of 264, or, when the game's relay answers, are written
-for that day's state of the country by a language model.
+The stories come from a hand-written archive of 264, or are written for that day's state of the
+country by a language model: through your own OpenRouter account if you connect it, else through
+the game's relay.
+
+Column Inches is built on [OpenColumns](https://ingmmo.com/opencolumns/), an engine for games about
+editing the news under pressure, where everything is configured and measured
+([sirmmo/opencolumns](https://github.com/sirmmo/opencolumns)). This repository holds what is Column
+Inches' own: its world and its numbers (`game/`), its stories, its newsroom and its look.
 
 Column Inches is inspired by Lucas Pope's [The Republia Times](https://dukope.com/) (2012), the
 short game in which you edit a state newspaper's front page under the government's eye. It is its
 own game, with its own country and rules; what it adds is the news written by a language model for
 the day's state of the country, and an owner and a government whose politics move.
 
-**Play:** https://ingmmo.com/columninches/ (the archive works anywhere; the live wire answers the
-game's own sites).
+**Play:** https://ingmmo.com/columninches/ (the archive works anywhere; live news with your own
+OpenRouter account works anywhere too; the relay answers the game's own sites).
 
 ## Install it
 
@@ -42,7 +48,22 @@ picked up on the next start with a connection.
 
 The save is kept in the browser. *Download the save* (menu or end screen) gives a small JSON file,
 the seed and the log of your choices, which *Options › Load a saved game* replays exactly.
-`?seed=<anything>` starts a given country; `?relay=off` uses only the archive.
+`?seed=<anything>` starts a given country; `?relay=off` leaves the relay out.
+
+## Live news with your own OpenRouter account
+
+*Live news: connect OpenRouter* (title screen, or the newsroom's menu) signs you in to
+[OpenRouter](https://openrouter.ai) in a small window and makes a key for Column Inches, with a
+credit limit of 1 dollar and an expiry of 30 days already filled in (change them there). From
+then on each day's wire is written by the model you pick, from your account: you pay OpenRouter
+directly, and the menu shows about what a day of play costs with each model (from OpenRouter's
+public prices). The key is kept in the tab's memory only, never stored: after a reload, *Reconnect
+OpenRouter* is one click. *Disconnect* forgets it; to cancel it for good, revoke it at
+https://openrouter.ai/settings/keys.
+
+The wire's stamp says where today's stories came from: *live · your OpenRouter*, *live · relay*
+or *archive*. If OpenRouter refuses (no credit, a bad key, too many requests), a short line says
+so and the day's wire comes from the relay or the archive.
 
 ## The politics model
 
@@ -62,7 +83,10 @@ Steadfast (market, order). None is right; each gets fair and unfair coverage in 
 
 **The page.** Slots weigh 1 (lead), 0.6 (each column) and 0.25 (each brief).
 
-**An edition's effects** (all in `js/rules.js`, `RULES`):
+**An edition's effects** (the numbers are in `game/params.toml`; the engine's built-in rules take
+them through `game/game.toml`, and the night, the owner's and the government's reactions,
+elections, crises, sales and world events, is in `game/owner.col`, `game/government.col` and
+`game/world.col`):
 
 - **Circulation.** Each group's readership share moves 40% of the way toward a target:
   `(0.12 + 0.55 × interest + 0.15 × agreement − dullness − missed) × (0.45 + 0.55 × credibility)`.
@@ -119,25 +143,42 @@ Steadfast (market, order). None is right; each gets fair and unfair coverage in 
 
 The rules are pure functions over a JSON state, and all randomness comes from a seeded generator
 kept in the state, so a game replays exactly from its seed and its log; live stories are recorded in
-the log as they arrive. `node tools/balance.mjs` plays a few hundred games with simple strategies
-(straight, the owner's line, the government's, the opposition's...) to tune the numbers.
+the log as they arrive. `npm run simulate` (OpenColumns' simulator) plays many games with simple
+strategies (straight, the owner's line, the government's, the opposition's...) to tune the numbers;
+`npm run simulate -- --set reach_rate=0.5` tries a change without editing anything.
 
-## The bank
+**Two models of Ardesca.** `game/classic.toml` (the default, `model = "classic"` in
+`params.toml`) is the game as released: one country-wide market. `game/regional.toml` makes each
+of the eight regions (Port Selden, Kessick, Hallow Vale, Lisle, Saltreach, the Marrows, Fennick,
+Oldwater) a market of its own, with opinion and moods as GlassBox maps that spread between
+neighbouring regions and unrest that builds where moods sour; try it with
+`npm run simulate -- --set model=regional`.
 
-`data/stories/<topic>.json`: 264 stories, 22 in each of 12 topics (politics, economy, labour,
+## The game folder and the archive
+
+`game/` is an OpenColumns game folder: `game.toml` (the country, its axes, reader groups, regions,
+parties, owners, papers, the front page's slots and flags), `params.toml` (every number), the night
+in `.col` scripts, `country.gbx` (GlassBox rules), and the content. `npm run check` loads it and
+lists what it declares, or every problem with its file and line.
+
+`game/stories/<topic>.json`: 264 stories, 22 in each of 12 topics (politics, economy, labour,
 crime & courts, health, culture, sport, weather, abroad, scandal, human interest, land & sea), with
 1,109 slants. Each has an importance, the facts, the actors, the groups who care and 3-5 slants;
 each slant a headline, a lede, a spin, where it sits on the map (or "with the government") and how
 it treats the government. About a third have conditions: the government's line (a privatisation
 only under a market government), the owner's line, the day, or flags set by events (an election
-campaign, a strike, a censor, a junta, a sale of the paper...). `data/events.json` holds the events,
-`data/report.json` the morning-after lines and `data/endings.json` the endings.
-`node tools/check-bank.mjs` checks it all, as the tests do.
+campaign, a strike, a censor, a junta, a sale of the paper...). `game/events.json` holds the events'
+titles and texts (what they do is in the `.col` scripts), `game/report.json` the morning-after lines
+and `game/endings.json` the endings. The engine checks it all when it loads the game, as the tests do.
 
-## The live wire: the relay
+## The relay
 
-`relay/` is a small Node 22 service (`relay/server.mjs`) that asks a language model, through
-OpenRouter's OpenAI-compatible API (the `openai` package), for the next day's wire and for endings.
+The relay is optional now that players can bring their own key; it is how the game offers live
+news with its own key. It is OpenColumns' relay (`vendor/opencolumns/relay/server.mjs`), run with
+this game folder, a small Node 22 service that asks a language model, through OpenRouter's
+OpenAI-compatible API (the `openai` package), for the next day's wire and for endings. It builds
+the same prompts as the game does with the player's key (from `game/game.toml`'s world and its
+`[relay]` voice), word for word the prompts of the relay before the split.
 
 - `POST /wire` takes a compact state (day, seed, the government and its line, the owner and theirs,
   each group's position and mood, what is happening, recent headlines and events, topics used
@@ -146,15 +187,16 @@ OpenRouter's OpenAI-compatible API (the `openai` package), for the next day's wi
 - `GET /healthz`: the model, whether structured output is on, today's count of model calls.
 
 The game asks for tomorrow's wire in the background while you lay out today's (and again, if an
-election or a coup changed the government overnight). When you move on it waits at most three
-seconds, then uses the archive, silently; the wire's stamp says *live* or *archive*.
+election or a coup changed the government overnight), from your OpenRouter account if connected,
+else from the relay. When you move on it waits at most three seconds, then uses the archive,
+silently; the wire's stamp says which.
 
 **Trust.**
-- The prompts (`relay/prompts.mjs`) keep everything fictional, even-handed, non-defamatory and
+- The prompts (`game/game.toml`'s `[relay]`, built by `vendor/opencolumns/src/prompts.js`) keep everything fictional, even-handed, non-defamatory and
   suitable for a general audience. Answers are requested with a strict JSON schema
   (`response_format: json_schema`, with OpenRouter told to route only to providers that support
   it); if the model refuses that, the relay asks for JSON in the prompt instead.
-- Either way, every answer is parsed and repaired (`js/schema.js`): numbers are clamped, text
+- Either way, every answer is parsed and repaired (the engine's `src/story.js`): numbers are clamped, text
   trimmed, unknown groups, parties and placeholders and real-world names dropped, bad slants and
   stories removed. A wire with fewer than 8 good stories is rejected (502), never passed on. The
   game checks again.
@@ -182,7 +224,7 @@ size `DAILY_CAP`. The same seed and state (rounded) reuse the cached answer.
 
 ```sh
 printf %s 'sk-or-v1-…' | docker secret create openrouter_key -
-sh tools/deploy-relay.sh      # builds relay/Dockerfile, deploys deploy/stack.yml as the stack "columninches"
+sh tools/deploy-relay.sh      # builds relay/Dockerfile (the engine's relay + game/), deploys deploy/stack.yml as the stack "columninches"
 curl https://columninches.fantasymaps.org/healthz
 ```
 
@@ -190,9 +232,10 @@ The key is read from the secret file `/run/secrets/openrouter_key` (or `OPENROUT
 run by hand). Locally, against a mock of the model's API:
 
 ```sh
-node relay/test/mock-upstream.mjs 8831 &
-(cd relay && npm install && PORT=8832 OPENAI_BASE_URL=http://127.0.0.1:8831 OPENROUTER_API_KEY=x node server.mjs) &
+node vendor/opencolumns/relay/test/mock-upstream.mjs 8831 game &
+(cd vendor/opencolumns/relay && npm ci && PORT=8832 GAME_DIR=../../../game OPENAI_BASE_URL=http://127.0.0.1:8831 OPENROUTER_API_KEY=x node server.mjs) &
 python3 -m http.server 8000      # then open http://127.0.0.1:8000/?relay=http://127.0.0.1:8832
+                                 # or, for your own key against the mock: ?openrouter=http://127.0.0.1:8831
 ```
 
 ## Development
@@ -200,27 +243,34 @@ python3 -m http.server 8000      # then open http://127.0.0.1:8000/?relay=http:/
 Plain HTML, CSS and JavaScript modules, no build step.
 
 ```sh
-npm test                       # the rules, the bank, the game's side of the wire (node --test)
-cd relay && npm ci && npm test # the relay against the mock upstream
-node tools/check-bank.mjs      # the bank, with counts
-node tools/balance.mjs 40      # strategies played many times
+npm test                       # the rules, the archive, the wire, and the sixteen recorded games replayed identically
+npm run check                  # the game folder loads and checks
+npm run simulate -- --games 40 # strategies played many times (--set name=value, --strategies, --papers)
+npm ci --prefix vendor/opencolumns/relay && npm run test:relay   # the relay, against a mock of OpenRouter
+sh tools/vendor-opencolumns.sh ../opencolumns                    # copy a newer engine into vendor/
 ```
 
-- `js/rules.js` the rules; `js/world.js` the country; `js/schema.js` the story shape, its checks and
-  repairs, and the JSON schemas the model is given; `js/rng.js` the seeded generator; `js/text.js`
-  placeholders; `js/main.js` the newsroom; `js/map.js` the opinion map; `js/wire.js` the relay
-  client; `js/install.js` the app install; `js/wavedash.js` the Wavedash hook.
+- `game/` the game folder (above); `js/main.js` the newsroom; `js/map.js` the opinion map;
+  `js/install.js` the app install; `js/wavedash.js` the Wavedash hook.
+- `vendor/opencolumns/` the engine, copied by `tools/vendor-opencolumns.sh` from an OpenColumns
+  checkout (its version and commit in `vendor/opencolumns/VERSION`); nothing in it is edited here.
+- `tests/replay.test.mjs` plays the games recorded with the rules before the split
+  (`tests/fixtures/`, made by `tests/fixtures/record-legacy.mjs` at commit d714b68) and checks that
+  every day comes out the same.
 - `tools/wavedash.sh` and `tools/itch.sh` build the Wavedash and itch.io uploads (without `sw.js`;
   the game id for Wavedash is `game_id` in `wavedash.toml` or `WAVEDASH_GAME_ID_COLUMNINCHES`; the
-  itch.io page is `sirmmo/columninches`). The GitHub Actions workflows test, deploy to Pages
-  (stamping `sw.js` with the commit), and upload to Wavedash and itch.io by hand.
+  itch.io page is `sirmmo/columninches`). The GitHub Actions workflows test, deploy to Pages at
+  https://ingmmo.com/columninches/ (stamping `sw.js` with the commit), and upload to Wavedash and
+  itch.io by hand.
 
 ## Credits
 
 Inspired by Lucas Pope's The Republia Times (2012).
 
 Design, code and the archive's stories: Marco Montanari, with Claude (Anthropic). Live stories are
-written by the model configured on the relay.
+written by the model you pick with your OpenRouter account, or the one configured on the relay.
+The engine is [OpenColumns](https://ingmmo.com/opencolumns/) (GPL-3.0-or-later), whose night runs
+on a JavaScript port of [GlassBox](https://crates.io/crates/glassbox).
 
 Fonts, under the SIL Open Font License (texts in `fonts/`): Newsreader by Production Type,
 UnifrakturMaguntia by j. 'mach' wust, Courier Prime by Alan Dague-Greene for Quote-Unquote Apps.
