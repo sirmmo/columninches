@@ -1,16 +1,18 @@
-// The bank: every story's shape, slants and conditions; a JSON-schema check of all of it against
-// the schema the relay gives the model; the events, report lines and endings.
+// The archive (game/): every story's shape, slants and conditions; a JSON-schema check of all of
+// it against the schema the model is given; the events, report lines and endings. The engine
+// checks all of this when it loads the game (tools: node vendor/opencolumns/tools/check.mjs game);
+// these are Column Inches' own expectations on top.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { checkStory, WIRE_SCHEMA, badPlaceholders, realName } from '../js/schema.js';
-import { TOPIC_IDS, FLAG_IDS, GROUP_IDS } from '../js/world.js';
-import { loadBank, storyFiles } from './load.mjs';
+import { game, GAME } from './load.mjs';
+import { storyTools } from '../vendor/opencolumns/src/story.js';
 
-const bank = loadBank();
-const events = JSON.parse(readFileSync(new URL('../data/events.json', import.meta.url), 'utf8'));
-const lines = JSON.parse(readFileSync(new URL('../data/report.json', import.meta.url), 'utf8'));
-const endings = JSON.parse(readFileSync(new URL('../data/endings.json', import.meta.url), 'utf8'));
+const { checkStory, WIRE_SCHEMA, badPlaceholders, realName } = storyTools(game.world);
+const TOPIC_IDS = game.world.topicIds;
+const bank = { stories: game.content.stories };
+const { events, lines, endings } = game.content;
+const storyFiles = () => game.world.content.stories.map((f) => [f.replace(/^stories\/|\.json$/g, ''), `${GAME}${f}`]);
 
 /** A small JSON Schema checker: type, enum, required, properties, additionalProperties, items. */
 function validate(schema, v, path = '$') {
@@ -90,28 +92,29 @@ test('conditions can be met, and every flag the events set has stories', () => {
   assert.ok(evergreen > 0.6, `${evergreen}`);
 });
 
-test('events: every one the rules raise has text; world events are well formed', () => {
-  const raised = ['owner-warning', 'owner-final', 'owner-relents', 'owner-bonus', 'fired', 'fired-hired', 'ministry-call',
-    'ministry-warning', 'ministry-fine', 'censor-arrives', 'censor-leaves', 'presses-stopped', 'campaign', 'election-same',
-    'election-change', 'coalition-crisis', 'coalition-collapse', 'coalition-mended', 'reshuffle', 'decree', 'decree-ends',
-    'coup', 'sold', 'rival-offer', 'offer-accepted', 'offer-declined', 'broke'];
+test('events: every one the scripts raise has text; world events are well formed', () => {
+  const raised = new Set();
+  for (const b of [...game.script.events, ...game.script.decisions]) for (const x of b.effects) if (x.id) raised.add(x.id);
+  for (const id of ['offer-accepted', 'offer-declined']) raised.add(id);   // shown by the game itself
   for (const id of raised) {
-    const e = events.system[id];
+    const e = events.system[id] || events.world.find((w) => w.id === id);
     assert.ok(e && e.title && e.text, id);
     for (const t of [].concat(e.text, e.title)) assert.equal(realName(t), null, id);
   }
-  const whenKeys = new Set(['govEcon', 'govSoc', 'ownerEcon', 'ownerSoc', 'day', 'flags', 'noFlags', 'credMin', 'credMax', 'favorMin', 'favorMax', 'pressureMin', 'govKind', 'meanSocMin', 'meanSocMax']);
-  const fxKeys = new Set(['flags', 'push', 'groups', 'mood', 'gov', 'interest', 'savings', 'costs', 'conscience', 'cred', 'favor', 'pressure', 'reach']);
   const ids = new Set();
   assert.ok(events.world.length >= 25);
   for (const e of events.world) {
     assert.ok(!ids.has(e.id), e.id); ids.add(e.id);
-    assert.ok(e.title && e.text && e.chance > 0 && e.chance < 0.2, e.id);
-    for (const k of Object.keys(e.when || {})) assert.ok(whenKeys.has(k), `${e.id}: ${k}`);
-    for (const f of [...((e.when && e.when.flags) || []), ...((e.when && e.when.noFlags) || []), ...Object.keys((e.effects && e.effects.flags) || {})]) assert.ok(FLAG_IDS.includes(f), `${e.id}: ${f}`);
-    for (const k of Object.keys(e.effects || {})) assert.ok(fxKeys.has(k), `${e.id}: ${k}`);
-    for (const g of (e.effects && e.effects.groups) || []) assert.ok(GROUP_IDS.includes(g), `${e.id}: ${g}`);
+    assert.ok(e.title && e.text, e.id);
     assert.deepEqual(badPlaceholders([].concat(e.text, e.title).join(' ')), [], e.id);
+  }
+  // Each world event in world.col: at most once a game, with a small chance a night.
+  const world = game.script.events.filter((e) => e.phase === 'world' && e.file === 'world.col');
+  assert.ok(world.length >= 25);
+  for (const e of world) {
+    assert.ok(e.once, e.name);
+    const chance = e.conds.find((c) => c.t === 'chance');
+    assert.ok(chance && chance.p > 0 && chance.p < 0.2, e.name);
   }
 });
 

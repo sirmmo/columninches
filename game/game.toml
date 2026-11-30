@@ -1,0 +1,516 @@
+# Column Inches: the night editor of a morning paper in Ardesca, a small, argumentative and
+# entirely fictional country. An OpenColumns game folder (https://ingmmo.com/opencolumns/):
+# this file is the world, params.toml its numbers (used here as $name), the .col and .gbx files
+# what happens at night, and the JSON files the stories, the events' texts, the report's lines
+# and the endings.
+
+id = "ardesca"
+name = "Column Inches"
+description = "Edit the front page of a morning paper in Ardesca for thirty days, between an owner with a line, a government with a temper, and readers who mostly want the truth."
+days = $days
+scripts = ["owner.col", "government.col", "world.col", "country.gbx"]
+include = ["$model.toml"]     # classic.toml: the game as released; regional.toml: regions of their own
+night = ["flags", "owner", "ministry", "politics", "market", "world", "drift", "glassbox", "ends", "end"]
+
+[[phase]]
+id = "ministry"
+after_over = true             # the ministry acts on the night the owner sacks the editor, too
+
+[[phase]]
+id = "world"
+max = $events_per_night       # world events a night, at most
+
+[content]
+stories = ["stories/politics.json", "stories/economy.json", "stories/labour.json", "stories/crime.json",
+  "stories/health.json", "stories/culture.json", "stories/sport.json", "stories/weather.json",
+  "stories/foreign.json", "stories/scandal.json", "stories/human.json", "stories/land.json"]
+events = "events.json"
+lines = "report.json"
+endings = "endings.json"
+
+[words]
+outlet = "paper"
+outlets = "papers"
+edition = "edition"
+page = "front page"
+wire = "wire"
+circulation = "copies sold"
+owner = "owner"
+government = "government"
+ministry = "ministry"
+money = "crowns"
+
+[country]
+name = "Ardesca"
+people = "Ardescans"
+capital = "Port Selden"
+currency = "crowns"
+places = ["Port Selden", "Kessick", "Hallow Vale", "Lisle", "Saltreach", "the Marrows", "Fennick", "Oldwater"]
+neighbours = ["Vostra", "Orlesk", "the Merrow Isles"]
+institutions = ["the Assembly", "the High Bench", "the Ministry of Information", "the National Bank",
+  "Ardescan Rail", "the Harbour Board", "the Selden Constabulary"]
+
+# Politics sits on two axes, each from -1 to 1.
+[[axis]]
+id = "econ"
+name = "Economy"
+low = { id = "state", label = "the state", short = "STATE" }
+high = { id = "market", label = "the market", short = "MARKET" }
+
+[[axis]]
+id = "soc"
+name = "Society"
+low = { id = "liberty", label = "liberty", short = "LIBERTY" }
+high = { id = "order", label = "order", short = "ORDER" }
+
+[topics]
+politics = "Politics"
+economy = "Economy"
+labour = "Labour"
+crime = "Crime & courts"
+health = "Health"
+culture = "Culture"
+sport = "Sport"
+weather = "Weather"
+foreign = "Abroad"
+scandal = "Scandal"
+human = "Human interest"
+land = "Land & sea"
+
+# The reader groups: where they stand at home, households (thousands), the topics they follow.
+[[group]]
+id = "dockworkers"
+name = "Dockworkers"
+short = "Dock"
+home = { econ = -0.5, soc = 0.05 }
+size = 15
+interests = ["labour", "economy", "sport", "crime"]
+place = "Port Selden"
+
+[[group]]
+id = "students"
+name = "Students"
+short = "Stud"
+home = { econ = -0.45, soc = -0.55 }
+size = 11
+interests = ["politics", "culture", "foreign", "scandal"]
+place = "Lisle"
+
+[[group]]
+id = "shopkeepers"
+name = "Shopkeepers"
+short = "Shop"
+home = { econ = 0.5, soc = 0.0 }
+size = 13
+interests = ["economy", "crime", "weather", "human"]
+place = "Fennick"
+
+[[group]]
+id = "farmers"
+name = "Farmers & fishers"
+short = "Farm"
+home = { econ = 0.15, soc = 0.55 }
+size = 12
+interests = ["land", "weather", "economy", "foreign"]
+place = "Hallow Vale"
+
+[[group]]
+id = "pensioners"
+name = "Pensioners"
+short = "Pens"
+home = { econ = 0.05, soc = 0.35 }
+size = 16
+interests = ["health", "crime", "human", "weather"]
+place = "Oldwater"
+
+[[group]]
+id = "officials"
+name = "Officials"
+short = "Offi"
+home = { econ = 0.3, soc = 0.3 }
+size = 9
+interests = ["politics", "economy", "scandal", "foreign"]
+place = "Port Selden"
+
+[[group]]
+id = "brokers"
+name = "Clerks & brokers"
+short = "Brok"
+home = { econ = 0.65, soc = -0.35 }
+size = 10
+interests = ["economy", "foreign", "politics", "sport"]
+place = "Port Selden"
+
+[[group]]
+id = "carers"
+name = "Nurses & teachers"
+short = "Nurs"
+home = { econ = -0.4, soc = -0.2 }
+size = 14
+interests = ["health", "labour", "human", "culture"]
+place = "Kessick"
+
+# The regions: GlassBox places, on a map 0-100 (x east, y south), with their neighbours and who
+# lives there. In classic.toml the country is one market and these only say where readers live;
+# in regional.toml each is a market, and opinion spreads between neighbours.
+[[region]]
+id = "port-selden"
+name = "Port Selden"
+at = [50, 55]
+neighbours = ["saltreach", "fennick", "kessick", "oldwater"]
+population = { dockworkers = 8, students = 2, shopkeepers = 3, pensioners = 3, officials = 6, brokers = 7, carers = 3 }
+places = ["the Harbour", "Assembly Square", "the Narrows"]
+
+[[region]]
+id = "saltreach"
+name = "Saltreach"
+at = [27, 62]
+neighbours = ["port-selden", "hallow-vale"]
+population = { dockworkers = 4, shopkeepers = 1, farmers = 3, pensioners = 1, carers = 1 }
+places = ["the fish quays", "Saltreach lighthouse"]
+
+[[region]]
+id = "fennick"
+name = "Fennick"
+at = [63, 38]
+neighbours = ["port-selden", "lisle", "the-marrows"]
+population = { students = 1, shopkeepers = 5, farmers = 1, pensioners = 2, officials = 1, brokers = 2, carers = 1 }
+places = ["the Exchange", "Fennick market"]
+
+[[region]]
+id = "kessick"
+name = "Kessick"
+at = [72, 64]
+neighbours = ["port-selden", "oldwater", "the-marrows"]
+population = { dockworkers = 3, students = 1, shopkeepers = 1, pensioners = 2, officials = 1, carers = 4 }
+places = ["the Kessick mills", "St Ebba's hospital"]
+
+[[region]]
+id = "lisle"
+name = "Lisle"
+at = [47, 24]
+neighbours = ["fennick", "hallow-vale"]
+population = { students = 6, shopkeepers = 1, pensioners = 1, officials = 1, brokers = 1, carers = 2 }
+places = ["the University", "the festival grounds"]
+
+[[region]]
+id = "hallow-vale"
+name = "Hallow Vale"
+at = [24, 36]
+neighbours = ["lisle", "saltreach"]
+population = { shopkeepers = 1, farmers = 5, pensioners = 2, carers = 1 }
+places = ["the Vale co-operative", "Hallow weir"]
+
+[[region]]
+id = "the-marrows"
+name = "the Marrows"
+at = [86, 40]
+neighbours = ["fennick", "kessick"]
+population = { farmers = 3, pensioners = 2, carers = 1 }
+places = ["Brask Hall", "the moor road"]
+
+[[region]]
+id = "oldwater"
+name = "Oldwater"
+at = [55, 80]
+neighbours = ["port-selden", "kessick"]
+population = { students = 1, shopkeepers = 1, pensioners = 3, carers = 1 }
+places = ["the Pump Room", "Oldwater promenade"]
+
+# The parties, one in each corner of the map; `pm` is the surname their prime minister goes by.
+[[party]]
+id = "commonweal"
+name = "Commonweal"
+full = "the Commonweal Party"
+pos = { econ = -0.6, soc = -0.45 }
+leader = "Mira Castellane"
+pm = "Castellane"
+colour = "#2f6f62"
+
+[[party]]
+id = "hearth"
+name = "Hearth"
+full = "the Hearth Party"
+pos = { econ = -0.4, soc = 0.6 }
+leader = "Tobias Wrenfield"
+pm = "Wrenfield"
+colour = "#8a3b2e"
+
+[[party]]
+id = "exchange"
+name = "Free Exchange"
+full = "the Free Exchange Party"
+pos = { econ = 0.6, soc = -0.45 }
+leader = "Lucan Ferro"
+pm = "Ferro"
+colour = "#b0802a"
+
+[[party]]
+id = "steadfast"
+name = "Steadfast"
+full = "the Steadfast Party"
+pos = { econ = 0.55, soc = 0.55 }
+leader = "Helena Marrick"
+pm = "Marrick"
+colour = "#2d4a7a"
+
+[junta]
+name = "the National Directorate"
+leader = "General Aurel Stane"
+pm = "Stane"
+
+# Owners: a line (where they want the paper) and an interest (where their money pulls the line).
+[[owner]]
+id = "pell"
+name = "Cornelius Pell"
+desc = "a shipping and property magnate"
+line = { econ = 0.35, soc = 0.15 }
+interest = { econ = 0.55, soc = 0.2 }
+
+[[owner]]
+id = "varden"
+name = "the Varden Group"
+desc = "a telecoms company in a hurry"
+line = { econ = 0.6, soc = -0.3 }
+interest = { econ = 0.7, soc = -0.4 }
+
+[[owner]]
+id = "brask"
+name = "Dame Ottilie Brask"
+desc = "old money from the Marrows"
+line = { econ = 0.25, soc = 0.6 }
+interest = { econ = 0.3, soc = 0.7 }
+
+[[owner]]
+id = "coop"
+name = "the Staff Trust"
+desc = "the newsroom, after a buy-out"
+line = { econ = -0.35, soc = -0.3 }
+interest = { econ = -0.3, soc = -0.4 }
+
+[[owner]]
+id = "halberd"
+name = "Halberd Energy"
+desc = "a power company with a pipeline to build"
+line = { econ = 0.5, soc = 0.4 }
+interest = { econ = 0.6, soc = 0.45 }
+
+[[owner]]
+id = "pressfund"
+name = "the Dockers' Press Fund"
+desc = "a fund backed by the harbour unions"
+line = { econ = -0.55, soc = 0.2 }
+interest = { econ = -0.6, soc = 0.25 }
+
+[[owner]]
+id = "dunmore"
+name = "the Dunmore Trust"
+desc = "a charitable trust with opinions"
+line = { econ = -0.35, soc = -0.35 }
+interest = { econ = -0.4, soc = -0.4 }
+
+[[owner]]
+id = "rennick"
+name = "Agathe Rennick"
+desc = "a retired judge with a fortune"
+line = { econ = 0.4, soc = 0.5 }
+interest = { econ = 0.35, soc = 0.6 }
+
+[[owner]]
+id = "clarion"
+name = "the Clarion Mutual"
+desc = "a readers' mutual from Kessick"
+line = { econ = -0.5, soc = 0.35 }
+interest = { econ = -0.5, soc = 0.45 }
+
+[[owner]]
+id = "fennick"
+name = "Fennick Partners"
+desc = "an investment house"
+line = { econ = 0.65, soc = -0.2 }
+interest = { econ = 0.75, soc = -0.2 }
+
+# The papers: you start at the Lantern; the others may hire you, or offer you a job. Each is
+# printed in its home region and sold where `regions` says (in the regional model).
+[[paper]]
+id = "lantern"
+name = "The Lantern"
+owner = "pell"
+motto = "A light on Port Selden since 1871"
+home = "port-selden"
+regions = ["*"]
+
+[[paper]]
+id = "courier"
+name = "The Courier"
+owner = "dunmore"
+motto = "News without fear, most days"
+home = "lisle"
+regions = ["lisle", "fennick", "port-selden", "hallow-vale"]
+
+[[paper]]
+id = "tidings"
+name = "The Tidings"
+owner = "rennick"
+motto = "Steady news for steady people"
+home = "oldwater"
+regions = ["oldwater", "port-selden", "kessick", "the-marrows"]
+
+[[paper]]
+id = "clarion"
+name = "The Clarion"
+owner = "clarion"
+motto = "Rung every morning in Kessick"
+home = "kessick"
+regions = ["kessick", "port-selden", "oldwater", "saltreach"]
+
+[[paper]]
+id = "ledger"
+name = "The Ledger"
+owner = "fennick"
+motto = "The country, by the numbers"
+home = "fennick"
+regions = ["fennick", "port-selden", "the-marrows", "lisle"]
+
+buyers = ["varden", "brask", "coop", "halberd", "pressfund"]   # who may buy a paper that is sold
+
+[start]
+papers = ["lantern"]
+
+# The front page: a lead, two columns, four briefs. `w` is how much each slot weighs.
+[[slot]]
+id = "lead"
+name = "Lead"
+w = 1.0
+lead = true
+
+[[slot]]
+id = "col1"
+name = "Column"
+w = 0.6
+
+[[slot]]
+id = "col2"
+name = "Column"
+w = 0.6
+
+[[slot]]
+id = "b1"
+name = "Brief"
+w = 0.25
+
+[[slot]]
+id = "b2"
+name = "Brief"
+w = 0.25
+
+[[slot]]
+id = "b3"
+name = "Brief"
+w = 0.25
+
+[[slot]]
+id = "b4"
+name = "Brief"
+w = 0.25
+
+# Flags events set for a while; stories may need them (or need them off).
+[flags]
+reshuffle = "the cabinet was just reshuffled"
+sold = { text = "the paper was just sold", scope = "outlet" }
+strike = "a strike is on"
+protest = "protests are on the streets"
+storm = "a storm has hit"
+flood = "rivers have flooded"
+drought = "a drought"
+slump = "the economy is slumping"
+boom = "the economy is booming"
+border = "tension on the border with Vostra"
+scandal = "a scandal is unfolding"
+festival = "the Lisle festival is on"
+cup = "the Harbour Cup final is near"
+fever = "a fever is going round"
+
+[placeholders]
+pm = "the prime minister's surname (\"Castellane\")"
+gov = "the government (\"the Commonweal government\", \"the Steadfast-Hearth coalition\")"
+opp = "the largest opposition party (\"Steadfast\")"
+paper = "your paper (\"The Lantern\")"
+owner = "the paper's owner (\"Cornelius Pell\")"
+
+# The relay's voice: the prompts it gives the model for the live wire and the endings.
+[relay]
+title = "Column Inches"
+# The models the player may pick for live news with their own OpenRouter account (those that
+# OpenRouter lists with structured output are shown, with what a day costs); the first is the default.
+models = ["anthropic/claude-haiku-5.5", "google/gemini-3-flash", "openai/gpt-5-mini", "mistralai/mistral-medium-3.2"]
+referer = "https://ingmmo.com/columninches/"
+intro = "You write the news wire for Column Inches, a game about editing a newspaper's front page in Ardesca, a small fictional modern country. The player chooses which stories to print and how to slant them."
+rules = [
+  "Everything is fictional. Never name or allude to a real country, city, party, company, religion, organisation or person. Use Ardesca's places and invent the rest.",
+  "Be even-handed: no party, group or side is simply right. Each slant is a fair caricature of how a partisan paper would tell the story.",
+  "Nothing defamatory, hateful, sexual or gory; suitable for a general audience. Wit and warmth are welcome.",
+  "Refer to the government only as {gov} and to the prime minister as \"Prime Minister {pm}\" (in headlines just \"{pm}\"); to the largest opposition party as {opp}.",
+]
+endingIntro = "You write the ending of a game of Column Inches, in which the player edited a newspaper's front page for up to thirty days in Ardesca, a small fictional modern country."
+endingRules = [
+  "Everything is fictional: never name or allude to a real country, party, organisation or person.",
+  "Be even-handed and humane; no side is simply right. Suitable for a general audience. A dry, warm newspaper voice.",
+  "Write a title (like a final headline, under 60 characters) and 3 or 4 short paragraphs (each under 120 words): what the country became, where the paper stands and how far it is believed, and what became of the editor (their savings and conscience). Reflect the facts you are given, including how the game ended.",
+]
+topicNotes = "land = farming, fishing, the countryside"
+endingNotes = "cause: \"end\" = all thirty editions printed; \"fired\" = the owner sacked the editor; \"closed\" = the government stopped the presses; \"broke\" = the editor ran out of money."
+slantLabels = "\"Straight\", \"For the government\", \"Against the government\", \"For the workers\", \"For business\", \"Law and order\", \"For civil liberties\""
+
+# GlassBox: every paper is a unit in its home region; Pop.<group> maps (made by the engine from
+# the regions' populations) and the papers' accounts are there for rules to read.
+[[unit]]
+id = "paper"
+name = "Newspaper"
+
+# The engine's rules for an edition, with Column Inches' numbers (all in params.toml).
+[calendar]
+election_every = $election_every
+
+[wire]
+count = [$wire_min, $wire_max]
+topic_cap = $wire_topic_cap
+
+[circulation]
+start_reach = $start_reach
+rate = $reach_rate
+base = $reach_base
+interest = $reach_interest
+agree = $reach_agree
+cred = [$reach_cred_base, $reach_cred_slope]
+off_topic = $off_topic
+
+[credibility]
+start = $start_cred
+spin_cost = $spin_cost
+straight_gain = $straight_gain
+missed_big = $missed_big
+
+[opinion]
+push = $push
+mood_push = $mood_push
+
+[favour]
+start_favor = $start_favour
+weight = $owner_weight
+close = $owner_close
+sales = $owner_sales
+drift = $owner_drift
+
+[government]
+crit = $pressure_crit
+praise = $pressure_praise
+decay = $pressure_decay
+stages = [$stage_call, $stage_warning, $stage_fine, $stage_censor, $stage_closed]
+censor_blocks = $censor_blocks
+
+[you]
+savings = $start_savings
+salary = $salary
+living = $living
+conscience = $start_conscience

@@ -1,0 +1,34 @@
+# The regional model (GlassBox-shaped): each region is a market of its own; a paper sells only
+# where it is distributed. Opinion and mood are GlassBox maps per region that decay back home and
+# spread to neighbouring regions; unrest builds where moods sour (regional.gbx) and brings
+# protests (regional.col); local interest in a topic, raised by events, sells papers there.
+# Not the released balance: see the simulator's comparison in the OpenColumns documentation.
+scripts = ["regional.gbx", "regional.col"]
+
+[market]
+mode = "regional"
+
+[opinion]
+model = "maps"
+map_decay = 0.01          # back home, a night (the classic model's home pull)
+map_diffuse = 0.04        # to neighbouring regions, a night
+mood_map_decay = 0.08     # the classic model's mood decay, 0.92 kept
+mood_map_diffuse = 0.02
+
+[[map]]
+id = "Unrest"
+decay = 0.2
+diffuse = 0.1
+max = 10
+
+[[map]]
+id = "Interest.weather"
+decay = 0.25
+diffuse = 0.15
+max = 3
+
+[[map]]
+id = "Interest.labour"
+decay = 0.25
+diffuse = 0.15
+max = 3

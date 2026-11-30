@@ -1,0 +1,368 @@
+# World events: what happens in Ardesca at night. At most $events_per_night a night (game.toml's
+# [[phase]] world), each at most once a game, in this order; their titles and texts are in
+# events.json. Converted from the events' `when`, `chance` and `effects` as the game shipped them.
+
+event dock-strike
+    phase world
+    scope country
+    once
+    if noFlag strike
+    chance 0.035
+    do flag strike 3
+    do push econ -0.04 groups dockworkers carers
+    do mood add -0.06 groups dockworkers carers
+    do raise dock-strike
+end
+
+event rail-strike
+    phase world
+    scope country
+    once
+    if noFlag strike
+    if day atLeast 4
+    if day atMost 28
+    chance 0.03
+    do flag strike 3
+    do mood add -0.05
+    do raise rail-strike
+end
+
+event nurses-strike
+    phase world
+    scope country
+    once
+    if noFlag strike
+    chance 0.025
+    do flag strike 2
+    do push econ -0.04 groups carers pensioners
+    do raise nurses-strike
+end
+
+event student-protest
+    phase world
+    scope country
+    once
+    if noFlag protest
+    chance 0.03
+    do flag protest 3
+    do push soc -0.04 groups students
+    do raise student-protest
+end
+
+event tractor-protest
+    phase world
+    scope country
+    once
+    if noFlag protest
+    chance 0.025
+    do flag protest 3
+    do push soc 0.03 groups farmers
+    do mood add -0.05 groups farmers
+    do raise tractor-protest
+end
+
+event storm
+    phase world
+    scope country
+    once
+    if noFlag storm
+    chance 0.035
+    do flag storm 2
+    do raise storm
+end
+
+event flood
+    phase world
+    scope country
+    once
+    if noFlag flood
+    chance 0.025
+    do flag flood 3
+    do push econ -0.02 groups farmers
+    do raise flood
+end
+
+event drought
+    phase world
+    scope country
+    once
+    if noFlag flood
+    if noFlag drought
+    chance 0.02
+    do flag drought 5
+    do push econ -0.03 groups farmers
+    do raise drought
+end
+
+event slump
+    phase world
+    scope country
+    once
+    if noFlag boom
+    if noFlag slump
+    chance 0.03
+    do flag slump 6
+    do push econ -0.03
+    do mood add -0.08
+    do raise slump
+end
+
+event boom
+    phase world
+    scope country
+    once
+    if noFlag boom
+    if noFlag slump
+    chance 0.025
+    do flag boom 6
+    do push econ 0.03
+    do mood add 0.08
+    do raise boom
+end
+
+event border
+    phase world
+    scope country
+    once
+    if noFlag border
+    chance 0.025
+    do flag border 4
+    do push soc 0.05
+    do mood add 0.05
+    do raise border
+end
+
+event minister-scandal
+    phase world
+    scope country
+    once
+    if noFlag scandal
+    if noFlag junta
+    chance 0.03
+    do flag scandal 3
+    do mood add -0.1
+    do raise minister-scandal
+end
+
+event opposition-scandal
+    phase world
+    scope country
+    once
+    if noFlag scandal
+    chance 0.025
+    do flag scandal 3
+    do mood add 0.05
+    do raise opposition-scandal
+end
+
+event festival
+    phase world
+    scope country
+    once
+    if day atLeast 5
+    if day atMost 25
+    if noFlag junta
+    chance 0.05
+    do flag festival 4
+    do raise festival
+end
+
+event cup
+    phase world
+    scope country
+    once
+    if day atLeast 12
+    if day atMost 28
+    chance 0.06
+    do flag cup 3
+    do raise cup
+end
+
+event fever
+    phase world
+    scope country
+    once
+    if noFlag fever
+    chance 0.025
+    do flag fever 4
+    do push soc 0.03 groups pensioners carers
+    do raise fever
+end
+
+event owner-mill
+    phase world
+    scope outlet
+    once
+    if day atLeast 3
+    if day atMost 26
+    chance 0.02
+    do interest econ 0.12 soc 0
+    do raise owner-mill
+end
+
+event owner-charity
+    phase world
+    scope outlet
+    once
+    if day atLeast 3
+    if day atMost 26
+    chance 0.02
+    do interest econ -0.05 soc -0.12
+    do raise owner-charity
+end
+
+event owner-burgled
+    phase world
+    scope outlet
+    once
+    if day atLeast 3
+    if day atMost 26
+    chance 0.02
+    do interest econ 0 soc 0.14
+    do raise owner-burgled
+end
+
+event owner-taxed
+    phase world
+    scope outlet
+    once
+    if day atLeast 3
+    if day atMost 26
+    chance 0.02
+    do interest econ 0.12 soc -0.03
+    do raise owner-taxed
+end
+
+event owner-workers
+    phase world
+    scope outlet
+    once
+    if day atLeast 3
+    if day atMost 26
+    chance 0.015
+    do interest econ -0.15 soc 0
+    do raise owner-workers
+end
+
+event sister-roof
+    phase world
+    scope outlet
+    once
+    chance 0.02
+    do savings add -60
+    do raise sister-roof
+end
+
+event landlord
+    phase world
+    scope outlet
+    once
+    chance 0.02
+    do costs add 3
+    do raise landlord
+end
+
+event sweepstake
+    phase world
+    scope outlet
+    once
+    chance 0.02
+    do savings add 30
+    do raise sweepstake
+end
+
+event award
+    phase world
+    scope outlet
+    once
+    if cred atLeast 0.65
+    chance 0.03
+    do conscience add 3
+    do cred add 0.03
+    do raise award
+end
+
+event lawyers-letter
+    phase world
+    scope outlet
+    once
+    if cred atMost 0.45
+    chance 0.04
+    do cred add -0.02
+    do favour add -5
+    do raise lawyers-letter
+end
+
+event advertisers
+    phase world
+    scope outlet
+    once
+    if cred atMost 0.35
+    chance 0.04
+    do favour add -6
+    do reach mul 0.95
+    do raise advertisers
+end
+
+event reader-letter
+    phase world
+    scope outlet
+    once
+    if cred atLeast 0.55
+    chance 0.03
+    do conscience add 4
+    do raise reader-letter
+end
+
+event newsroom-cat
+    phase world
+    scope outlet
+    once
+    chance 0.015
+    do conscience add 2
+    do raise newsroom-cat
+end
+
+event colleague-held
+    phase world
+    scope outlet
+    once
+    if flag junta
+    chance 0.08
+    do conscience add -4
+    do pressure add 4
+    do raise colleague-held
+end
+
+event coup-rumours
+    phase world
+    scope country
+    once
+    if mean soc atLeast 0.38
+    if noFlag junta
+    chance 0.05
+    do push soc 0.02
+    do raise coup-rumours
+end
+
+event press-freedom-rally
+    phase world
+    scope outlet
+    once
+    if flag censor
+    chance 0.05
+    do flag protest 3
+    do push soc -0.03 groups students carers
+    do raise press-freedom-rally
+end
+
+event harvest
+    phase world
+    scope country
+    once
+    if noFlag drought
+    if noFlag flood
+    chance 0.02
+    do mood add 0.05 groups farmers shopkeepers
+    do raise harvest
+end

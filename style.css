@@ -415,3 +415,13 @@ td.d.down { color: var(--red); }
 
 /* The credit to the game that inspired this one, under the title screen's story. */
 .title-credit { font-size: 0.85em; opacity: 0.75; font-style: italic; }
+
+/* Live news with the player's own OpenRouter account (title screen and menu). */
+.live-slot { margin: 14px auto 0; max-width: 34em; text-align: center; }
+.live-slot .hint { margin: 6px 0 0; }
+.live-slot .live-on { margin: 0 0 6px; }
+.live-slot .live-row { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; align-items: center; }
+.live-slot select { font: inherit; font-size: 0.9em; padding: 4px 6px; max-width: 100%; background: transparent; color: inherit; border: 1px solid currentColor; border-radius: 3px; }
+.menu-live { margin-top: 12px; padding-top: 10px; border-top: 1px solid rgba(0, 0, 0, 0.15); }
+.wire-src[data-wire="live"] { font-weight: 700; }
+.live-slot a { color: inherit; }

@@ -1,15 +1,9 @@
-// Loads the bank from disk for the tests and tools.
-import { readFileSync, existsSync } from 'node:fs';
-import { TOPIC_IDS } from '../js/world.js';
-import { makeBank } from '../js/rules.js';
+// Loads Column Inches (the game folder in game/) on the vendored OpenColumns engine, for the tests
+// and tools.
+import { loadGameDir } from '../vendor/opencolumns/src/node.js';
+import { createEngine } from '../vendor/opencolumns/src/index.js';
 
-const read = (p) => JSON.parse(readFileSync(new URL(`../data/${p}`, import.meta.url), 'utf8'));
-
-export function storyFiles() {
-  return TOPIC_IDS.map((t) => [t, new URL(`../data/stories/${t}.json`, import.meta.url)]).filter(([, f]) => existsSync(f));
-}
-
-export function loadBank() {
-  const stories = storyFiles().flatMap(([, f]) => JSON.parse(readFileSync(f, 'utf8')));
-  return makeBank({ stories, events: read('events.json'), lines: read('report.json'), endings: read('endings.json') });
-}
+export const GAME = new URL('../game/', import.meta.url).pathname;
+export const game = await loadGameDir(GAME);
+/** A fresh engine (its own event listeners) for the classic game, or with parameters changed. */
+export const engine = async (params) => (params ? createEngine(await loadGameDir(GAME, { params })) : createEngine(game));

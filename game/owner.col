@@ -1,0 +1,146 @@
+# The owner's reactions to the night's edition: warnings, the sack, relenting, a bonus. In the
+# group `owner` only the first event whose conditions hold fires, as an if / else-if chain.
+
+event owner-warning
+    phase owner
+    scope outlet
+    group owner
+    if warnings is 0
+    if favour less $owner_warn
+    do warnings set 1
+    do mark warning
+    do raise owner-warning
+end
+
+event owner-final
+    phase owner
+    scope outlet
+    group owner
+    if warnings is 1
+    if favour less $owner_final
+    if sinceWarning atLeast $owner_warn_gap
+    do warnings set 2
+    do mark warning
+    do savings add -$owner_final_fine
+    do raise owner-final
+end
+
+event fired-hired                 # sacked, but believed enough for a rival to take you on
+    phase owner
+    scope outlet
+    group owner
+    if warnings is 2
+    if favour less $owner_fired
+    if sinceWarning atLeast $owner_warn_gap
+    if cred atLeast $rival_hire_cred
+    if offers less $rival_max_hires
+    do hire $rival_hired_favour
+    do raise fired-hired
+end
+
+event fired
+    phase owner
+    scope outlet
+    group owner
+    if warnings is 2
+    if favour less $owner_fired
+    if sinceWarning atLeast $owner_warn_gap
+    do raise fired
+    do over fired
+end
+
+event owner-relents
+    phase owner
+    scope outlet
+    group owner
+    if warnings greater 0
+    if favour atLeast $owner_relent
+    do warnings set 0
+    do raise owner-relents
+end
+
+event owner-bonus
+    phase owner
+    scope outlet
+    group owner
+    if favour atLeast $owner_bonus_at
+    if favourDelta greater 0
+    if sinceBonus atLeast $owner_bonus_gap
+    do savings add $owner_bonus
+    do mark bonus
+    do raise owner-bonus
+end
+
+# The paper is sold (at most twice), likelier when it is losing readers. A sale is the night's
+# news: no offers and no world events that night.
+event sold-low
+    phase market
+    scope outlet
+    group sale
+    if day atLeast $sale_from
+    if sales less $sale_max
+    if noFlag sold
+    if noPending
+    if circulation less $sale_low
+    chance $sale_low_chance
+    do sell $sale_favour
+    do flag sold $sale_days
+    do raise sold
+    do skip market world
+end
+
+event sold
+    phase market
+    scope outlet
+    group sale
+    if day atLeast $sale_from
+    if sales less $sale_max
+    if noFlag sold
+    if noPending
+    if circulation atLeast $sale_low
+    chance $sale_chance
+    do sell $sale_favour
+    do flag sold $sale_days
+    do raise sold
+    do skip market world
+end
+
+# A rival's offer: a choice for the morning (the decisions below).
+event rival-offer
+    phase market
+    scope outlet
+    if day atLeast $offer_from
+    if daysLeft atLeast $offer_last
+    if offers less $offer_max
+    if noPending
+    if cred atLeast $offer_cred
+    chance $offer_chance
+    do offer rival-offer
+end
+
+decision accept
+    for offer
+    label Join {rival}
+    do join $offer_favour
+    do savings add $offer_bonus
+    weight 1
+    weight cred 1
+end
+
+decision decline
+    for offer
+    label Stay at {paper}
+    default
+    do favour add $offer_decline
+    weight 1.2
+end
+
+# The owner's line drifts toward their interests every night (the engine's `drift` phase);
+# running out of money ends the game.
+event broke
+    phase ends
+    scope outlet
+    if savings less 0
+    do raise broke
+    do over broke
+end

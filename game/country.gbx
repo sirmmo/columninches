@@ -1,0 +1,15 @@
+# GlassBox rules for both models. Every paper is a unit in its home region; its account holds
+# Copies, Credibility, Favour, Pressure and Savings (mirrored from the game each night). These
+# rules only count: in the classic model nothing here changes the numbers.
+
+unitRule edition                 # a paper that went to press
+    appliesTo paper
+    global Copies atLeast 1
+    log Editions 1
+end
+
+unitRule trusted                 # a paper most of its readers believe
+    appliesTo paper
+    test global Credibility atLeast 0.6
+    log TrustedPapers 1
+end

@@ -1,0 +1,368 @@
+{
+ "system": {
+  "owner-warning": {
+   "title": "A note from upstairs",
+   "text": [
+    "{owner}'s secretary left an envelope on your desk. Inside, one line in green ink: \"This is not the paper I bought.\"",
+    "{owner} telephoned at midnight to ask, very politely, whether you had read the paper you edit. You had. That was not the point."
+   ]
+  },
+  "owner-final": {
+   "title": "A final warning",
+   "text": [
+    "{owner} has docked 20 crowns from your pay \"as a reminder\". The next edition that strays from the line will be your last at {paper}.",
+    "The owner's lawyer came to the newsroom in person. Your contract has a clause you had not noticed. Twenty crowns are gone from your pay, and the next misstep ends it."
+   ]
+  },
+  "owner-relents": {
+   "title": "The owner thaws",
+   "text": [
+    "{owner} sent a bottle of Oldwater cider to the newsroom with no note. The warnings, it seems, are forgotten.",
+    "Word from upstairs: \"Better.\" Coming from {owner}, it is practically a medal."
+   ]
+  },
+  "owner-bonus": {
+   "title": "A bonus",
+   "text": [
+    "{owner} is delighted with the paper and has added 25 crowns to your pay. The newsroom pretends not to notice.",
+    "An envelope with 25 crowns and a card: \"Keep it up. Exactly like this.\""
+   ]
+  },
+  "fired": {
+   "title": "Fired",
+   "text": [
+    "{owner} has had enough. Your desk was cleared before you arrived; your nameplate is in a cardboard box by the door. No other paper is calling.",
+    "The locks at {paper} were changed overnight. Your pass no longer opens the door, and the rival papers, reading your recent front pages, are not hiring."
+   ]
+  },
+  "fired-hired": {
+   "title": "Fired, and hired",
+   "text": [
+    "{old} let you go this morning. By lunchtime {rival} had called: they liked your work and want you on the night desk from tonight. Their owner, {owner}, has a line of their own.",
+    "You were sacked from {old} at nine and signed at {rival} by eleven. New desk, new owner ({owner}), the same country to cover."
+   ]
+  },
+  "ministry-call": {
+   "title": "A call from the ministry",
+   "text": [
+    "A pleasant voice from the Ministry of Information asked whether {paper} might \"reflect a little more balance\" in its coverage of {gov}.",
+    "An undersecretary rang to say the minister reads {paper} every morning, and would love to enjoy it more."
+   ]
+  },
+  "ministry-warning": {
+   "title": "A formal warning",
+   "text": [
+    "The Ministry of Information has written to {owner} warning that {paper}'s coverage \"undermines public confidence\". The letter is copied to the paper's bankers.",
+    "A formal warning arrived by courier, stamped and numbered. The ministry says it is keeping a file on {paper}. The file, it implies, is getting thick."
+   ]
+  },
+  "ministry-fine": {
+   "title": "The paper is fined",
+   "text": [
+    "{gov} has fined {paper} for \"misleading the public\". {owner} paid, and took 15 crowns from your pay to share the pain.",
+    "An inspector found the paper's licence \"irregular\" and imposed a fine. {owner} is furious with the ministry, and more furious with you. Fifteen crowns are gone from your pay."
+   ]
+  },
+  "censor-arrives": {
+   "title": "A censor in the newsroom",
+   "text": [
+    "A ministry official named Mr Quarles has been given a desk beside yours. He reads every page before it is printed, and he has a red pencil. Slants critical of the government are now struck out.",
+    "Under new licensing rules a censor now sits in the newsroom: a tidy woman from the ministry who drinks tea and crosses things out. The harshest criticism of the government will not get past her."
+   ]
+  },
+  "censor-leaves": {
+   "title": "The censor leaves",
+   "text": [
+    "The ministry's man packed his red pencils this morning and left without saying goodbye. The newsroom held a small, quiet party.",
+    "The censor's desk is empty. Nobody has moved it yet, as if he might come back."
+   ]
+  },
+  "presses-stopped": {
+   "title": "The presses are stopped",
+   "text": [
+    "Constables arrived at the print works at two in the morning with an order from the Ministry of Information. The presses are sealed. {paper} will not appear.",
+    "The power to the presses was cut by order of {gov}. The night shift stood in the dark among the silent rollers. {paper} is closed."
+   ]
+  },
+  "campaign": {
+   "title": "The campaign begins",
+   "text": [
+    "Ardesca votes on {date}. Posters went up overnight on every lamp post in Port Selden, and the parties' press officers have your number.",
+    "The election is set for {date}. Every party wants the front page, and every reader is about to make up their mind."
+   ]
+  },
+  "election-same": {
+   "title": "Election: the government holds",
+   "text": [
+    "Ardesca has voted ({result}), and {gov} carries on. The ministers are relieved; the opposition blames the press.",
+    "The count is in: {result}. {gov} will govern again."
+   ]
+  },
+  "election-change": {
+   "title": "Election: a new government",
+   "text": [
+    "Ardesca has voted ({result}). Out goes {old}; in comes {gov}, with Prime Minister {pm}. The new ministers are already measuring the curtains.",
+    "The voters have spoken: {result}. {old} is finished, and {gov} takes office under Prime Minister {pm}. The ministry's files on the press are, for now, in boxes."
+   ]
+  },
+  "coalition-crisis": {
+   "title": "Coalition in crisis",
+   "text": [
+    "The partners in {gov} are no longer speaking to each other. Ministers cancelled a joint press conference and gave two separate ones instead.",
+    "A row over the budget has split {gov}. The junior partner says it will walk out within days unless it gets its way."
+   ]
+  },
+  "coalition-collapse": {
+   "title": "The coalition falls",
+   "text": [
+    "The junior partner has walked out of {gov}. A snap election has been called for {date}.",
+    "After days of rows, the coalition is over. Ardesca will vote again on {date}."
+   ]
+  },
+  "coalition-mended": {
+   "title": "The coalition patched up",
+   "text": [
+    "The partners in {gov} have signed a new agreement after an all-night meeting. The junior partner got more than it asked for.",
+    "{gov} survives: a deal was struck over breakfast in Oldwater. Both sides claim victory."
+   ]
+  },
+  "reshuffle": {
+   "title": "A cabinet reshuffle",
+   "text": [
+    "Prime Minister {pm} has reshuffled the cabinet. Three ministers are out, two are in, and the government's line has shifted a little.",
+    "A morning of reshuffles: the finance and interior ministers swap jobs, and nobody can quite explain why."
+   ]
+  },
+  "decree": {
+   "title": "An emergency decree",
+   "text": [
+    "Citing unrest, {gov} has issued an emergency decree: wider police powers, restrictions on gatherings, and closer watch on the press.",
+    "An emergency decree is in force. The ministry says it is temporary. The ministry's patience with newspapers is now shorter."
+   ]
+  },
+  "decree-ends": {
+   "title": "The decree lapses",
+   "text": [
+    "The emergency decree has lapsed without fuss. The police have handed back the powers they were lent.",
+    "The emergency decree is over. Nobody announced it; it simply stopped."
+   ]
+  },
+  "coup": {
+   "title": "The army takes power",
+   "text": [
+    "Before dawn, soldiers took the Assembly and the radio station. {general} has dissolved {old} and named a National Directorate \"until order is restored\". Elections are suspended.",
+    "Tanks stood outside the Assembly at sunrise. {general} spoke on the radio: {old} is dismissed, the National Directorate governs, and the press \"will be responsible\"."
+   ]
+  },
+  "sold": {
+   "title": "The paper is sold",
+   "text": [
+    "{old} has sold {paper} to {buyer}, {desc}. The new owner's first memo arrived before the ink was dry: the line has changed.",
+    "{paper} has a new owner: {buyer}, {desc}. {old} cleared out the top floor over the weekend. Expect a new line."
+   ]
+  },
+  "rival-offer": {
+   "title": "An offer from a rival",
+   "text": [
+    "{rival} wants you. Their owner, {rivalOwner} ({rivalDesc}), is offering a signing bonus of 40 crowns and a different line to follow. Decide before the next edition.",
+    "Lunch with the editor of {rival}, who slid a contract across the table: 40 crowns to sign, and a new owner, {rivalOwner}, {rivalDesc}. Take it, or stay where you are."
+   ]
+  },
+  "offer-accepted": {
+   "title": "A new desk",
+   "text": [
+    "You start tonight at {paper}. {owner} shook your hand and told you, kindly, what the paper believes.",
+    "New paper, new owner: {owner}. The coffee at {paper} is better. The expectations are different."
+   ]
+  },
+  "offer-declined": {
+   "title": "You stay",
+   "text": [
+    "You turned the offer down. Word reached {owner}, who seemed pleased.",
+    "You said no. Somewhere upstairs, {owner} noted your loyalty."
+   ]
+  },
+  "broke": {
+   "title": "Broke",
+   "text": [
+    "Your savings are gone. The landlord changed the locks; you cannot afford to keep editing a paper you can no longer buy.",
+    "The bank has frozen your account. You take a job sorting post in Fennick, and leave the front page to someone else."
+   ]
+  }
+ },
+ "world": [
+  {
+   "id": "dock-strike",
+   "title": "Dockers walk out",
+   "text": "The harbour unions have called a strike over the new shift rotas. The cranes at Port Selden stand still."
+  },
+  {
+   "id": "rail-strike",
+   "title": "Rail strike",
+   "text": "Ardescan Rail drivers have walked out over pay. Fennick junction is silent and commuters are queueing for buses."
+  },
+  {
+   "id": "nurses-strike",
+   "title": "Nurses down tools",
+   "text": "Nurses in Kessick and Port Selden have begun a two-day strike, keeping emergency wards open."
+  },
+  {
+   "id": "student-protest",
+   "title": "Students march",
+   "text": "Thousands of students marched from Lisle to Port Selden over tuition and police powers. Most of it was peaceful; some of it was not."
+  },
+  {
+   "id": "tractor-protest",
+   "title": "Tractors on the boulevard",
+   "text": "Farmers from Hallow Vale drove two hundred tractors into Port Selden to protest at grain prices. Traffic stopped for a day."
+  },
+  {
+   "id": "storm",
+   "title": "A storm off Saltreach",
+   "text": "A winter storm has battered the coast. Boats are lost at Saltreach and roofs are off in the Marrows."
+  },
+  {
+   "id": "flood",
+   "title": "The rivers rise",
+   "text": "Days of rain have pushed the rivers of Hallow Vale over their banks. Villages are cut off and the army is laying sandbags."
+  },
+  {
+   "id": "drought",
+   "title": "A dry spell",
+   "text": "No rain for five weeks. Wells are low in Hallow Vale and the reservoirs above Kessick are at a record low."
+  },
+  {
+   "id": "slump",
+   "title": "Markets tumble",
+   "text": "Share prices on the Selden exchange fell for a fourth day, and Corvane Mills announced short time. Economists speak of a slump."
+  },
+  {
+   "id": "boom",
+   "title": "Good times",
+   "text": "Exports to Orlesk are at a record and the shops of Fennick report their best month in years. The word in the cafés is 'boom'."
+  },
+  {
+   "id": "border",
+   "title": "Trouble on the border",
+   "text": "Vostra has moved troops close to the northern border for 'exercises'. Ardesca's reservists have been told to stay near a telephone."
+  },
+  {
+   "id": "minister-scandal",
+   "title": "A minister in trouble",
+   "text": "A minister in {gov} is accused of steering a road contract to a brother-in-law's firm. The minister denies it, at length."
+  },
+  {
+   "id": "opposition-scandal",
+   "title": "An opposition embarrassment",
+   "text": "{opp}'s treasurer has resigned after party funds turned up in a racehorse syndicate. The party calls it an accounting error."
+  },
+  {
+   "id": "festival",
+   "title": "The Lisle festival opens",
+   "text": "The Lisle festival has opened: theatre in the cloisters, music in the squares, and a play everyone says is about the government."
+  },
+  {
+   "id": "cup",
+   "title": "Cup fever",
+   "text": "Selden Harbour and Kessick Athletic have both reached the Harbour Cup final. The country can talk of nothing else."
+  },
+  {
+   "id": "fever",
+   "title": "A fever going round",
+   "text": "A winter fever is filling the wards in Oldwater and Kessick. Doctors ask the old and the frail to stay home."
+  },
+  {
+   "id": "owner-mill",
+   "title": "The owner goes shopping",
+   "text": "{owner} has bought a stake in Corvane Mills. Expect the paper's owner to take a sudden interest in the price of cotton, and in taxes."
+  },
+  {
+   "id": "owner-charity",
+   "title": "The owner finds a cause",
+   "text": "{owner} has joined the board of the Lisle Arts Trust and been photographed at a gallery opening, smiling. Their line may soften."
+  },
+  {
+   "id": "owner-burgled",
+   "title": "The owner is burgled",
+   "text": "Thieves took the silver from {owner}'s house in the Marrows. The owner now has strong views on policing."
+  },
+  {
+   "id": "owner-taxed",
+   "title": "The owner's tax bill",
+   "text": "{owner} has received a very large tax bill from {gov}, and has been heard asking what the state is for."
+  },
+  {
+   "id": "owner-workers",
+   "title": "The owner's conversion",
+   "text": "{owner} spent a night shift on the docks for a bet and came back moved. The owner now talks about 'the working people of this country'."
+  },
+  {
+   "id": "sister-roof",
+   "title": "A family matter",
+   "text": "Your sister's roof in Saltreach blew in. You sent 60 crowns, because of course you did."
+  },
+  {
+   "id": "landlord",
+   "title": "The landlord writes",
+   "text": "Your landlord has raised the rent by three crowns a day, citing 'the times'."
+  },
+  {
+   "id": "sweepstake",
+   "title": "Luck at last",
+   "text": "You won the newsroom sweepstake on the Tour of the Marrows: 30 crowns, and the sports desk's eternal suspicion."
+  },
+  {
+   "id": "award",
+   "title": "Shortlisted",
+   "text": "{paper}'s front pages are shortlisted for the Inkwell Prize. Rival editors send congratulations through their teeth."
+  },
+  {
+   "id": "lawyers-letter",
+   "title": "A lawyer's letter",
+   "text": "Lawyers for a Fennick property firm say {paper} printed things that were not true. They have a point. {owner} is not amused."
+  },
+  {
+   "id": "advertisers",
+   "title": "Advertisers pull out",
+   "text": "Brightwater Grocers has pulled its advertising, saying readers no longer trust {paper}. Others are thinking about it."
+  },
+  {
+   "id": "reader-letter",
+   "title": "A letter from a reader",
+   "text": "A retired teacher from Oldwater wrote in green ink to say {paper} is the only paper she believes. You pinned it above your desk."
+  },
+  {
+   "id": "newsroom-cat",
+   "title": "A newsroom cat",
+   "text": "A grey cat has moved into the newsroom and sleeps on the wire printer. The subeditors have named it Deadline."
+  },
+  {
+   "id": "colleague-held",
+   "title": "A colleague detained",
+   "text": "A reporter from {paper} was held overnight by the Directorate's police for photographing a checkpoint. She was released at dawn, without her camera."
+  },
+  {
+   "id": "coup-rumours",
+   "title": "Rumours in the barracks",
+   "text": "Officers have been heard saying, in the bars of Port Selden, that the country needs a firmer hand. The ministry denies everything."
+  },
+  {
+   "id": "press-freedom-rally",
+   "title": "A rally for the press",
+   "text": "Students and printers gathered outside the Ministry of Information to protest at censorship. They held up blank front pages."
+  },
+  {
+   "id": "harvest",
+   "title": "A bumper harvest",
+   "text": "Hallow Vale's barley came in at a record. Grain prices are falling and farmers are, unusually, smiling."
+  },
+  {
+   "id": "regional-unrest",
+   "title": "Unrest spreads",
+   "text": [
+    "Crowds gather in the squares as tempers fray far from Port Selden. {gov} calls for calm; the crowds call for {pm}.",
+    "The mood in the provinces has turned. Marches are planned for the weekend, and the constabulary has cancelled leave."
+   ]
+  }
+ ]
+}

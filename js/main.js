@@ -1,14 +1,11 @@
 // Column Inches: the newsroom. Draws the wire, the page, the map and the reports, and wires the
-// player's taps and drags to the rules (js/rules.js). Live stories come through js/wire.js.
-import { GROUPS, GROUP_IDS, PARTIES, PAPERS, OWNERS, SLOTS, TOPICS } from './world.js';
-import { loadBank } from './bank.js';
-import {
-  newGame, print, nextDay, replay, preview, blocked, leanOf, compact, ending, summary, sameGovernment,
-  stageCap, RULES, STAGE_NAMES,
-} from './rules.js';
-import { fill, govName } from './text.js';
-import { drawMap, miniCompass, SHORT } from './map.js';
-import { relayUrl, fetchWire, fetchEnding, within } from './wire.js';
+// player's taps and drags to the OpenColumns engine (vendor/opencolumns), which runs the game
+// folder in game/ (the world, its numbers, its scripts and its stories). Live stories come from
+// the player's own OpenRouter account, else the relay, else the archive (the engine's wire client).
+import { engineFromUrl } from '../vendor/opencolumns/src/browser.js';
+import { createWire, relayUrl, stamp } from '../vendor/opencolumns/src/wire.js';
+import { createOpenRouter, PROBLEMS, costPerDay, costText } from '../vendor/opencolumns/src/openrouter.js';
+import { drawMap, miniCompass } from './map.js';
 import { renderInstall } from './install.js';
 
 const $ = (s, root = document) => root.querySelector(s);
@@ -26,18 +23,38 @@ const h = (tag, attrs = {}, ...kids) => {
 };
 
 const SAVE_KEY = 'columninches.v1';
+const USED_KEY = 'columninches.openrouter';   // "1" once the player has connected (not the key)
 const WEEK = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
-const RELAY = relayUrl();
+const STAGE_NAMES = ['Quiet', 'A call from the ministry', 'A formal warning', 'A fine', 'A censor in the newsroom', 'Presses stopped'];
+const QUERY = new URLSearchParams(location.search);
+const RELAY = relayUrl(location.search, 'https://columninches.fantasymaps.org');
 const WAIT_MS = 3000;          // how long the next edition waits for a late live wire
 
-let bank = null;
-let st = null;
+let engine = null;             // the OpenColumns engine, with the game folder loaded
+let W = null;                  // its world
+let st = null;                 // the game state (plain JSON)
+let source = 'archive';        // where today's wire came from: openrouter, relay or archive
 let layout = {};
 let selected = null;           // a story picked from the wire, waiting for a slot
 let pickerSlot = null;
 let choice = null;             // the answer to the morning's offer
-let prefetch = null;           // { day, gov, promise, result }
-let titlePrefetch = null;      // { seed, promise }
+let titlePrefetch = null;      // { seed, sources, promise, result }
+let wire = null;               // the engine's wire client
+let models = [];               // OpenRouter's public list, for the picker
+
+// The player's own OpenRouter account (?openrouter=<url> points it at a test double).
+const openrouter = createOpenRouter({
+  base: QUERY.get('openrouter') || 'https://openrouter.ai',
+  label: 'Column Inches',
+  limit: 1,
+  expiration: '30-days',
+  title: 'Column Inches',
+  callbackUrl: new URL('vendor/opencolumns/web/openrouter-callback.html', document.baseURI).href,
+});
+
+const V = () => engine.view(st);
+const seat = () => st.seats[0];
+const fill = (text, extra) => engine.fill(st, text, extra);
 
 // ---------------------------------------------------------------------------------------------
 // Small helpers
@@ -63,8 +80,9 @@ function govWord(g) {
   return '';
 }
 const signed = (n, digits = 0) => (n > 0 ? '+' : n < 0 ? '−' : '±') + Math.abs(n).toFixed(digits);
-const storyById = (id) => st.wire.find((s) => s.id === id);
-const slotOf = (storyId) => SLOTS.find((s) => layout[s.id] && layout[s.id].story === storyId);
+const storyById = (id) => V().wire.find((s) => s.id === id);
+const slotOf = (storyId) => W.slots.find((s) => layout[s.id] && layout[s.id].story === storyId);
+const topicName = (t) => W.topics[t];
 
 function toast(text, ms = 3200) {
   const t = $('#toast');
@@ -74,11 +92,18 @@ function toast(text, ms = 3200) {
   toast.timer = setTimeout(() => t.classList.remove('on'), ms);
 }
 
+const SOURCE_TITLES = {
+  openrouter: 'Stories written for today by a language model, through your own OpenRouter account',
+  relay: 'Stories written for today by a language model, through the game\'s relay',
+  archive: 'Stories from the hand-written archive',
+  off: 'Stories from the hand-written archive (live news is off)',
+  checking: 'Asking for a live wire',
+};
 function setWireSource(src) {
   for (const e of $$('.wire-src')) {
-    e.dataset.wire = src;
-    e.textContent = src === 'live' ? 'live' : src === 'checking' ? 'checking…' : src === 'off' ? 'archive (relay off)' : 'archive';
-    e.title = src === 'live' ? 'Stories written for today by a language model, through the relay' : 'Stories from the hand-written archive';
+    e.dataset.wire = src === 'openrouter' || src === 'relay' ? 'live' : src === 'checking' ? 'checking' : 'bank';
+    e.textContent = stamp(src);
+    e.title = SOURCE_TITLES[src] || SOURCE_TITLES.archive;
   }
 }
 
@@ -93,14 +118,21 @@ function randomSeed() {
 // Saving
 
 function save() {
-  try { localStorage.setItem(SAVE_KEY, JSON.stringify({ state: st, layout })); } catch { /* private mode: no saves */ }
+  try { localStorage.setItem(SAVE_KEY, JSON.stringify({ state: st, layout, source })); } catch { /* private mode: no saves */ }
 }
+/** The saved game, if any. A save from before the engine (state v1) is played again from its log. */
 function loadSave() {
   try {
     const raw = localStorage.getItem(SAVE_KEY);
     if (!raw) return null;
     const v = JSON.parse(raw);
-    return v && v.state && v.state.v === 1 ? v : null;
+    if (!v || !v.state) return null;
+    if (v.state.v === 1 && Array.isArray(v.state.log)) {
+      const state = engine.replay(v.state.seed, v.state.log);
+      if (v.state.endingText) state.endingText = v.state.endingText;
+      return { state, layout: v.layout || {}, source: v.state.wireSource === 'live' ? 'relay' : 'archive' };
+    }
+    return v.state.v === 2 && v.state.engine === 'opencolumns' ? v : null;
   } catch { return null; }
 }
 function downloadSave() {
@@ -115,32 +147,18 @@ function downloadSave() {
 // The live wire, fetched ahead
 
 function startPrefetch() {
-  if (!RELAY || !st || st.phase === 'over') return;
-  const day = st.day + 1;
-  if (day > RULES.days) return;
-  const req = compact(st, day);
-  const p = { day, gov: JSON.parse(JSON.stringify(st.gov)), result: undefined };
-  p.promise = fetchWire(RELAY, req).then((r) => { p.result = r; return r; });
-  prefetch = p;
-}
-
-/** The live wire for the day about to start, if it is ready (or arrives within a few seconds). */
-async function liveFor(day) {
-  if (!RELAY) return null;
-  // A wire asked for under another government is stale: ask again, with today's state.
-  if (!prefetch || prefetch.day !== day || !sameGovernment({ gov: prefetch.gov }, st)) startPrefetch();
-  if (!prefetch || prefetch.day !== day) return null;
-  if (prefetch.result !== undefined) return prefetch.result;
-  return within(prefetch.promise, WAIT_MS, null);
+  if (!wire || !st || st.phase === 'over') return;
+  wire.prefetch(st, seat());
 }
 
 function startTitlePrefetch(seed) {
-  if (!RELAY || !bank) { setWireSource(RELAY ? 'bank' : 'off'); return; }
-  const probe = newGame(bank, { seed });
-  const p = { seed, result: undefined };
-  p.promise = fetchWire(RELAY, compact(probe, 1)).then((r) => {
+  if (!wire || !engine) return;
+  const sources = wire.sources.join();
+  if (!sources) { titlePrefetch = null; setWireSource('off'); return; }
+  const p = { seed, sources, result: undefined };
+  p.promise = wire.firstDay(seed).then((r) => {
     p.result = r;
-    if (titlePrefetch === p) setWireSource(r ? 'live' : 'bank');
+    if (titlePrefetch === p && $('#app').hidden) setWireSource(r.stories ? r.source : 'archive');
     return r;
   });
   titlePrefetch = p;
@@ -153,12 +171,14 @@ function startTitlePrefetch(seed) {
 async function begin(seed) {
   seed = (seed || '').trim() || randomSeed();
   $('#btn-new').disabled = true;
-  let live = null;
-  if (RELAY) {
-    if (!titlePrefetch || titlePrefetch.seed !== seed) startTitlePrefetch(seed);
-    live = titlePrefetch.result !== undefined ? titlePrefetch.result : await within(titlePrefetch.promise, WAIT_MS, null);
+  let live = { stories: null, source: wire.sources.length ? 'archive' : 'off' };
+  if (wire.sources.length) {
+    if (!titlePrefetch || titlePrefetch.seed !== seed || titlePrefetch.sources !== wire.sources.join()) startTitlePrefetch(seed);
+    live = titlePrefetch.result !== undefined ? titlePrefetch.result
+      : await Promise.race([titlePrefetch.promise, new Promise((r) => setTimeout(() => r({ stories: null, source: 'archive' }), WAIT_MS))]);
   }
-  st = newGame(bank, { seed, live });
+  st = engine.newGame({ seed, live: live.stories });
+  source = live.stories ? live.source : live.source === 'off' ? 'off' : 'archive';
   layout = {};
   $('#btn-new').disabled = false;
   enterNewsroom();
@@ -169,7 +189,7 @@ function enterNewsroom() {
   $('#title').hidden = true;
   $('#end').hidden = true;
   $('#app').hidden = false;
-  setWireSource(st.wireSource);
+  setWireSource(V().wireSource === 'live' ? source : wire.sources.length ? 'archive' : 'off');
   render();
   save();
   if (st.phase === 'report') showReport();
@@ -181,7 +201,7 @@ function enterNewsroom() {
 function doPrint() {
   if (!layout.lead && !confirm('The lead slot is empty. Print anyway?')) return;
   try {
-    print(st, bank, layout);
+    engine.print(st, layout);
   } catch (e) {
     toast(String(e.message || e));
     return;
@@ -197,28 +217,29 @@ function doPrint() {
 async function doNext() {
   const btn = $('#btn-next');
   if (st.phase === 'over') { hideOverlay('#report'); showEnd(); return; }
-  if (st.pending && !choice) { toast('Answer the offer first.'); return; }
+  if (V().pending && !choice) { toast('Answer the offer first.'); return; }
   btn.disabled = true;
   btn.textContent = 'Setting the type…';
-  const live = await liveFor(st.day + 1);
-  const before = st.paper;
-  nextDay(st, bank, live, choice);
-  if (choice === 'accept' && st.paper !== before) note('offer-accepted');
+  const live = await wire.liveFor(st, st.day + 1, seat());
+  const before = V().paper;
+  engine.nextDay(st, { live: live.stories, choices: choice ? { [seat()]: choice } : {} });
+  source = live.stories ? live.source : live.source === 'off' ? 'off' : 'archive';
+  if (choice === 'accept' && V().paper !== before) note('offer-accepted');
   else if (choice === 'decline') note('offer-declined');
   choice = null;
   btn.disabled = false;
   btn.textContent = 'Next edition';
   hideOverlay('#report');
-  setWireSource(st.wireSource);
+  setWireSource(source);
   render();
   save();
   startPrefetch();
 }
 
 function note(id) {
-  const e = bank.events.system[id];
+  const e = engine.bank.texts[id];
   if (!e) return;
-  toast(`${fill(st, e.title)}: ${fill(st, Array.isArray(e.text) ? e.text[0] : e.text)}`, 6000);
+  toast(`${fill(e.title)}: ${fill(Array.isArray(e.text) ? e.text[0] : e.text)}`, 6000);
 }
 
 // ---------------------------------------------------------------------------------------------
@@ -233,46 +254,48 @@ function render() {
 }
 
 function renderBar() {
-  $('#day-n').textContent = `Day ${st.day} of ${RULES.days}`;
-  $('#date').textContent = dateOf(st.day);
-  $('#g-circ').textContent = st.circulation.toLocaleString('en');
-  $('#g-cred').style.width = `${Math.round(st.cred * 100)}%`;
-  $('#g-cred').parentElement.title = `Credibility ${Math.round(st.cred * 100)}`;
-  $('#g-owner').style.width = `${Math.round(st.owner.favor)}%`;
-  $('#g-owner').parentElement.title = `Owner's favour ${Math.round(st.owner.favor)}`;
-  $('#g-warn').textContent = '✕'.repeat(st.owner.warnings);
-  $('#g-ministry').style.width = `${Math.round(st.gov.pressure)}%`;
-  $('#g-ministry').parentElement.title = `Pressure ${Math.round(st.gov.pressure)}: ${STAGE_NAMES[st.gov.stage]}`;
-  $('#g-savings').textContent = st.you.savings;
-  $('#g-conscience').textContent = `conscience ${Math.round(st.you.conscience)}`;
-  const paper = PAPERS[st.paper];
+  const v = V();
+  $('#day-n').textContent = `Day ${v.day} of ${W.days}`;
+  $('#date').textContent = dateOf(v.day);
+  $('#g-circ').textContent = v.circulation.toLocaleString('en');
+  $('#g-cred').style.width = `${Math.round(v.cred * 100)}%`;
+  $('#g-cred').parentElement.title = `Credibility ${Math.round(v.cred * 100)}`;
+  $('#g-owner').style.width = `${Math.round(v.owner.favor)}%`;
+  $('#g-owner').parentElement.title = `Owner's favour ${Math.round(v.owner.favor)}`;
+  $('#g-warn').textContent = '✕'.repeat(v.owner.warnings);
+  $('#g-ministry').style.width = `${Math.round(v.gov.pressure)}%`;
+  $('#g-ministry').parentElement.title = `Pressure ${Math.round(v.gov.pressure)}: ${STAGE_NAMES[v.gov.stage]}`;
+  $('#g-savings').textContent = v.you.savings;
+  $('#g-conscience').textContent = `conscience ${Math.round(v.you.conscience)}`;
+  const paper = W.papers[v.paper];
   $('#paper-name').textContent = paper.name;
   $('#ear-left').textContent = paper.motto;
-  $('#ear-right').textContent = st.flags.censor ? 'Passed by the Ministry of Information' : `Owner: ${OWNERS[st.owner.id].name}`;
-  $('#dl-no').textContent = `No. ${4400 + st.day}`;
-  $('#dl-date').textContent = `Port Selden, ${dateOf(st.day)}`;
-  $('#page').classList.toggle('censored', !!st.flags.censor);
+  $('#ear-right').textContent = v.flags.censor ? 'Passed by the Ministry of Information' : `Owner: ${W.owners[v.owner.id].name}`;
+  $('#dl-no').textContent = `No. ${4400 + v.day}`;
+  $('#dl-date').textContent = `${W.country.capital}, ${dateOf(v.day)}`;
+  $('#page').classList.toggle('censored', !!v.flags.censor);
 }
 
 function renderWire() {
   const list = $('#wire-list');
   list.replaceChildren();
-  const order = [...st.wire].sort((a, b) => b.importance - a.importance);
+  const v = V();
+  const order = [...v.wire].sort((a, b) => b.importance - a.importance);
   let free = 0;
   for (const s of order) {
     const at = slotOf(s.id);
     if (!at) free++;
-    const groups = s.groups.map((g) => GROUPS[g].name).join(', ');
+    const groups = s.groups.map((g) => W.groups[g].name).join(', ');
     const li = h('li', {
       class: `tape${at ? ' used' : ''}${selected === s.id ? ' picked' : ''}`,
       draggable: 'true', tabindex: '0', 'data-story': s.id,
-      'aria-label': `${TOPICS[s.topic]}, importance ${s.importance}: ${fill(st, s.facts)}${at ? ` (on the page: ${at.name})` : ''}`,
+      'aria-label': `${topicName(s.topic)}, importance ${s.importance}: ${fill(s.facts)}${at ? ` (on the page: ${at.name})` : ''}`,
     },
     h('div', { class: 'tape-head' },
-      h('span', { class: 'tape-topic' }, TOPICS[s.topic].toUpperCase()),
+      h('span', { class: 'tape-topic' }, topicName(s.topic).toUpperCase()),
       h('span', { class: 'tape-imp', title: `Importance ${s.importance} of 5` }, dots(s.importance)),
-      st.wireSource === 'live' ? h('span', { class: 'tape-live' }, 'LIVE') : null),
-    h('p', { class: 'tape-facts' }, fill(st, s.facts)),
+      v.wireSource === 'live' ? h('span', { class: 'tape-live' }, 'LIVE') : null),
+    h('p', { class: 'tape-facts' }, fill(s.facts)),
     h('div', { class: 'tape-foot' },
       h('span', { class: 'tape-groups' }, `Read by: ${groups}`),
       at ? h('span', { class: 'tape-at' }, `▸ ${at.name}`) : null));
@@ -290,7 +313,7 @@ function pickStory(id) {
   const s = selected && storyById(selected);
   $('#placing').hidden = !s;
   if (s) {
-    $('#placing-what').textContent = `${TOPICS[s.topic]} — ${fill(st, s.facts).slice(0, 70)}…`;
+    $('#placing-what').textContent = `${topicName(s.topic)} — ${fill(s.facts).slice(0, 70)}…`;
     if (matchMedia('(max-width: 759px)').matches) setTab('page');
   }
   renderWire();
@@ -300,7 +323,7 @@ function pickStory(id) {
 function renderPage() {
   for (const el of $$('.slot')) {
     const id = el.dataset.slot;
-    const slot = SLOTS.find((s) => s.id === id);
+    const slot = W.slots.find((s) => s.id === id);
     const p = layout[id];
     el.replaceChildren();
     el.classList.toggle('filled', !!p);
@@ -317,11 +340,11 @@ function renderPage() {
     const k = s.slants.find((x) => x.id === p.slant);
     const [word, cls] = spinWord(k.spin);
     el.draggable = true;
-    el.setAttribute('aria-label', `${slot.name}: ${fill(st, k.headline)}. Slant: ${k.label}. Tap to change.`);
+    el.setAttribute('aria-label', `${slot.name}: ${fill(k.headline)}. Slant: ${k.label}. Tap to change.`);
     el.append(
-      h('div', { class: 'kicker' }, h('span', {}, TOPICS[s.topic]), h('span', { class: `spin ${cls}` }, word)),
-      h('h3', { class: 'hl' }, fill(st, k.headline)),
-      h('p', { class: 'lede' }, fill(st, k.lede)),
+      h('div', { class: 'kicker' }, h('span', {}, topicName(s.topic)), h('span', { class: `spin ${cls}` }, word)),
+      h('h3', { class: 'hl' }, fill(k.headline)),
+      h('p', { class: 'lede' }, fill(k.lede)),
       h('div', { class: 'slot-tools' },
         h('button', { class: 'slant-btn', onclick: (e) => { e.stopPropagation(); openPicker(id); } }, `${k.label} ▾`),
         h('button', { class: 'x-btn', 'aria-label': 'Take it off the page', title: 'Take it off the page', onclick: (e) => { e.stopPropagation(); unplace(id); } }, '×')),
@@ -340,7 +363,7 @@ function placeStory(slotId, storyId) {
     if (!layout[from.id]) delete layout[from.id];
   }
   const keep = prev && prev.story === storyId ? prev.slant : null;
-  const straight = s.slants.find((k) => k.spin <= 0.1 && !blocked(st, k)) || s.slants.find((k) => !blocked(st, k));
+  const straight = s.slants.find((k) => k.spin <= 0.1 && !engine.blocked(st, k)) || s.slants.find((k) => !engine.blocked(st, k));
   layout[slotId] = { story: storyId, slant: keep || (from && from.id !== slotId ? (layout[slotId]?.slant || straight.id) : straight.id) };
   if (from && from.id !== slotId) layout[slotId].slant = (from && prevSlant(from.id, storyId)) || layout[slotId].slant;
   selected = null;
@@ -365,8 +388,8 @@ function slotTapped(slotId) {
 
 function renderForecastAndMap() {
   let pv = null;
-  try { pv = preview(st, layout); } catch { pv = null; }
-  drawMap($('#map'), st, { lean: pv && pv.lean });
+  try { pv = engine.preview(st, layout); } catch { pv = null; }
+  drawMap($('#map'), V(), W, { lean: pv && pv.lean });
   const f = $('#forecast');
   f.replaceChildren();
   if (!pv || !pv.count) {
@@ -374,7 +397,8 @@ function renderForecastAndMap() {
     return;
   }
   const owner = pv.owner > 0.2 ? ['pleased', 'good'] : pv.owner > -0.05 ? ['content', 'ok'] : pv.owner > -0.35 ? ['displeased', 'bad'] : ['furious', 'worse'];
-  const tol = 0.5 + 0.7 * Math.min(1.5, Math.max(0, st.gov.line.soc + 0.5));
+  const T = W.rules.government.tolerance;
+  const tol = T[0] + T[1] * Math.min(T[3], Math.max(0, st.gov.line[W.rules.government.authorityAxis] + T[2]));
   const heat = pv.ministry * tol;
   const ministry = heat < 0.4 ? ['calm', 'good'] : heat < 1.2 ? ['irritated', 'bad'] : ['angry', 'worse'];
   const trust = pv.spin <= 0.12 ? ['gains', 'good'] : pv.spin <= 0.3 ? ['holds', 'ok'] : pv.spin <= 0.5 ? ['slips', 'bad'] : ['bleeds', 'worse'];
@@ -389,11 +413,12 @@ function renderStatus() {
   const d = $('#status');
   d.replaceChildren();
   const row = (k, v) => d.append(h('dt', {}, k), h('dd', {}, v));
-  row('Government', `${govName(st)}${st.gov.kind === 'junta' ? '' : ` (PM ${PARTIES[st.gov.parties[0]].pm})`}`);
-  row('Next election', st.gov.kind === 'junta' ? 'suspended' : st.nextElection <= RULES.days ? `day ${st.nextElection}` : 'after the month');
-  row('Ministry', `${STAGE_NAMES[st.gov.stage]}${stageCap(st) < 5 ? '' : ''}`);
-  row('Owner', `${OWNERS[st.owner.id].name}, ${OWNERS[st.owner.id].desc}`);
-  const flags = Object.keys(st.flags).filter((k) => !['coalition'].includes(k));
+  const v = V();
+  row('Government', `${engine.govName(st)}${v.gov.kind === 'junta' ? '' : ` (PM ${W.parties[v.gov.parties[0]].pm})`}`);
+  row('Next election', v.gov.kind === 'junta' ? 'suspended' : v.nextElection <= W.days ? `day ${v.nextElection}` : 'after the month');
+  row('Ministry', STAGE_NAMES[v.gov.stage]);
+  row('Owner', `${W.owners[v.owner.id].name}, ${W.owners[v.owner.id].desc}`);
+  const flags = Object.keys(v.flags).filter((k) => !['coalition'].includes(k));
   if (flags.length) row('In the news', flags.join(', '));
   const top = $$('.legend-row', d);
   top.forEach((e) => e.remove());
@@ -407,20 +432,20 @@ function openPicker(slotId) {
   if (!p) return;
   pickerSlot = slotId;
   const s = storyById(p.story);
-  $('#picker-title').textContent = `${TOPICS[s.topic].toUpperCase()} · ${dots(s.importance)} · ${SLOTS.find((x) => x.id === slotId).name.toUpperCase()}`;
-  $('#picker-facts').textContent = fill(st, s.facts);
+  $('#picker-title').textContent = `${topicName(s.topic).toUpperCase()} · ${dots(s.importance)} · ${W.slots.find((x) => x.id === slotId).name.toUpperCase()}`;
+  $('#picker-facts').textContent = fill(s.facts);
   const ul = $('#picker-list');
   ul.replaceChildren();
   for (const k of s.slants) {
     const [word, cls] = spinWord(k.spin);
-    const no = blocked(st, k);
-    const lean = leanOf(st, k);
+    const no = engine.blocked(st, k);
+    const lean = engine.leanOf(st, k);
     const li = h('li', { class: `slant${k.id === p.slant ? ' on' : ''}${no ? ' struck' : ''}` },
       h('button', { class: 'slant-pick', disabled: no, 'aria-pressed': k.id === p.slant ? 'true' : 'false', onclick: () => chooseSlant(k.id) },
         h('div', { class: 'slant-top' }, h('span', { class: 'slant-label' }, k.label), h('span', { class: `spin ${cls}` }, word), govWord(k.gov) ? h('span', { class: 'gov-word' }, govWord(k.gov)) : null),
         h('div', { class: 'slant-body' },
-          h('div', {}, h('div', { class: 'hl small' }, fill(st, k.headline)), h('p', { class: 'lede small' }, fill(st, k.lede))),
-          miniCompass(lean, st)),
+          h('div', {}, h('div', { class: 'hl small' }, fill(k.headline)), h('p', { class: 'lede small' }, fill(k.lede))),
+          miniCompass(lean, V(), W)),
         no ? h('div', { class: 'stamp-censor' }, 'Struck by the censor') : null));
     ul.append(li);
   }
@@ -439,9 +464,10 @@ function chooseSlant(id) {
 // The morning after
 
 function showReport() {
-  const r = st.report;
+  const v = V();
+  const r = v.report;
   if (!r) return;
-  $('#report-sub').textContent = `${PAPERS[st.paper].name} · after the edition of day ${r.day}`;
+  $('#report-sub').textContent = `${W.papers[v.paper].name} · after the edition of day ${r.day}`;
   const fig = $('#report-figures');
   fig.replaceChildren();
   const row = (k, v, d, good) => fig.append(h('tr', {}, h('th', {}, k), h('td', {}, v), h('td', { class: d === 0 ? 'd' : (d > 0) === good ? 'd up' : 'd down' }, d === 0 ? '' : signed(d))));
@@ -457,8 +483,8 @@ function showReport() {
   moves.replaceChildren();
   if (r.moves.length) {
     const words = r.moves.slice(0, 4).map((m) => {
-      const dir = Math.abs(m.d.econ) >= Math.abs(m.d.soc) ? (m.d.econ < 0 ? 'the state' : 'the market') : (m.d.soc < 0 ? 'liberty' : 'order');
-      return `${GROUPS[m.group].name} toward ${dir}`;
+      const ax = W.axes.reduce((a, b) => (Math.abs(m.d[b.id]) > Math.abs(m.d[a.id]) ? b : a));
+      return `${W.groups[m.group].name} toward ${m.d[ax.id] < 0 ? ax.low.label : ax.high.label}`;
     });
     moves.append(h('p', { class: 'line moves' }, h('b', {}, 'Opinion moved: '), `${words.join('; ')}.`));
   }
@@ -467,7 +493,7 @@ function showReport() {
   for (const e of r.events) {
     const clip = h('div', { class: `clipping${e.world ? '' : ' sys'} ev-${e.id}` }, h('h3', {}, e.title), h('p', {}, e.text));
     if (e.id.startsWith('election') && r.election) clip.append(electionBars(r.election));
-    if (e.choices && st.pending) {
+    if (e.choices && v.pending) {
       const box = h('div', { class: 'choices' });
       for (const c of e.choices) {
         box.append(h('button', { class: `btn${choice === c.id ? ' on' : ''}`, 'data-choice': c.id, onclick: () => { choice = c.id; $$('.choices .btn').forEach((b) => b.classList.toggle('on', b.dataset.choice === c.id)); } }, c.label));
@@ -476,11 +502,13 @@ function showReport() {
     }
     ev.append(clip);
   }
-  $('#report-wire').textContent = st.phase === 'over' ? '' : RELAY ? 'The night wire is coming in…' : '';
-  if (RELAY && st.phase !== 'over') {
-    if (!prefetch || prefetch.day !== st.day + 1 || !sameGovernment({ gov: prefetch.gov }, st)) startPrefetch();
-    const p = prefetch;
-    p?.promise.then((res) => { if (prefetch === p && !$('#report').hidden) $('#report-wire').textContent = res ? 'Tomorrow\'s wire: live.' : 'Tomorrow\'s wire: from the archive.'; });
+  $('#report-wire').textContent = st.phase === 'over' ? '' : wire.sources.length ? 'The night wire is coming in…' : '';
+  if (wire.sources.length && st.phase !== 'over') {
+    startPrefetch();
+    const p = wire.pending;
+    p?.promise.then((res) => {
+      if (wire.pending === p && !$('#report').hidden) $('#report-wire').textContent = res.stories ? `Tomorrow's wire: ${stamp(res.source)}.` : 'Tomorrow\'s wire: from the archive.';
+    });
   }
   $('#btn-next').textContent = st.phase === 'over' ? 'The last edition' : 'Next edition';
   showOverlay('#report');
@@ -492,8 +520,8 @@ function electionBars(el) {
   for (const p of order) {
     const pct = Math.round(el.votes[p] * 100);
     box.append(h('div', { class: `bar-row${el.gov.parties.includes(p) ? ' won' : ''}` },
-      h('span', { class: 'bar-name' }, PARTIES[p].name),
-      h('span', { class: 'bar-track' }, h('i', { style: `width:${pct}%;background:${PARTIES[p].colour}` })),
+      h('span', { class: 'bar-name' }, W.parties[p].name),
+      h('span', { class: 'bar-track' }, h('i', { style: `width:${pct}%;background:${W.parties[p].colour}` })),
       h('span', { class: 'bar-pct' }, `${pct}%`)));
   }
   return box;
@@ -503,14 +531,14 @@ function electionBars(el) {
 // The end
 
 function showEnd() {
-  const end = st.endingText || ending(st, bank);
-  const sum = summary(st);
+  const end = st.endingText || engine.ending(st);
+  const sum = engine.summary(st);
   $('#app').hidden = true;
   $('#end').hidden = false;
-  $('#end-paper').textContent = PAPERS[st.paper].name;
+  $('#end-paper').textContent = W.papers[V().paper].name;
   $('#end-day').textContent = `Day ${st.day} · ${dateOf(st.day)}`;
   paintEnding(end);
-  drawMap($('#end-map'), st, { trails: 40 });
+  drawMap($('#end-map'), V(), W, { trails: 40 });
   const fig = $('#end-figures');
   fig.replaceChildren();
   const row = (k, v) => fig.append(h('tr', {}, h('th', {}, k), h('td', {}, v)));
@@ -521,12 +549,12 @@ function showEnd() {
   row('Savings', `${sum.savings} cr`);
   row('Governments', sum.governments.join(' → '));
   save();
-  if (!st.endingText && RELAY) {
+  if (!st.endingText && wire.sources.length) {
     $('#end-source').textContent = 'The wire is writing the last word…';
-    const req = { ...sum, seed: st.seed, headlines: st.history.map((x) => x.headline).filter(Boolean).slice(-12) };
-    fetchEnding(RELAY, req).then((live) => {
+    const req = { ...sum, seed: st.seed, headlines: V().history.map((x) => x.headline).filter(Boolean).slice(-12) };
+    wire.ending(req).then((live) => {
       if (live && st && st.phase === 'over' && !st.endingText) {
-        st.endingText = { ...live, source: 'live' };
+        st.endingText = { ...live };
         save();
         paintEnding(st.endingText);
       } else if (!st.endingText) $('#end-source').textContent = 'From the archive.';
@@ -537,7 +565,8 @@ function showEnd() {
 function paintEnding(end) {
   $('#end-title').textContent = end.title;
   $('#end-text').replaceChildren(...end.paragraphs.map((p) => h('p', {}, p)));
-  $('#end-source').textContent = end.source === 'live' ? 'Written by the wire for this game.' : 'From the archive.';
+  $('#end-source').textContent = end.source === 'openrouter' ? 'Written for this game through your OpenRouter account.'
+    : end.source === 'relay' || end.source === 'live' ? 'Written by the wire for this game.' : 'From the archive.';
 }
 
 // ---------------------------------------------------------------------------------------------
@@ -550,13 +579,14 @@ function setTab(tab) {
   for (const b of $$('#tabs button')) b.classList.toggle('on', b.dataset.tab === tab);
 }
 
-function wire() {
+function bindEvents() {
   $('#btn-new').addEventListener('click', () => begin($('#seed').value));
   $('#btn-continue').addEventListener('click', () => {
     const s = loadSave();
     if (!s) return;
     st = s.state;
     layout = s.layout || {};
+    source = s.source || 'archive';
     enterNewsroom();
   });
   $('#btn-help').addEventListener('click', () => showOverlay('#help'));
@@ -567,8 +597,9 @@ function wire() {
     try {
       const data = JSON.parse(await f.text());
       if (data.game !== 'columninches' || !Array.isArray(data.log)) throw new Error('not a Column Inches save');
-      st = replay(bank, data.seed, data.log);
+      st = engine.replay(data.seed, data.log);
       layout = {};
+      source = V().wireSource === 'live' ? 'relay' : 'archive';
       enterNewsroom();
     } catch (err) {
       toast(`Could not load: ${err.message}`);
@@ -578,7 +609,7 @@ function wire() {
   $('#btn-next').addEventListener('click', doNext);
   $('#placing-cancel').addEventListener('click', () => pickStory(selected));
   $('#picker-remove').addEventListener('click', () => { if (pickerSlot) unplace(pickerSlot); hideOverlay('#picker'); });
-  $('#btn-menu').addEventListener('click', () => { $('#m-seed').textContent = st.seed; showOverlay('#menu'); });
+  $('#btn-menu').addEventListener('click', () => { $('#m-seed').textContent = st.seed; renderLive(); showOverlay('#menu'); });
   $('#m-help').addEventListener('click', () => { hideOverlay('#menu'); showOverlay('#help'); });
   $('#m-save').addEventListener('click', downloadSave);
   $('#btn-save').addEventListener('click', downloadSave);
@@ -634,8 +665,8 @@ function showTitle() {
   for (const id of ['#report', '#picker', '#menu']) hideOverlay(id);
   const s = loadSave();
   $('#btn-continue').hidden = !(s && s.state.phase !== 'over');
-  if (s && s.state.phase !== 'over') $('#btn-continue').textContent = `Continue (${PAPERS[s.state.paper].name}, day ${s.state.day})`;
-  const seed = new URLSearchParams(location.search).get('seed') || randomSeed();
+  if (s && s.state.phase !== 'over') $('#btn-continue').textContent = `Continue (${W.papers[engine.view(s.state).paper].name}, day ${s.state.day})`;
+  const seed = QUERY.get('seed') || randomSeed();
   $('#seed').value = seed;
   startTitlePrefetch(seed);
   $('#seed').onchange = () => startTitlePrefetch($('#seed').value.trim());
@@ -644,29 +675,98 @@ function showTitle() {
 // A handle for scripted checks (tests drive the game with it).
 window.__columninches = {
   get state() { return st; },
+  get view() { return st && V(); },
   get layout() { return layout; },
-  get bank() { return bank; },
+  get engine() { return engine; },
+  get source() { return source; },
   place(slotId, storyId, slantId) { placeStory(slotId, storyId); if (slantId) { layout[slotId].slant = slantId; render(); } },
   print: doPrint,
   next: (c) => { if (c) choice = c; return doNext(); },
   begin,
   relay: RELAY,
+  openrouter,
 };
 
+// ---------------------------------------------------------------------------------------------
+// Live news with the player's own OpenRouter account
+
+function renderLive() {
+  if (!W) return;
+  const used = (() => { try { return localStorage.getItem(USED_KEY) === '1'; } catch { return false; } })();
+  const chosen = models.find((m) => m.id === openrouter.model);
+  const cost = costText(costPerDay(chosen));
+  for (const slot of $$('.live-slot')) {
+    slot.replaceChildren();
+    if (openrouter.connected) {
+      const pick = h('select', { 'aria-label': 'Model', onchange: (e) => { openrouter.model = e.target.value; renderLive(); restartWire(); } });
+      for (const id of [...new Set([openrouter.model, ...(W.relay.models || [])])]) {
+        const m = models.find((x) => x.id === id);
+        if (id !== openrouter.model && models.length && (!m || !m.structured)) continue;
+        const c = costText(costPerDay(m));
+        pick.append(h('option', { value: id, selected: id === openrouter.model }, `${m ? m.name.replace(/^[^:]*:\s*/, '') : id}${c ? ` — ${c}` : ''}`));
+      }
+      slot.append(
+        h('p', { class: 'live-on' }, h('b', {}, 'Live news'), ' from your OpenRouter account.'),
+        h('div', { class: 'live-row' }, pick,
+          h('button', { class: 'btn ghost small', onclick: () => { openrouter.disconnect(); renderLive(); restartWire(); } }, 'Disconnect')),
+        h('p', { class: 'hint' }, 'The key stays in this tab and is forgotten when you close it. ',
+          h('a', { href: 'https://openrouter.ai/settings/keys', target: '_blank', rel: 'noopener' }, 'Revoke it on OpenRouter'), '.'));
+    } else if (openrouter.waiting) {
+      slot.append(h('p', {}, 'Waiting for OpenRouter… ', h('button', { class: 'btn ghost small', onclick: () => openrouter.cancel() }, 'Cancel')));
+    } else {
+      slot.append(
+        h('button', { class: 'btn ghost', onclick: connectOpenRouter }, used ? 'Reconnect OpenRouter' : 'Live news: connect OpenRouter'),
+        h('p', { class: 'hint' }, `Stories written for each day by a language model, with your own OpenRouter account: you pay OpenRouter directly (${cost || 'a fraction of a cent to a few cents a day'}), and the key stays in this tab.`));
+    }
+  }
+}
+
+async function connectOpenRouter() {
+  try {
+    const p = openrouter.connect({ beforeRedirect: () => { if (st) save(); } });
+    renderLive();
+    await p;
+    try { localStorage.setItem(USED_KEY, '1'); } catch { /* fine */ }
+    toast('Connected: tomorrow\'s wire comes from your OpenRouter account.');
+  } catch (e) {
+    if (e && e.message !== 'cancelled') toast(String(e.message || e));
+  }
+  renderLive();
+  restartWire();
+}
+
+/** The sources changed: ask again, from the right place. */
+function restartWire() {
+  if (!$('#title').hidden) startTitlePrefetch($('#seed').value.trim());
+  else if (st && st.phase !== 'over') startPrefetch();
+}
+
 async function boot() {
-  wire();
+  bindEvents();
   renderInstall?.();
   try {
-    bank = await loadBank();
+    engine = await engineFromUrl(new URL('../game/', import.meta.url));
+    W = engine.world;
   } catch (e) {
-    document.body.append(h('p', { class: 'fatal' }, `The archive could not be loaded: ${e.message}`));
+    document.body.append(h('p', { class: 'fatal' }, `The game could not be loaded: ${e.message}`));
     window.WavedashHook?.ready();
     return;
   }
+  wire = createWire({ engine, relay: RELAY, openrouter, wait: WAIT_MS, onProblem: (p) => toast(PROBLEMS[p] || PROBLEMS.fail, 6000) });
+  openrouter.on(() => renderLive());
+  openrouter.models().then((list) => { models = list; renderLive(); });
+  // Back from OpenRouter after a full-page sign-in (when the popup was blocked)?
+  openrouter.completeRedirect().then((ok) => {
+    if (!ok) return;
+    try { localStorage.setItem(USED_KEY, '1'); } catch { /* fine */ }
+    toast('Connected: live news from your OpenRouter account.');
+    restartWire();
+  }, (e) => toast(String(e.message || e)));
+  renderLive();
   showTitle();
   window.WavedashHook?.ready();
   // Open a game straight away with ?play (scripted checks) or ?seed=… plus ?play.
-  if (new URLSearchParams(location.search).has('play')) begin($('#seed').value);
+  if (QUERY.has('play')) begin($('#seed').value);
 }
 
 boot();

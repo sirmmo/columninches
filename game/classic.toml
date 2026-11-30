@@ -1,0 +1,8 @@
+# The classic model: Column Inches as it was released. One market for the whole country, reader
+# groups that drift home on their own; the regions only say where the readers live. It replays
+# the released game's results exactly (tests/replay.test.mjs).
+[market]
+mode = "national"
+
+[opinion]
+model = "groups"

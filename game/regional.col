@@ -1,0 +1,30 @@
+# The regional model's place events: what unrest does, and storms and strikes that make a region
+# care more about the weather or about work for a while (the maps Interest.<topic>, which sell
+# stories on that topic there).
+
+event regional-unrest
+    phase world
+    scope place
+    if map Unrest greater 4
+    if noFlag protest
+    chance 0.35
+    do flag protest 3
+    do map Unrest set 1
+    do raise regional-unrest
+end
+
+event storm-watch
+    phase politics
+    scope place
+    if flag storm
+    if map Pop.farmers atLeast 3
+    do map Interest.weather add 1.5 radius 1
+end
+
+event strike-watch
+    phase politics
+    scope place
+    if flag strike
+    if map Pop.dockworkers atLeast 3
+    do map Interest.labour add 1.2 radius 1
+end

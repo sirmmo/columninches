@@ -1,12 +1,14 @@
-// The game's side of the live wire: whatever the relay sends is checked again, and anything
-// malformed, late or refused falls back to the archive.
+// The game's side of the live wire: whatever comes back is checked again, and anything malformed,
+// late or refused falls back to the archive. (The engine's own tests cover the player's OpenRouter
+// key, the relay and the archive in order: vendor/opencolumns, tests/wire.test.mjs upstream.)
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { repairWire, repairEnding, checkStory } from '../js/schema.js';
-import { relayUrl, fetchWire, within } from '../js/wire.js';
-import { loadBank } from './load.mjs';
+import { game, engine } from './load.mjs';
+import { storyTools } from '../vendor/opencolumns/src/story.js';
+import { relayUrl, createWire, within } from '../vendor/opencolumns/src/wire.js';
 
-const bank = loadBank();
+const { repairWire, repairEnding, checkStory } = storyTools(game.world);
+const bank = { stories: game.content.stories };
 const raw = () => JSON.parse(JSON.stringify(bank.stories.slice(20, 31))).map(({ id, when, ...s }) => s);
 
 test('a good wire is kept, re-identified for its day', () => {
@@ -31,15 +33,18 @@ test('a bad wire is repaired or refused', () => {
 });
 
 test('the relay URL: the default, ?relay=, and ?relay=off', () => {
-  assert.equal(relayUrl(''), 'https://columninches.fantasymaps.org');
+  assert.equal(relayUrl('', 'https://columninches.fantasymaps.org'), 'https://columninches.fantasymaps.org');
   assert.equal(relayUrl('?relay=http://127.0.0.1:9000/'), 'http://127.0.0.1:9000');
   assert.equal(relayUrl('?relay=off'), null);
 });
 
-test('an unreachable or slow relay gives null, quickly', async () => {
+test('an unreachable relay gives the archive, quickly', async () => {
+  const en = await engine();
   const t0 = Date.now();
-  assert.equal(await fetchWire('http://127.0.0.1:9', { day: 2 }, 2000), null);
+  const wire = createWire({ engine: en, relay: 'http://127.0.0.1:9', timeout: 2000 });
+  const r = await wire.fetchDay(en.compact(en.newGame({ seed: 'down' })));
+  assert.deepEqual(r, { stories: null, source: 'archive' });
   assert.equal(await within(new Promise(() => {}), 50, 'late'), 'late');
   assert.ok(Date.now() - t0 < 3000);
-  assert.equal(await fetchWire(null, { day: 2 }), null);
+  assert.deepEqual(await createWire({ engine: en }).liveFor(en.newGame({ seed: 'x' }), 2, 'lantern'), { stories: null, source: 'off' });
 });

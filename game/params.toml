@@ -1,0 +1,124 @@
+# Column Inches' numbers. Each one is used as $name in game.toml and the scripts, and can be
+# changed for a run (the simulator's --set name=value) without editing the game.
+
+model = "classic"         # "classic": the game as released, one country-wide market;
+                          # "regional": every region a market, opinion as GlassBox maps that spread
+
+# The calendar
+days = 30                 # editions
+election_every = 10       # elections on days 10, 20 and 30
+campaign_days = 3         # the campaign before an election
+
+# The wire
+wire_min = 8              # stories a day from the archive (the relay sends 8-12)
+wire_max = 11
+wire_topic_cap = 2        # at most this many of one topic
+
+# Circulation: each group's share of households that buys the paper moves toward a target
+start_reach = 0.32
+reach_rate = 0.4
+reach_base = 0.12
+reach_interest = 0.55
+reach_agree = 0.15
+reach_cred_base = 0.45    # target x (base + slope x credibility)
+reach_cred_slope = 0.55
+off_topic = 0.35          # interest from a story on a topic a group does not follow
+
+# Credibility
+start_cred = 0.7
+spin_cost = 0.1           # per unit of slot weight, x (spin - 0.1)^1.5: framing is cheap, fiction dear
+straight_gain = 0.02      # per unit of slot weight of straight stories, x (1.1 - credibility)
+missed_big = 0.01         # an importance-5 story left out
+
+# Opinion
+push = 0.1
+mood_push = 0.08
+
+# The owner
+start_favour = 60
+owner_weight = 14         # x the page's average closeness to the line (0.4 - distance)
+owner_close = 0.4
+owner_sales = 60          # x the relative change in circulation, at most +-4
+owner_drift = 0.06
+owner_warn = 35           # favour under this: a warning
+owner_final = 20          # ...under this, two days later: a final warning and a fine
+owner_fired = 8           # ...under this, two days later: the sack
+owner_warn_gap = 2        # days between warnings
+owner_final_fine = 20
+owner_relent = 55         # favour back above this clears the warnings
+owner_bonus_at = 85       # above this, rising: a bonus
+owner_bonus = 25
+owner_bonus_gap = 4       # at most one in this many days
+
+# Rival papers
+rival_hire_cred = 0.4     # a sacked editor this credible is hired by a rival
+rival_max_hires = 3
+rival_hired_favour = 50
+offer_from = 5            # a rival may offer a job from this day
+offer_last = 3            # ...until this many days before the end
+offer_max = 2
+offer_cred = 0.45
+offer_chance = 0.04
+offer_favour = 60         # the new owner's favour when the offer is taken
+offer_bonus = 40
+offer_decline = 4         # favour for staying
+
+# The paper is sold
+sale_from = 7
+sale_max = 2
+sale_chance = 0.05
+sale_low = 15000          # circulation under this...
+sale_low_chance = 0.12    # ...makes a sale likelier
+sale_favour = 55
+sale_days = 5
+
+# The government
+pressure_crit = 6
+pressure_praise = 2
+pressure_decay = 2
+stage_call = 20           # pressure for a call from the ministry,
+stage_warning = 40        # a formal warning,
+stage_fine = 55           # a fine,
+stage_censor = 70         # a censor in the newsroom,
+stage_closed = 90         # the presses stopped
+fine_favour = 10          # the owner cools over a fine...
+fine_savings = 15         # ...and docks this from the editor
+censor_blocks = -0.4      # the censor strikes out slants this critical (gov <=)
+censor_days = 99          # the censor stays until sent home
+
+# Coalitions, reshuffles, decrees, coups
+coalition_days = 99
+crisis_after = 3          # a coalition may fall into crisis this many days after it forms
+crisis_chance = 0.03
+crisis_far = 0.9          # ...more when its parties are further apart than this
+crisis_far_chance = 0.07
+crisis_days = 3
+crisis_collapse = 0.5     # the crisis ends with the coalition falling...
+snap_days = 3             # ...and an election this many days later; or mending
+crisis_mend = 0.2
+reshuffle_chance = 0.03
+reshuffle_after = 3
+reshuffle_jitter = 0.12
+reshuffle_days = 2
+decree_order = 0.4        # a government of more order than this, facing strikes, protests or
+decree_chance = 0.12      # border trouble, may rule by decree
+decree_days = 6
+coup_from = 5
+coup_mean = 0.3           # the country's mean opinion this far toward order...
+coup_gov = 0.25           # ...under a government of order...
+coup_chance = 0.06        # ...makes a coup possible
+coup_crisis_chance = 0.12 # ...likelier in a crisis or under a decree
+coup_scale = 0.5          # the junta keeps half the government's economic line
+coup_line = 0.95          # and stands here on order
+coup_pressure = 50
+coup_stage = 2
+junta_days = 99
+
+# You
+start_savings = 120
+salary = 30
+living = 26
+start_conscience = 70
+
+# World events
+events_per_night = 2

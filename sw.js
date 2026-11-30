@@ -1,7 +1,7 @@
 // Service worker: makes Column Inches installable and playable offline. Everything the game needs
-// is small (about 1 MB) and precached on install, the archive of stories included; offline, the
-// wire comes from the archive. The live wire (the relay, another origin), and any other site or
-// non-GET request, is never touched.
+// is small (about 1 MB) and precached on install: the OpenColumns engine, the game folder and the
+// archive of stories; offline, the wire comes from the archive. The live wire (OpenRouter or the
+// relay, other origins), and any other site or non-GET request, is never touched.
 //
 // Code and data are fetched from the network first, so a new deploy shows up on the next load,
 // and fall back to the cache when offline. Fonts and icons are served from the cache first.
@@ -9,12 +9,15 @@
 const BUILD = '__BUILD__';            // replaced with the commit id when deploying
 const CACHE = `columninches-${BUILD}`;
 const TOPICS = ['politics', 'economy', 'labour', 'crime', 'health', 'culture', 'sport', 'weather', 'foreign', 'scandal', 'human', 'land'];
+// The engine's browser modules (vendor/opencolumns/src) and the game folder (game/).
+const ENGINE = ['browser.js', 'defaults.js', 'engine.js', 'game.js', 'generate.js', 'glassbox.js', 'index.js', 'openrouter.js', 'params.js', 'prompts.js', 'rng.js', 'script.js', 'story.js', 'text.js', 'toml.js', 'wire.js'];
+const GAME = ['game.toml', 'params.toml', 'classic.toml', 'regional.toml', 'owner.col', 'government.col', 'world.col', 'country.gbx', 'regional.gbx', 'regional.col', 'events.json', 'report.json', 'endings.json'];
 const CORE = [
   './', 'index.html', 'style.css', 'manifest.webmanifest',
-  'js/main.js', 'js/rules.js', 'js/world.js', 'js/schema.js', 'js/rng.js', 'js/text.js', 'js/map.js',
-  'js/bank.js', 'js/wire.js', 'js/install.js', 'js/wavedash.js',
-  'data/events.json', 'data/report.json', 'data/endings.json',
-  ...TOPICS.map((t) => `data/stories/${t}.json`),
+  'js/main.js', 'js/map.js', 'js/install.js', 'js/wavedash.js',
+  ...ENGINE.map((f) => `vendor/opencolumns/src/${f}`), 'vendor/opencolumns/web/openrouter-callback.html',
+  ...GAME.map((f) => `game/${f}`),
+  ...TOPICS.map((t) => `game/stories/${t}.json`),
   'fonts/unifraktur-maguntia.woff2', 'fonts/newsreader.woff2', 'fonts/newsreader-italic.woff2',
   'fonts/courier-prime-400.woff2', 'fonts/courier-prime-700.woff2',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png', 'icons/favicon-32.png',

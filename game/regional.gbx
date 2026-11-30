@@ -1,0 +1,32 @@
+# The regional model's GlassBox rules. Moods are maps per region (Mood.<group>, -1 to 1); where a
+# group sours on the government, unrest builds there and around it, and spreads and fades
+# (game.toml's [[map]] Unrest: decay 0.2, diffuse 0.1).
+
+mapRule dockworkers-restless
+    map Mood.dockworkers less -0.2
+    map Unrest out 0.8 radius 1
+    log RestlessRegions 1
+end
+
+mapRule students-restless
+    map Mood.students less -0.2
+    map Unrest out 0.8 radius 1
+    log RestlessRegions 1
+end
+
+mapRule carers-restless
+    map Mood.carers less -0.2
+    map Unrest out 0.6
+    log RestlessRegions 1
+end
+
+mapRule farmers-restless
+    map Mood.farmers less -0.2
+    map Unrest out 0.6
+    log RestlessRegions 1
+end
+
+mapRule calm                     # quiet regions settle faster
+    map Unrest less 1
+    map Unrest in 0.1
+end

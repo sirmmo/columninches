@@ -1,0 +1,222 @@
+# The government: its steps with the paper as pressure rises and falls, elections and campaigns,
+# coalition crises, reshuffles, decrees and, rarely, a coup.
+
+# The ministry, one step a night as pressure crosses a threshold (stepUp), back down when it falls
+# well below (stepDown), never beyond what this government goes to (cap).
+event ministry-call
+    phase ministry
+    scope outlet
+    group ministry
+    if stepUp
+    if stage is 0
+    do stage add 1
+    do raise ministry-call
+end
+
+event ministry-warning
+    phase ministry
+    scope outlet
+    group ministry
+    if stepUp
+    if stage is 1
+    do stage add 1
+    do raise ministry-warning
+end
+
+event ministry-fine
+    phase ministry
+    scope outlet
+    group ministry
+    if stepUp
+    if stage is 2
+    do stage add 1
+    do raise ministry-fine
+    do favour add -$fine_favour
+    do savings add -$fine_savings
+end
+
+event censor-arrives
+    phase ministry
+    scope outlet
+    group ministry
+    if stepUp
+    if stage is 3
+    do stage add 1
+    do raise censor-arrives
+    do flag censor $censor_days
+end
+
+event presses-stopped
+    phase ministry
+    scope outlet
+    group ministry
+    if stepUp
+    if stage is 4
+    do stage add 1
+    do raise presses-stopped
+    do over closed
+end
+
+event ministry-eases
+    phase ministry
+    scope outlet
+    group ministry
+    if stepDown
+    do stage add -1
+end
+
+event censor-leaves
+    phase ministry
+    scope outlet
+    if stage is 3
+    if flag censor
+    do flag censor 0
+    do raise censor-leaves
+end
+
+event ministry-capped             # a government that would not go so far
+    phase ministry
+    scope outlet
+    if overCap
+    do stage cap
+end
+
+event censor-sent-home
+    phase ministry
+    scope outlet
+    if stage less 4
+    if flag censor
+    do flag censor 0
+    do raise censor-leaves
+end
+
+# Elections, and the campaign before them.
+event election
+    phase politics
+    group calendar
+    if gov not junta
+    if daysToElection is 0
+    do elect election-change election-same
+end
+
+event campaign
+    phase politics
+    group calendar
+    if gov not junta
+    if daysToElection is $campaign_days
+    if nextElection atMost $days
+    do flag election $campaign_days
+    do raise campaign
+end
+
+# Coalition crises: likelier when the partners are far apart.
+event coalition-crisis-far
+    phase politics
+    group crisis
+    if gov is coalition
+    if noFlag crisis
+    if noFlag election
+    if govAge atLeast $crisis_after
+    if apart greater $crisis_far
+    chance $crisis_far_chance
+    do flag crisis $crisis_days
+    do raise coalition-crisis
+end
+
+event coalition-crisis
+    phase politics
+    group crisis
+    if gov is coalition
+    if noFlag crisis
+    if noFlag election
+    if govAge atLeast $crisis_after
+    if apart atMost $crisis_far
+    chance $crisis_chance
+    do flag crisis $crisis_days
+    do raise coalition-crisis
+end
+
+# When the crisis is over: the coalition falls (an early election), or it mends.
+event coalition-collapse
+    on expire crisis
+    group crisis-end
+    if gov is coalition
+    chance $crisis_collapse
+    do snapElection $snap_days
+    do raise coalition-collapse
+end
+
+event coalition-mended
+    on expire crisis
+    group crisis-end
+    if gov is coalition
+    do govLine toward junior $crisis_mend
+    do raise coalition-mended
+end
+
+event reshuffle
+    phase politics
+    if gov not junta
+    chance $reshuffle_chance
+    if govAge atLeast $reshuffle_after
+    do govLine jitter $reshuffle_jitter
+    do flag reshuffle $reshuffle_days
+    do raise reshuffle
+end
+
+# Emergency decrees, from governments of order when the streets are restless.
+event decree
+    phase politics
+    if gov not junta
+    if noFlag decree
+    if govLine soc greater $decree_order
+    if anyFlag protest strike border
+    chance $decree_chance
+    do flag decree $decree_days
+    do raise decree
+end
+
+event decree-ends
+    on expire decree
+    do raise decree-ends
+end
+
+# A coup, rarely, when the country has swung far toward order.
+event coup-in-crisis
+    phase politics
+    group coup
+    if gov not junta
+    if day atLeast $coup_from
+    if mean soc greater $coup_mean
+    if govLine soc greater $coup_gov
+    if anyFlag crisis decree
+    chance $coup_crisis_chance
+    do coup $coup_scale $coup_line $coup_pressure $coup_stage
+    do flag junta $junta_days
+    do flag coalition 0
+    do flag crisis 0
+    do flag election 0
+    do flag reshuffle 0
+    do mood set 0
+    do raise coup
+end
+
+event coup
+    phase politics
+    group coup
+    if gov not junta
+    if day atLeast $coup_from
+    if mean soc greater $coup_mean
+    if govLine soc greater $coup_gov
+    if noFlag crisis
+    if noFlag decree
+    chance $coup_chance
+    do coup $coup_scale $coup_line $coup_pressure $coup_stage
+    do flag junta $junta_days
+    do flag coalition 0
+    do flag crisis 0
+    do flag election 0
+    do flag reshuffle 0
+    do mood set 0
+    do raise coup
+end

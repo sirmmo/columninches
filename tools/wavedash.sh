@@ -2,7 +2,8 @@
 # Builds Column Inches for Wavedash (https://wavedash.com) and uploads it as a new build:
 #   sh tools/wavedash.sh [columninches]
 # wavedash.toml (at the root) says where: _wavedash/, filled here the way the Pages workflow
-# assembles the site (index.html, style.css, the manifest and icons, js/, data/, fonts/; no
+# assembles the site (index.html, style.css, the manifest and icons, js/, game/, fonts/, the
+# engine's browser files from vendor/opencolumns; no
 # tests, tools or docs, nor sw.js: there the game is not installed as an app).
 # With the `wavedash` CLI on PATH it then runs `wavedash build push` (WAVEDASH_TOKEN from the
 # environment); without it, or with WAVEDASH_DRY_RUN=1, it only says what it would push.
@@ -62,6 +63,7 @@ push() {
 }
 
 rm -rf _wavedash
-mkdir _wavedash
-cp -r index.html style.css manifest.webmanifest icons js data fonts _wavedash/
+mkdir -p _wavedash/vendor/opencolumns
+cp -r index.html style.css manifest.webmanifest icons js game fonts _wavedash/
+cp -r vendor/opencolumns/src vendor/opencolumns/web vendor/opencolumns/LICENSE vendor/opencolumns/VERSION _wavedash/vendor/opencolumns/
 push columninches . _wavedash
