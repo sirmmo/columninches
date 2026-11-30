@@ -412,3 +412,6 @@ td.d.down { color: var(--red); }
   .slant-body { grid-template-columns: 1fr 40px; gap: 8px; }
   .title-body { columns: 1; }
 }
+
+/* The credit to the game that inspired this one, under the title screen's story. */
+.title-credit { font-size: 0.85em; opacity: 0.75; font-style: italic; }

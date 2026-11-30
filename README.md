@@ -11,6 +11,11 @@ truth, mostly. Thirty editions; elections on days 10, 20 and 30.
 The stories come from a hand-written archive of 264, or, when the game's relay answers, are written
 for that day's state of the country by a language model.
 
+Column Inches is inspired by Lucas Pope's [The Republia Times](https://dukope.com/) (2012), the
+short game in which you edit a state newspaper's front page under the government's eye. It is its
+own game, with its own country and rules; what it adds is the news written by a language model for
+the day's state of the country, and an owner and a government whose politics move.
+
 **Play:** https://ingmmo.com/columninches/ (the archive works anywhere; the live wire answers the
 game's own sites).
 
@@ -211,6 +216,8 @@ node tools/balance.mjs 40      # strategies played many times
   (stamping `sw.js` with the commit), and upload to Wavedash and itch.io by hand.
 
 ## Credits
+
+Inspired by Lucas Pope's The Republia Times (2012).
 
 Design, code and the archive's stories: Marco Montanari, with Claude (Anthropic). Live stories are
 written by the model configured on the relay.
