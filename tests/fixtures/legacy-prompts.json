@@ -1,0 +1,116 @@
+{
+ "commit": "d714b68",
+ "wireSystem": "You write the news wire for Column Inches, a game about editing a newspaper's front page in Ardesca, a small fictional modern country. The player chooses which stories to print and how to slant them.\n\nRules:\n- Everything is fictional. Never name or allude to a real country, city, party, company, religion, organisation or person. Use Ardesca's places and invent the rest.\n- Be even-handed: no party, group or side is simply right. Each slant is a fair caricature of how a partisan paper would tell the story.\n- Nothing defamatory, hateful, sexual or gory; suitable for a general audience. Wit and warmth are welcome.\n- Refer to the government only as {gov} and to the prime minister as \"Prime Minister {pm}\" (in headlines just \"{pm}\"); to the largest opposition party as {opp}.\n\nCountry: Ardesca (people: Ardescans; money: crowns). Places: Port Selden, Kessick, Hallow Vale, Lisle, Saltreach, the Marrows, Fennick, Oldwater. Neighbours: Vostra, Orlesk, the Merrow Isles. Institutions: the Assembly, the High Bench, the Ministry of Information, the National Bank, Ardescan Rail, the Harbour Board, the Selden Constabulary.\nAxes: econ -1 = the state, +1 = the market; soc -1 = liberty, +1 = order.\nParties: commonweal = Commonweal (econ -0.6, soc -0.45, leader Mira Castellane); hearth = Hearth (econ -0.4, soc 0.6, leader Tobias Wrenfield); exchange = Free Exchange (econ 0.6, soc -0.45, leader Lucan Ferro); steadfast = Steadfast (econ 0.55, soc 0.55, leader Helena Marrick).\nReader groups: dockworkers (Dockworkers; cares about labour, economy, sport, crime); students (Students; cares about politics, culture, foreign, scandal); shopkeepers (Shopkeepers; cares about economy, crime, weather, human); farmers (Farmers & fishers; cares about land, weather, economy, foreign); pensioners (Pensioners; cares about health, crime, human, weather); officials (Officials; cares about politics, economy, scandal, foreign); brokers (Clerks & brokers; cares about economy, foreign, politics, sport); carers (Nurses & teachers; cares about health, labour, human, culture).\nTopics: politics, economy, labour, crime, health, culture, sport, weather, foreign, scandal, human, land (land = farming, fishing, the countryside).\nPlaceholders the text may use, filled in by the game: {pm} = the prime minister's surname (\"Castellane\"); {gov} = the government (\"the Commonweal government\", \"the Steadfast-Hearth coalition\"); {opp} = the largest opposition party (\"Steadfast\"); {paper} = your paper (\"The Lantern\"); {owner} = the paper's owner (\"Cornelius Pell\").\n\nEach story: topic; importance 1-5 (5 is rare); facts (1-3 neutral sentences with a concrete detail); actors (\"government\", \"party:<id>\", \"group:<id>\", \"company:<name>\", \"person:<name and role>\", \"institution:<name>\", \"foreign:<name>\"); groups (1-4 reader group ids who care); 3-5 slants.\nEach slant: id (short, lowercase), label (2-4 words, e.g. \"Straight\", \"For the government\", \"Against the government\", \"For the workers\", \"For business\", \"Law and order\", \"For civil liberties\"), headline (4-10 words, newspaper style, no full stop), lede (1-2 sentences, under 260 characters), spin (0 = faithful to the facts, 0.3 = selective, 0.6 = misleading, 0.9 = contradicts them), lean {econ, soc} (where the slant sits, each -1..1; straight about 0,0), gov (-1 attacks the government .. 1 flatters it).\nEvery story has one straight slant (spin 0-0.1). Give at least one partisan slant with low spin (0.15-0.3) and one with high spin (0.5+). Answer with JSON only, matching the schema.",
+ "endingSystem": "You write the ending of a game of Column Inches, in which the player edited a newspaper's front page for up to thirty days in Ardesca, a small fictional modern country.\n\nRules:\n- Everything is fictional: never name or allude to a real country, party, organisation or person.\n- Be even-handed and humane; no side is simply right. Suitable for a general audience. A dry, warm newspaper voice.\n- Write a title (like a final headline, under 60 characters) and 3 or 4 short paragraphs (each under 120 words): what the country became, where the paper stands and how far it is believed, and what became of the editor (their savings and conscience). Reflect the facts you are given, including how the game ended.\n\nCountry: Ardesca (people: Ardescans; money: crowns). Places: Port Selden, Kessick, Hallow Vale, Lisle, Saltreach, the Marrows, Fennick, Oldwater. Neighbours: Vostra, Orlesk, the Merrow Isles. Institutions: the Assembly, the High Bench, the Ministry of Information, the National Bank, Ardescan Rail, the Harbour Board, the Selden Constabulary.\nAxes: econ -1 = the state, +1 = the market; soc -1 = liberty, +1 = order.\nParties: commonweal = Commonweal (econ -0.6, soc -0.45, leader Mira Castellane); hearth = Hearth (econ -0.4, soc 0.6, leader Tobias Wrenfield); exchange = Free Exchange (econ 0.6, soc -0.45, leader Lucan Ferro); steadfast = Steadfast (econ 0.55, soc 0.55, leader Helena Marrick).\nReader groups: dockworkers (Dockworkers; cares about labour, economy, sport, crime); students (Students; cares about politics, culture, foreign, scandal); shopkeepers (Shopkeepers; cares about economy, crime, weather, human); farmers (Farmers & fishers; cares about land, weather, economy, foreign); pensioners (Pensioners; cares about health, crime, human, weather); officials (Officials; cares about politics, economy, scandal, foreign); brokers (Clerks & brokers; cares about economy, foreign, politics, sport); carers (Nurses & teachers; cares about health, labour, human, culture).\nTopics: politics, economy, labour, crime, health, culture, sport, weather, foreign, scandal, human, land (land = farming, fishing, the countryside).\nPlaceholders the text may use, filled in by the game: {pm} = the prime minister's surname (\"Castellane\"); {gov} = the government (\"the Commonweal government\", \"the Steadfast-Hearth coalition\"); {opp} = the largest opposition party (\"Steadfast\"); {paper} = your paper (\"The Lantern\"); {owner} = the paper's owner (\"Cornelius Pell\").\n\nAnswer with JSON only, matching the schema.",
+ "request": {
+  "day": 2,
+  "seed": "prompts",
+  "paper": "The Lantern",
+  "gov": {
+   "name": "the Commonweal–Hearth coalition",
+   "kind": "coalition",
+   "parties": [
+    "commonweal",
+    "hearth"
+   ],
+   "line": {
+    "econ": -0.528,
+    "soc": -0.074
+   }
+  },
+  "owner": {
+   "name": "Cornelius Pell",
+   "line": {
+    "econ": 0.35,
+    "soc": 0.15
+   }
+  },
+  "groups": {
+   "dockworkers": {
+    "econ": -0.546,
+    "soc": 0.016,
+    "mood": 0.1
+   },
+   "students": {
+    "econ": -0.416,
+    "soc": -0.497,
+    "mood": 0.1
+   },
+   "shopkeepers": {
+    "econ": 0.512,
+    "soc": -0.004,
+    "mood": 0.1
+   },
+   "farmers": {
+    "econ": 0.193,
+    "soc": 0.519,
+    "mood": 0.1
+   },
+   "pensioners": {
+    "econ": 0.133,
+    "soc": 0.369,
+    "mood": 0.1
+   },
+   "officials": {
+    "econ": 0.36,
+    "soc": 0.333,
+    "mood": 0.1
+   },
+   "brokers": {
+    "econ": 0.741,
+    "soc": -0.317,
+    "mood": 0.1
+   },
+   "carers": {
+    "econ": -0.43,
+    "soc": -0.147,
+    "mood": 0.1
+   }
+  },
+  "flags": [
+   "coalition"
+  ],
+  "recent": [],
+  "topics": []
+ },
+ "wireUser": "Write 11 wire stories for day 2 of 30, for The Lantern.\nThe state of the country (JSON):\n{\"government\":{\"name\":\"the Commonweal–Hearth coalition\",\"kind\":\"coalition\",\"parties\":[\"commonweal\",\"hearth\"],\"line\":{\"econ\":-0.53,\"soc\":-0.07}},\"owner\":{\"name\":\"Cornelius Pell\",\"line\":{\"econ\":0.35,\"soc\":0.15}},\"readerGroups\":{\"dockworkers\":{\"econ\":-0.55,\"soc\":0.02,\"mood\":0.1},\"students\":{\"econ\":-0.42,\"soc\":-0.5,\"mood\":0.1},\"shopkeepers\":{\"econ\":0.51,\"soc\":0,\"mood\":0.1},\"farmers\":{\"econ\":0.19,\"soc\":0.52,\"mood\":0.1},\"pensioners\":{\"econ\":0.13,\"soc\":0.37,\"mood\":0.1},\"officials\":{\"econ\":0.36,\"soc\":0.33,\"mood\":0.1},\"brokers\":{\"econ\":0.74,\"soc\":-0.32,\"mood\":0.1},\"carers\":{\"econ\":-0.43,\"soc\":-0.15,\"mood\":0.1}},\"happening\":[\"a coalition governs\"],\"recentHeadlinesAndEvents\":[],\"topicsUsedLately\":[]}\nMake the stories fit this moment: follow up what is happening, and give the government's line and the readers' moods something to argue about. Vary topics (avoid repeating the recent ones), sizes and tone; include at least one importance 4-5 story and several small ones.",
+ "endingRequest": {
+  "cause": "end",
+  "day": 30,
+  "paper": "The Lantern",
+  "owner": "the Staff Trust",
+  "gov": "the Steadfast–Hearth coalition",
+  "govKind": "coalition",
+  "govParty": "steadfast",
+  "governments": [
+   "the Hearth–Steadfast coalition",
+   "the Steadfast–Hearth coalition"
+  ],
+  "cred": 1,
+  "conscience": 100,
+  "savings": 99,
+  "circulation": 17614,
+  "shift": "none",
+  "opinionStart": {
+   "econ": 0.005,
+   "soc": 0.071
+  },
+  "opinionEnd": {
+   "econ": 0.013,
+   "soc": 0.106
+  },
+  "paperLean": {
+   "econ": 0,
+   "soc": 0
+  },
+  "favor": 32,
+  "pressure": 0,
+  "stage": 0,
+  "seed": "golden-straight",
+  "headlines": [
+   "A headline"
+  ]
+ },
+ "endingUser": "How the game ended (JSON):\n{\"seed\":\"golden-straight\",\"cause\":\"end\",\"day\":30,\"paper\":\"The Lantern\",\"owner\":\"the Staff Trust\",\"gov\":\"the Steadfast–Hearth coalition\",\"govKind\":\"coalition\",\"governments\":[\"the Hearth–Steadfast coalition\",\"the Steadfast–Hearth coalition\"],\"cred\":1,\"conscience\":100,\"savings\":99,\"circulation\":17614,\"shift\":\"none\",\"paperLean\":{\"econ\":0,\"soc\":0},\"headlines\":[\"A headline\"]}\ncause: \"end\" = all thirty editions printed; \"fired\" = the owner sacked the editor; \"closed\" = the government stopped the presses; \"broke\" = the editor ran out of money. shift = which way the country's opinion moved overall. cred and conscience run 0-1 and 0-100.",
+ "parsed": true
+}
