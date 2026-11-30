@@ -1,0 +1,456 @@
+[
+  {
+    "id": "wea-01", "topic": "weather", "importance": 5,
+    "when": { "flags": ["storm"] },
+    "facts": "Storm Ilse brought winds of 140 km/h to the Saltreach coast overnight, sinking eleven moored fishing boats and breaching the Gullhaven sea wall. Coastguards rescued the crew of a trawler; 300 homes were evacuated.",
+    "actors": ["institution:the Coastguard", "group:farmers", "government"],
+    "groups": ["farmers", "pensioners", "shopkeepers", "officials"],
+    "slants": [
+      { "id": "straight", "label": "Straight", "headline": "Storm Ilse sinks eleven boats and breaches Saltreach sea wall",
+        "lede": "Winds of 140 km/h sank eleven moored fishing boats and broke through the Gullhaven sea wall overnight. Coastguards rescued a trawler crew and 300 homes were evacuated.",
+        "spin": 0, "lean": { "econ": 0, "soc": 0 }, "gov": 0 },
+      { "id": "fishers", "label": "For the fishers", "headline": "Fishing families need help now, not later",
+        "lede": "Eleven boats, eleven livelihoods, lie on the harbour bed at Saltreach. The families who owned them cannot wait months for a relief form.",
+        "spin": 0.2, "lean": { "econ": -0.4, "soc": 0.3 }, "gov": -0.3 },
+      { "id": "pro-gov", "label": "For the government", "headline": "Coastguards save trawler crew as storm batters coast",
+        "lede": "Rescuers plucked a trawler crew from the sea and 300 households were moved to safety as Storm Ilse struck, with emergency plans working through the night.",
+        "spin": 0.2, "lean": "gov", "gov": 0.6 },
+      { "id": "anti-gov", "label": "Against the government", "headline": "Sea wall gives way after years of warnings",
+        "lede": "Saltreach has asked for the Gullhaven wall to be strengthened for years. Last night the sea did not wait for ministers to decide.",
+        "spin": 0.4, "lean": { "econ": -0.2, "soc": 0.2 }, "gov": -0.7 },
+      { "id": "sensational", "label": "Sensational", "headline": "Killer storm wrecks the coast",
+        "lede": "A monster storm tore through Saltreach last night, smashing the fleet and leaving the coast in ruins.",
+        "spin": 0.75, "lean": { "econ": 0, "soc": 0.3 }, "gov": -0.2 }
+    ]
+  },
+  {
+    "id": "wea-02", "topic": "weather", "importance": 3,
+    "when": { "flags": ["storm"] },
+    "facts": "Fallen lines left 42,000 homes without power after the storm, most in Kessick and the Marrows; Ardescan Grid says all should be reconnected within four days. Some 6,000 homes are also without heating.",
+    "actors": ["company:Ardescan Grid", "group:pensioners"],
+    "groups": ["pensioners", "carers", "farmers", "shopkeepers"],
+    "slants": [
+      { "id": "straight", "label": "Straight", "headline": "42,000 homes lose power as storm brings down lines",
+        "lede": "The storm cut power to 42,000 homes, most in Kessick and the Marrows, and 6,000 also have no heating. Ardescan Grid says all should be back within four days.",
+        "spin": 0, "lean": { "econ": 0, "soc": 0 }, "gov": 0 },
+      { "id": "market", "label": "For business", "headline": "Crews race to restore power within four days",
+        "lede": "Ardescan Grid engineers are working around the clock to reconnect every home by the end of the week.",
+        "spin": 0.2, "lean": { "econ": 0.5, "soc": 0 }, "gov": 0.2 },
+      { "id": "pensioners", "label": "Sympathetic", "headline": "Old folk shiver in the dark in the Marrows",
+        "lede": "Thousands of older people in the hill villages face nights without heat or light, and four days is a long time to be cold.",
+        "spin": 0.3, "lean": { "econ": -0.3, "soc": 0.3 }, "gov": -0.4 },
+      { "id": "workers", "label": "For the workers", "headline": "Grid profits soar, but lines still fall in every storm",
+        "lede": "Ardescan Grid has found money for its shareholders but not for the lines that keep the Marrows warm.",
+        "spin": 0.55, "lean": { "econ": -0.6, "soc": 0 }, "gov": -0.2 }
+    ]
+  },
+  {
+    "id": "wea-03", "topic": "weather", "importance": 5,
+    "when": { "flags": ["flood"] },
+    "facts": "The River Hallow burst its banks at three points, flooding 640 homes and 9,000 hectares of farmland in Hallow Vale. Soldiers and volunteers filled sandbags overnight; the Weather Office expects the river to peak on Thursday.",
+    "actors": ["institution:the Weather Office", "group:farmers", "government"],
+    "groups": ["farmers", "pensioners", "shopkeepers", "officials"],
+    "slants": [
+      { "id": "straight", "label": "Straight", "headline": "River Hallow floods 640 homes and swamps farmland",
+        "lede": "The River Hallow broke its banks in three places, flooding 640 homes and 9,000 hectares of farmland. Soldiers and volunteers sandbagged overnight; the river should peak on Thursday.",
+        "spin": 0, "lean": { "econ": 0, "soc": 0 }, "gov": 0 },
+      { "id": "warm", "label": "Warm", "headline": "Neighbours pull together as the Hallow rises",
+        "lede": "Farmers, teenagers and off-duty soldiers filled sandbags side by side through the night as Hallow Vale fought to keep the river out.",
+        "spin": 0.1, "lean": { "econ": 0, "soc": 0 }, "gov": 0.1 },
+      { "id": "pro-gov", "label": "For the government", "headline": "Soldiers and volunteers hold the line in Hallow Vale",
+        "lede": "Troops were sent to Hallow Vale within hours and worked alongside volunteers to protect homes as the river rose.",
+        "spin": 0.2, "lean": "gov", "gov": 0.6 },
+      { "id": "anti-gov", "label": "Against the government", "headline": "Flood defences fail Hallow Vale again",
+        "lede": "Three breaches, 640 homes under water. Hallow Vale has been promised proper defences before, and is still waiting.",
+        "spin": 0.35, "lean": { "econ": -0.2, "soc": 0.3 }, "gov": -0.7 },
+      { "id": "farmers", "label": "For the farmers", "headline": "Harvest drowned: Hallow Vale farmers face ruin",
+        "lede": "With 9,000 hectares under water, Hallow Vale's farmers say a whole year's work has gone, and many will not survive it.",
+        "spin": 0.5, "lean": { "econ": 0.1, "soc": 0.5 }, "gov": -0.3 }
+    ]
+  },
+  {
+    "id": "wea-04", "topic": "weather", "importance": 4,
+    "when": { "flags": ["flood"] },
+    "facts": "The government announced a 50-million-crown flood relief fund, offering households up to 8,000 crowns each and farms up to 40,000. Farmers' unions say losses already exceed 120 million crowns; uninsured tenants will be paid first.",
+    "actors": ["government", "group:farmers", "institution:the Farmers' Union"],
+    "groups": ["farmers", "shopkeepers", "pensioners", "brokers"],
+    "slants": [
+      { "id": "straight", "label": "Straight", "headline": "Government sets up 50-million-crown flood relief fund",
+        "lede": "A 50-million-crown relief fund will pay flooded households up to 8,000 crowns and farms up to 40,000, with uninsured tenants first. Farmers say losses exceed 120 million.",
+        "spin": 0, "lean": { "econ": 0, "soc": 0 }, "gov": 0 },
+      { "id": "pro-gov", "label": "For the government", "headline": "{pm} rushes 50 million crowns to flood victims",
+        "lede": "Prime Minister {pm} has put 50 million crowns on the table for flooded families and farms, with help for the most vulnerable first.",
+        "spin": 0.2, "lean": "gov", "gov": 0.8 },
+      { "id": "tenants", "label": "For the workers", "headline": "Tenants first: relief goes where it is needed",
+        "lede": "Families who rent and had no insurance lost everything. Putting them at the front of the queue is exactly right.",
+        "spin": 0.15, "lean": { "econ": -0.6, "soc": 0 }, "gov": 0.3 },
+      { "id": "farmers", "label": "For the farmers", "headline": "Crumbs for farmers who lost 120 million crowns",
+        "lede": "A 40,000-crown cap will not replace one barn, let alone a drowned harvest. Farmers say the fund falls far short of their losses.",
+        "spin": 0.3, "lean": { "econ": -0.2, "soc": 0.4 }, "gov": -0.6 },
+      { "id": "market", "label": "For the market", "headline": "Relief rewards those who chose not to insure",
+        "lede": "Households that paid for flood cover get nothing extra, while those who gambled and lost are paid first.",
+        "spin": 0.5, "lean": { "econ": 0.7, "soc": 0.1 }, "gov": -0.3 }
+    ]
+  },
+  {
+    "id": "wea-05", "topic": "weather", "importance": 4,
+    "when": { "flags": ["drought"] },
+    "facts": "After 71 days without significant rain, the wheat harvest in Hallow Vale is forecast to be 30% below average and 200 farms have applied for emergency loans. The Agriculture Ministry has allowed grazing on fallow state land.",
+    "actors": ["institution:the Agriculture Ministry", "group:farmers", "government"],
+    "groups": ["farmers", "shopkeepers", "brokers", "officials"],
+    "slants": [
+      { "id": "straight", "label": "Straight", "headline": "Drought cuts Hallow Vale wheat harvest by 30%",
+        "lede": "After 71 dry days, Hallow Vale's wheat harvest is forecast at 30% below average and 200 farms have asked for emergency loans. Herds may now graze fallow state land.",
+        "spin": 0, "lean": { "econ": 0, "soc": 0 }, "gov": 0 },
+      { "id": "pro-gov", "label": "For the government", "headline": "Ministry opens state land to drought-hit herds",
+        "lede": "Farmers can move their cattle onto fallow state land, the Agriculture Ministry says, as it works to see Hallow Vale through the dry spell.",
+        "spin": 0.2, "lean": "gov", "gov": 0.6 },
+      { "id": "farmers", "label": "For the farmers", "headline": "Parched fields, empty pockets: farmers plead for help",
+        "lede": "Two hundred farms are borrowing just to survive the summer. A patch of state grass will not pay their debts.",
+        "spin": 0.25, "lean": { "econ": -0.2, "soc": 0.5 }, "gov": -0.4 },
+      { "id": "market", "label": "For the market", "headline": "Bread prices set to soar on drought",
+        "lede": "A wheat crop a third short means dearer flour, and shoppers should brace for the bill in the bakery.",
+        "spin": 0.45, "lean": { "econ": 0.5, "soc": 0 }, "gov": 0 },
+      { "id": "anti-gov", "label": "Against the government", "headline": "Drought exposes years of neglect of farm water",
+        "lede": "No reservoirs built, no irrigation plan: the drought has shown how little was done to prepare farm country for a dry year.",
+        "spin": 0.55, "lean": { "econ": -0.3, "soc": 0.2 }, "gov": -0.6 }
+    ]
+  },
+  {
+    "id": "wea-06", "topic": "weather", "importance": 2,
+    "when": { "flags": ["drought"] },
+    "facts": "Port Selden Water banned garden hoses, car washing and the filling of private pools until further notice, with fines of 500 crowns. Reservoirs serving the capital are at 31%.",
+    "actors": ["company:Port Selden Water"],
+    "groups": ["shopkeepers", "pensioners", "brokers"],
+    "slants": [
+      { "id": "straight", "label": "Straight", "headline": "Port Selden bans hosepipes as reservoirs hit 31%",
+        "lede": "Port Selden Water has banned garden hoses, car washing and pool filling, with 500-crown fines. The capital's reservoirs are at 31%.",
+        "spin": 0, "lean": { "econ": 0, "soc": 0 }, "gov": 0 },
+      { "id": "wry", "label": "Wry", "headline": "Lawns turn brown as Port Selden learns the bucket",
+        "lede": "The hose is back in the shed and the watering can is in fashion again, as the capital's gardeners adjust to life at 31%.",
+        "spin": 0.1, "lean": { "econ": 0, "soc": 0 }, "gov": 0 },
+      { "id": "order", "label": "Law and order", "headline": "Fine the water wasters",
+        "lede": "With reservoirs a third full, anyone still washing a car on the street is taking water from their neighbours. A 500-crown fine is fair.",
+        "spin": 0.2, "lean": { "econ": 0, "soc": 0.6 }, "gov": 0 },
+      { "id": "state", "label": "For public ownership", "headline": "Water firm punishes customers for its own leaks",
+        "lede": "Port Selden Water loses more through its pipes than any garden hose ever used, yet it is households that face the fines.",
+        "spin": 0.55, "lean": { "econ": -0.5, "soc": -0.2 }, "gov": 0 }
+    ]
+  },
+  {
+    "id": "wea-07", "topic": "weather", "importance": 3,
+    "facts": "Temperatures reached 38 degrees in Oldwater and 36 in Port Selden, the hottest days in 14 years. The Health Board advised older people to stay indoors between noon and 4pm; Ardescan Rail cut speeds on 200 kilometres of track.",
+    "actors": ["institution:the Health Board", "company:Ardescan Rail"],
+    "groups": ["pensioners", "carers", "shopkeepers", "students"],
+    "slants": [
+      { "id": "straight", "label": "Straight", "headline": "Hottest days in 14 years: 38 degrees in Oldwater",
+        "lede": "Oldwater reached 38 degrees and Port Selden 36, the hottest in 14 years. Older people are advised to stay in from noon to 4pm, and trains are slowed on 200 kilometres of track.",
+        "spin": 0, "lean": { "econ": 0, "soc": 0 }, "gov": 0 },
+      { "id": "neighbours", "label": "Neighbourly", "headline": "Check on your neighbours as heat hits 38 degrees",
+        "lede": "Older Ardescans are being told to keep out of the afternoon sun. A knock on a neighbour's door may be the most useful thing anyone does today.",
+        "spin": 0.15, "lean": { "econ": -0.3, "soc": 0.3 }, "gov": 0 },
+      { "id": "market", "label": "For the market", "headline": "Trains crawl as the state railway wilts",
+        "lede": "A few hot days and Ardescan Rail slows to a walk across 200 kilometres of track. Private railways elsewhere manage summer better.",
+        "spin": 0.4, "lean": { "econ": 0.6, "soc": 0 }, "gov": -0.3 },
+      { "id": "sensational", "label": "Sensational", "headline": "Killer heat grips Ardesca",
+        "lede": "A ferocious heatwave has the country in its grip, with the old and frail told to hide from the deadly sun.",
+        "spin": 0.7, "lean": { "econ": 0, "soc": 0.2 }, "gov": -0.1 }
+    ]
+  },
+  {
+    "id": "wea-08", "topic": "weather", "importance": 3,
+    "facts": "Snowdrifts of up to two metres closed every road into the Marrows for a second day, and frozen points at Fennick junction cancelled 140 trains. The army has delivered fodder by tracked vehicle to 30 farms.",
+    "actors": ["company:Ardescan Rail", "institution:the Army", "group:farmers"],
+    "groups": ["farmers", "shopkeepers", "officials", "students"],
+    "slants": [
+      { "id": "straight", "label": "Straight", "headline": "Snow cuts off the Marrows and freezes Fennick points",
+        "lede": "Two-metre drifts closed every road into the Marrows for a second day and frozen points at Fennick cancelled 140 trains. The army has taken fodder to 30 farms.",
+        "spin": 0, "lean": { "econ": 0, "soc": 0 }, "gov": 0 },
+      { "id": "pro-gov", "label": "For the government", "headline": "Army fodder run saves Marrows herds",
+        "lede": "Tracked army vehicles pushed through the drifts to bring feed to 30 cut-off hill farms, as the government moved to keep the Marrows going.",
+        "spin": 0.25, "lean": "gov", "gov": 0.6 },
+      { "id": "farmers", "label": "For the farmers", "headline": "Hill farmers dig in alone as roads stay shut",
+        "lede": "Two days without a road in or out, and most farms in the Marrows are still digging themselves out by hand.",
+        "spin": 0.35, "lean": { "econ": 0, "soc": 0.5 }, "gov": -0.3 },
+      { "id": "anti-gov", "label": "Against the government", "headline": "Rail grinds to a halt at the first snowflake",
+        "lede": "Another winter, another frozen junction. Fennick commuters ask why a country that gets snow every year still cannot keep its points working.",
+        "spin": 0.5, "lean": { "econ": 0.4, "soc": 0 }, "gov": -0.5 }
+    ]
+  },
+  {
+    "id": "wea-09", "topic": "weather", "importance": 2,
+    "facts": "The Weather Office will close four of its 22 coastal stations to save 3 million crowns a year, under a budget agreed by the Assembly. Fishermen's associations say forecasts for Saltreach will be less accurate.",
+    "actors": ["institution:the Weather Office", "institution:the Assembly", "group:farmers"],
+    "groups": ["farmers", "officials", "brokers"],
+    "slants": [
+      { "id": "straight", "label": "Straight", "headline": "Weather Office to shut four coastal stations",
+        "lede": "Four of the Weather Office's 22 coastal stations will close to save 3 million crowns a year. Fishermen say Saltreach forecasts will suffer.",
+        "spin": 0, "lean": { "econ": 0, "soc": 0 }, "gov": 0 },
+      { "id": "state", "label": "For public services", "headline": "Three million crowns saved, safety lost at sea",
+        "lede": "For the price of a few office refits, the Assembly has made the sea off Saltreach a little more dangerous.",
+        "spin": 0.25, "lean": { "econ": -0.6, "soc": 0 }, "gov": -0.5 },
+      { "id": "market", "label": "For the taxpayer", "headline": "Modern forecasting makes old coastal huts redundant",
+        "lede": "Most forecasting now happens on computers in Port Selden. Paying staff to read thermometers on windswept headlands is a luxury.",
+        "spin": 0.35, "lean": { "econ": 0.6, "soc": -0.1 }, "gov": 0.3 },
+      { "id": "fishers", "label": "For the fishers", "headline": "Cuts leave Saltreach fishermen sailing blind",
+        "lede": "Fishing crews who rely on the coastal forecast every morning will now put to sea without knowing what is coming.",
+        "spin": 0.5, "lean": { "econ": -0.3, "soc": 0.4 }, "gov": -0.5 }
+    ]
+  },
+  {
+    "id": "wea-10", "topic": "weather", "importance": 1,
+    "facts": "Hallow Vale orchards are in blossom three weeks early after the mildest spring in 40 years, and growers expect a large apple crop if no late frost comes. Lisle's Blossom Walk has been brought forward to Sunday.",
+    "actors": ["group:farmers", "institution:the Weather Office"],
+    "groups": ["farmers", "shopkeepers", "students"],
+    "slants": [
+      { "id": "straight", "label": "Straight", "headline": "Mildest spring in 40 years brings early blossom",
+        "lede": "Hallow Vale's orchards are in flower three weeks early after the mildest spring in 40 years, and Lisle's Blossom Walk moves to Sunday. A late frost could still spoil the crop.",
+        "spin": 0, "lean": { "econ": 0, "soc": 0 }, "gov": 0 },
+      { "id": "farmers", "label": "For the farmers", "headline": "Apple growers dare to hope for a bumper year",
+        "lede": "After two hard seasons, Hallow Vale's growers are looking at branches heavy with blossom and allowing themselves a smile.",
+        "spin": 0.15, "lean": { "econ": 0.3, "soc": 0.3 }, "gov": 0 },
+      { "id": "gloomy", "label": "Gloomy", "headline": "Early blossom is a disaster waiting to happen",
+        "lede": "One cold night is all it takes. Hallow Vale's early bloom could be wiped out before a single apple sets.",
+        "spin": 0.5, "lean": { "econ": -0.2, "soc": 0 }, "gov": 0 }
+    ]
+  },
+  {
+    "id": "wea-11", "topic": "weather", "importance": 3,
+    "facts": "The council at Gullet Point, near Saltreach, told owners of 23 cliff-top houses that they will not be protected and must leave within five years as the cliff retreats about two metres a year. Owners will receive no compensation under current law.",
+    "actors": ["institution:Gullet Point council", "group:pensioners"],
+    "groups": ["farmers", "pensioners", "shopkeepers", "officials"],
+    "slants": [
+      { "id": "straight", "label": "Straight", "headline": "Gullet Point told to abandon 23 cliff-top homes",
+        "lede": "Owners of 23 cliff-top houses at Gullet Point must leave within five years as the cliff retreats two metres a year. The council will not protect them, and the law offers no compensation.",
+        "spin": 0, "lean": { "econ": 0, "soc": 0 }, "gov": 0 },
+      { "id": "owners", "label": "For homeowners", "headline": "Homeowners lose everything and get nothing",
+        "lede": "Twenty-three families at Gullet Point will watch their homes go into the sea, and the law says they are owed not one crown.",
+        "spin": 0.2, "lean": { "econ": 0.5, "soc": 0.2 }, "gov": -0.4 },
+      { "id": "state", "label": "For the common good", "headline": "Time for a coastal fund to share the cost",
+        "lede": "No family should be ruined by the sea alone. Gullet Point shows Ardesca needs a national fund for homes lost to the coast.",
+        "spin": 0.25, "lean": { "econ": -0.6, "soc": 0 }, "gov": -0.3 },
+      { "id": "scornful", "label": "Scornful", "headline": "Cliff-top buyers knew the ground was crumbling",
+        "lede": "People who paid for a sea view on a falling cliff are now asking taxpayers to cover their gamble.",
+        "spin": 0.55, "lean": { "econ": 0.5, "soc": 0 }, "gov": 0 }
+    ]
+  },
+  {
+    "id": "wea-12", "topic": "weather", "importance": 4,
+    "facts": "The Audit Office found that only 9 of 31 flood defence schemes promised five years ago have been finished, and that 140 million crowns set aside for them was moved to other budgets. The Environment Ministry says the rest will be done within four years.",
+    "actors": ["institution:the Audit Office", "institution:the Environment Ministry", "government"],
+    "groups": ["farmers", "officials", "pensioners", "brokers"],
+    "slants": [
+      { "id": "straight", "label": "Straight", "headline": "Only 9 of 31 flood schemes finished, audit finds",
+        "lede": "Only 9 of 31 flood defence schemes promised five years ago are finished and 140 million crowns meant for them went elsewhere, the Audit Office says. The ministry promises the rest within four years.",
+        "spin": 0, "lean": { "econ": 0, "soc": 0 }, "gov": 0 },
+      { "id": "anti-gov", "label": "Against the government", "headline": "140 million crowns for flood walls quietly spent elsewhere",
+        "lede": "Money set aside to keep Ardescans' homes dry was moved to other budgets, the Audit Office found. Twenty-two schemes are still unbuilt.",
+        "spin": 0.15, "lean": { "econ": -0.2, "soc": 0.2 }, "gov": -0.8 },
+      { "id": "pro-gov", "label": "For the government", "headline": "Flood works on track, ministry insists",
+        "lede": "All remaining flood defence schemes will be complete within four years, the Environment Ministry says, as work continues across the country.",
+        "spin": 0.5, "lean": "gov", "gov": 0.7 },
+      { "id": "market", "label": "For the market", "headline": "Ministry red tape stalls flood defences",
+        "lede": "Five years, nine schemes. Let private builders bid for the rest and they will be finished long before the ministry's deadline.",
+        "spin": 0.35, "lean": { "econ": 0.6, "soc": 0 }, "gov": -0.4 },
+      { "id": "farmers", "label": "For the farmers", "headline": "Hallow Vale left to drown while money wanders",
+        "lede": "Farmers in the flood country were promised walls and got an audit report instead.",
+        "spin": 0.5, "lean": { "econ": -0.1, "soc": 0.5 }, "gov": -0.6 }
+    ]
+  },
+  {
+    "id": "wea-13", "topic": "weather", "importance": 4,
+    "facts": "An inquiry found the Harbour Board had been told in two engineering reports that the Port Selden storm gates needed repairs costing 18 million crowns, but put off the work for six years. The gates failed during last winter's surge, flooding 70 dockside warehouses.",
+    "actors": ["institution:the Harbour Board", "group:dockworkers", "group:brokers"],
+    "groups": ["dockworkers", "shopkeepers", "brokers", "officials"],
+    "slants": [
+      { "id": "straight", "label": "Straight", "headline": "Inquiry: Harbour Board put off storm-gate repairs for six years",
+        "lede": "The Harbour Board was told twice that Port Selden's storm gates needed 18 million crowns of repairs and put the work off for six years, an inquiry found. The gates failed last winter.",
+        "spin": 0, "lean": { "econ": 0, "soc": 0 }, "gov": 0 },
+      { "id": "workers", "label": "For the workers", "headline": "Harbour bosses gambled with dockers' livelihoods",
+        "lede": "Seventy warehouses flooded and weeks of work lost, all because the Harbour Board would not spend what its own engineers told it to.",
+        "spin": 0.25, "lean": { "econ": -0.6, "soc": 0 }, "gov": -0.2 },
+      { "id": "anti-gov", "label": "Against the government", "headline": "Ministers asleep as harbour gates rusted",
+        "lede": "Six years of warnings, and no one in government asked the Harbour Board why the repairs were never done.",
+        "spin": 0.45, "lean": { "econ": 0, "soc": 0.2 }, "gov": -0.7 },
+      { "id": "market", "label": "For the market", "headline": "Public board's failures show the port should be sold",
+        "lede": "No private port operator would have left its gates to rot for six years. It is time the Harbour Board handed over the keys.",
+        "spin": 0.5, "lean": { "econ": 0.7, "soc": 0 }, "gov": -0.3 }
+    ]
+  },
+  {
+    "id": "wea-14", "topic": "weather", "importance": 1,
+    "facts": "Thick fog cancelled all ferries between Port Selden and the Merrow Isles for a third day, stranding about 1,500 travellers. The ferry company has offered hotel vouchers.",
+    "actors": ["company:Merrow Line Ferries", "foreign:the Merrow Isles"],
+    "groups": ["shopkeepers", "brokers", "dockworkers"],
+    "slants": [
+      { "id": "straight", "label": "Straight", "headline": "Fog strands 1,500 as Merrow Isles ferries cancelled",
+        "lede": "Fog cancelled every ferry between Port Selden and the Merrow Isles for a third day, stranding about 1,500 travellers. The ferry company is offering hotel vouchers.",
+        "spin": 0, "lean": { "econ": 0, "soc": 0 }, "gov": 0 },
+      { "id": "market", "label": "For business", "headline": "Ferry firm's vouchers soften the fog's blow",
+        "lede": "Stranded travellers are being put up in hotels at the ferry company's expense while they wait for the fog to lift.",
+        "spin": 0.2, "lean": { "econ": 0.5, "soc": 0 }, "gov": 0 },
+      { "id": "sensational", "label": "Sensational", "headline": "Travellers trapped as ferry chaos deepens",
+        "lede": "Hundreds of furious passengers are marooned in Port Selden with no idea when they will get home.",
+        "spin": 0.5, "lean": { "econ": -0.2, "soc": 0 }, "gov": -0.1 }
+    ]
+  },
+  {
+    "id": "wea-15", "topic": "weather", "importance": 2,
+    "facts": "This has been the wettest autumn in 60 years, the Weather Office says, with 480 mm of rain since September. Potato growers in Hallow Vale say a third of the crop is rotting in the ground.",
+    "actors": ["institution:the Weather Office", "group:farmers"],
+    "groups": ["farmers", "shopkeepers", "pensioners"],
+    "slants": [
+      { "id": "straight", "label": "Straight", "headline": "Wettest autumn in 60 years leaves potatoes rotting",
+        "lede": "With 480 mm of rain since September, this is the wettest autumn in 60 years. Hallow Vale growers say a third of their potatoes are rotting in the ground.",
+        "spin": 0, "lean": { "econ": 0, "soc": 0 }, "gov": 0 },
+      { "id": "farmers", "label": "For the farmers", "headline": "Hallow Vale potato growers need help now",
+        "lede": "A third of the crop is lost, and growers who were barely breaking even say they cannot carry the loss on their own.",
+        "spin": 0.25, "lean": { "econ": -0.3, "soc": 0.4 }, "gov": -0.3 },
+      { "id": "market", "label": "For the market", "headline": "Chip prices set to rise after soggy autumn",
+        "lede": "Fewer potatoes means dearer potatoes, and shoppers will feel the wet autumn at the till by Christmas.",
+        "spin": 0.4, "lean": { "econ": 0.5, "soc": 0 }, "gov": 0 },
+      { "id": "sensational", "label": "Sensational", "headline": "Potato famine fears as rain rots crop",
+        "lede": "Ardesca's potato harvest is rotting in the fields, and experts fear shortages this winter.",
+        "spin": 0.7, "lean": { "econ": 0, "soc": 0.3 }, "gov": -0.2 }
+    ]
+  },
+  {
+    "id": "wea-16", "topic": "weather", "importance": 3,
+    "facts": "The Assembly began debating a coastal resilience levy of 1% on home insurance premiums to fund sea defences, which would raise about 60 million crowns a year. Insurers and inland councils oppose it.",
+    "actors": ["institution:the Assembly", "group:brokers", "government"],
+    "groups": ["brokers", "shopkeepers", "farmers", "pensioners"],
+    "slants": [
+      { "id": "straight", "label": "Straight", "headline": "Assembly debates 1% insurance levy for sea defences",
+        "lede": "The Assembly is debating a 1% levy on home insurance to pay for sea defences, raising about 60 million crowns a year. Insurers and inland councils are against it.",
+        "spin": 0, "lean": { "econ": 0, "soc": 0 }, "gov": 0 },
+      { "id": "state", "label": "For the common good", "headline": "Everyone pays a little so the coast survives",
+        "lede": "One crown in every hundred of an insurance bill would build the walls that keep the sea out of Saltreach and Port Selden.",
+        "spin": 0.2, "lean": { "econ": -0.6, "soc": 0.1 }, "gov": 0.2 },
+      { "id": "market", "label": "For the market", "headline": "New tax on homes to prop up the coast",
+        "lede": "Every homeowner in Ardesca would pay more for insurance under a levy that insurers say will push premiums up for everyone.",
+        "spin": 0.3, "lean": { "econ": 0.6, "soc": 0 }, "gov": -0.3 },
+      { "id": "inland", "label": "For the inland towns", "headline": "Inland families asked to pay for seaside homes",
+        "lede": "Families in Fennick and Kessick, nowhere near the sea, would be paying for the sea walls of the wealthy coast.",
+        "spin": 0.5, "lean": { "econ": 0.4, "soc": 0.3 }, "gov": -0.3 }
+    ]
+  },
+  {
+    "id": "wea-17", "topic": "weather", "importance": 1,
+    "facts": "Ambrose Tull, a retired mill foreman in Kessick, correctly forecast the next day's rain on 241 days of the year with a 90-year-old barometer, beating the Weather Office's local record of 61%, according to a tally kept by his granddaughter.",
+    "actors": ["person:Ambrose Tull, retired mill foreman", "institution:the Weather Office"],
+    "groups": ["pensioners", "carers"],
+    "slants": [
+      { "id": "straight", "label": "Straight", "headline": "Kessick pensioner's old barometer beats the Weather Office",
+        "lede": "Ambrose Tull's 90-year-old barometer called the next day's rain right on 241 days this year, ahead of the Weather Office's 61% for Kessick, by his granddaughter's count.",
+        "spin": 0, "lean": { "econ": 0, "soc": 0 }, "gov": 0 },
+      { "id": "warm", "label": "Warm", "headline": "Ambrose and his barometer: Kessick's favourite forecaster",
+        "lede": "Every morning Ambrose Tull taps the glass, and every evening his granddaughter writes down whether he was right. Most days, he was.",
+        "spin": 0.1, "lean": { "econ": 0, "soc": 0 }, "gov": 0 },
+      { "id": "market", "label": "For the taxpayer", "headline": "Why pay the Weather Office? Ask Ambrose",
+        "lede": "A pensioner with a brass dial has done better in Kessick than a state forecasting service costing millions.",
+        "spin": 0.3, "lean": { "econ": 0.5, "soc": 0 }, "gov": -0.2 },
+      { "id": "scornful", "label": "Scornful", "headline": "Weather Office humbled by a man and his dial",
+        "lede": "Ardesca's forecasters, with all their computers, have been beaten hands down by a retired foreman and a family heirloom.",
+        "spin": 0.5, "lean": { "econ": 0.3, "soc": 0 }, "gov": -0.3 }
+    ]
+  },
+  {
+    "id": "wea-18", "topic": "weather", "importance": 2,
+    "facts": "A ten-minute hailstorm stripped vines on 400 hectares around Oldwater, destroying about half of the area's grape harvest. Two of the main crop insurers say hail damage is excluded from most policies sold since last year.",
+    "actors": ["group:farmers", "company:Brightwater Mutual"],
+    "groups": ["farmers", "brokers", "shopkeepers"],
+    "slants": [
+      { "id": "straight", "label": "Straight", "headline": "Hail destroys half of Oldwater's grape harvest",
+        "lede": "Ten minutes of hail stripped vines on 400 hectares around Oldwater, ruining about half the grape harvest. Two big insurers say most recent policies do not cover hail.",
+        "spin": 0, "lean": { "econ": 0, "soc": 0 }, "gov": 0 },
+      { "id": "workers", "label": "For the growers", "headline": "Insurers wriggle out as growers lose half their crop",
+        "lede": "Oldwater's growers paid their premiums for years. Now, with half the harvest gone, the insurers point to the small print.",
+        "spin": 0.2, "lean": { "econ": -0.6, "soc": 0.1 }, "gov": 0 },
+      { "id": "market", "label": "For the market", "headline": "Growers should have read the small print",
+        "lede": "The hail exclusion was in the policy for anyone who read it. Insurers cannot be blamed for paying out only on what they sold.",
+        "spin": 0.4, "lean": { "econ": 0.6, "soc": 0.1 }, "gov": 0 },
+      { "id": "sensational", "label": "Sensational", "headline": "Oldwater wine ruined for a generation",
+        "lede": "A freak hailstorm has destroyed Oldwater's famous vineyards, and growers fear the wine trade may never recover.",
+        "spin": 0.8, "lean": { "econ": 0, "soc": 0.2 }, "gov": 0 }
+    ]
+  },
+  {
+    "id": "wea-19", "topic": "weather", "importance": 3,
+    "when": { "govEcon": [0.3, 1] },
+    "facts": "The government will replace state disaster payments to farmers with subsidised private crop insurance from next year, paying 60% of each premium. Farmers' unions say small farms in the Marrows cannot afford the remaining 40%.",
+    "actors": ["government", "institution:the Farmers' Union", "group:farmers"],
+    "groups": ["farmers", "brokers", "officials"],
+    "slants": [
+      { "id": "straight", "label": "Straight", "headline": "Subsidised insurance to replace disaster payments for farmers",
+        "lede": "From next year farmers will get help with private crop insurance, with the state paying 60% of premiums, instead of disaster payments. Unions say small hill farms cannot afford the rest.",
+        "spin": 0, "lean": { "econ": 0, "soc": 0 }, "gov": 0 },
+      { "id": "pro-gov", "label": "For the government", "headline": "Farmers get modern cover as {pm} ends handouts",
+        "lede": "Prime Minister {pm} says farmers will no longer have to wait on ministers after every storm, with the state paying most of a proper insurance policy.",
+        "spin": 0.25, "lean": { "econ": 0.6, "soc": 0.1 }, "gov": 0.8 },
+      { "id": "farmers", "label": "For the farmers", "headline": "Small hill farms priced out of crop insurance",
+        "lede": "Forty per cent of a premium is more than many Marrows farms clear in a year, unions say. The new scheme leaves them with no safety net at all.",
+        "spin": 0.2, "lean": { "econ": -0.4, "soc": 0.4 }, "gov": -0.6 },
+      { "id": "workers", "label": "For the workers", "headline": "{gov} hands farmers over to the insurance firms",
+        "lede": "Disaster relief was a promise between the country and its farmers. The government has sold it to the insurance industry.",
+        "spin": 0.5, "lean": { "econ": -0.7, "soc": 0 }, "gov": -0.7 }
+    ]
+  },
+  {
+    "id": "wea-20", "topic": "weather", "importance": 2,
+    "facts": "The Civil Protection Service will train 5,000 volunteers in flood and storm rescue over two years, at a cost of 14 million crowns. Volunteers will be paid 40 crowns a day when called out.",
+    "actors": ["institution:the Civil Protection Service", "group:students"],
+    "groups": ["students", "farmers", "officials", "pensioners"],
+    "slants": [
+      { "id": "straight", "label": "Straight", "headline": "5,000 volunteers to train for flood and storm rescue",
+        "lede": "The Civil Protection Service will train 5,000 volunteers in flood and storm rescue over two years for 14 million crowns. They will be paid 40 crowns a day when called out.",
+        "spin": 0, "lean": { "econ": 0, "soc": 0 }, "gov": 0 },
+      { "id": "pro-gov", "label": "For the government", "headline": "Ardesca builds an army of helpers for bad weather",
+        "lede": "Five thousand trained volunteers will stand ready to help when the next storm or flood strikes, under the government's plan.",
+        "spin": 0.2, "lean": "gov", "gov": 0.6 },
+      { "id": "workers", "label": "For the workers", "headline": "Rescue on the cheap at 40 crowns a day",
+        "lede": "Instead of hiring proper rescue crews, the state wants volunteers to wade into floodwater for less than a day's minimum wage.",
+        "spin": 0.35, "lean": { "econ": -0.6, "soc": 0 }, "gov": -0.4 },
+      { "id": "scornful", "label": "Scornful", "headline": "Fourteen million crowns for weekend heroes",
+        "lede": "Another government scheme, another 14 million crowns, this time to hand out hi-vis jackets to enthusiasts.",
+        "spin": 0.5, "lean": { "econ": 0.5, "soc": 0.1 }, "gov": -0.4 }
+    ]
+  },
+  {
+    "id": "wea-21", "topic": "weather", "importance": 1,
+    "facts": "Lightning struck the Lisle town hall clock tower during Tuesday's thunderstorm, stopping the clock at 3.52pm. The town council says repairs will take a month and cost 90,000 crowns; students have started a petition to keep it stopped.",
+    "actors": ["institution:Lisle town council", "group:students"],
+    "groups": ["students", "shopkeepers"],
+    "slants": [
+      { "id": "straight", "label": "Straight", "headline": "Lightning stops Lisle's town hall clock",
+        "lede": "Lightning hit the Lisle town hall clock tower on Tuesday, stopping it at 3.52pm. Repairs will take a month and cost 90,000 crowns; students want it left as it is.",
+        "spin": 0, "lean": { "econ": 0, "soc": 0 }, "gov": 0 },
+      { "id": "wry", "label": "Wry", "headline": "Lisle's clock stands still, and students want it kept",
+        "lede": "It is always 3.52 in Lisle now, and a petition from the university says that is just how it should stay.",
+        "spin": 0.15, "lean": { "econ": 0, "soc": -0.3 }, "gov": 0 },
+      { "id": "scornful", "label": "Scornful", "headline": "90,000 crowns to fix a clock while roads crumble",
+        "lede": "Lisle's council has found 90,000 crowns for a clock. Drivers dodging potholes on the Fennick road may wonder about its priorities.",
+        "spin": 0.5, "lean": { "econ": 0.4, "soc": 0.2 }, "gov": -0.2 }
+    ]
+  },
+  {
+    "id": "wea-22", "topic": "weather", "importance": 2,
+    "when": { "noFlags": ["storm", "flood"] },
+    "facts": "A calm autumn with few gales let the Saltreach fleet spend 40% more days at sea than last year, and landings rose to a record 22,000 tonnes. Fish prices at Port Selden market fell 12%.",
+    "actors": ["group:farmers", "institution:Port Selden fish market"],
+    "groups": ["farmers", "shopkeepers", "dockworkers"],
+    "slants": [
+      { "id": "straight", "label": "Straight", "headline": "Calm seas bring Saltreach fleet a record catch",
+        "lede": "A quiet autumn let Saltreach boats spend 40% more days at sea, landing a record 22,000 tonnes. Fish prices at Port Selden market are down 12%.",
+        "spin": 0, "lean": { "econ": 0, "soc": 0 }, "gov": 0 },
+      { "id": "families", "label": "For families", "headline": "Cheaper fish for families as catch hits record",
+        "lede": "Shoppers are paying 12% less for fish this autumn, thanks to calm weather and a fleet that has hardly stopped working.",
+        "spin": 0.15, "lean": { "econ": -0.3, "soc": 0 }, "gov": 0 },
+      { "id": "market", "label": "For the market", "headline": "Record catch shows what a free fleet can do",
+        "lede": "Left to get on with it, Saltreach's fishing crews have landed more than ever before. Regulators should take note.",
+        "spin": 0.5, "lean": { "econ": 0.6, "soc": -0.1 }, "gov": 0 },
+      { "id": "pro-gov", "label": "For the government", "headline": "Fishing booms on {pm}'s watch",
+        "lede": "Record landings at Saltreach show the coast is thriving under Prime Minister {pm}, government supporters say.",
+        "spin": 0.55, "lean": "gov", "gov": 0.7 }
+    ]
+  }
+]

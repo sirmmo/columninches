@@ -1,0 +1,1529 @@
+[
+  {
+    "id": "hum-01",
+    "topic": "human",
+    "importance": 1,
+    "facts": "Biscuit, a terrier who went missing on a walk in the Marrows, was found eleven weeks later 80 km away in a signal box at Fennick by two Ardescan Rail workers. Her microchip led them to her owner, retired teacher Hettie Brann.",
+    "actors": [
+      "person:Hettie Brann, retired teacher",
+      "institution:Ardescan Rail"
+    ],
+    "groups": [
+      "pensioners",
+      "carers",
+      "shopkeepers"
+    ],
+    "slants": [
+      {
+        "id": "straight",
+        "label": "Straight",
+        "headline": "Lost terrier found 80 km away after eleven weeks",
+        "lede": "Biscuit, a terrier lost in the Marrows, was found eleven weeks later in a Fennick signal box by two rail workers. Her microchip led them to owner Hettie Brann.",
+        "spin": 0.05,
+        "lean": {
+          "econ": 0,
+          "soc": 0
+        },
+        "gov": 0
+      },
+      {
+        "id": "warm",
+        "label": "Sympathetic",
+        "headline": "Biscuit comes home after her great adventure",
+        "lede": "Hettie Brann had given up hope. Then the phone rang: her little terrier had turned up, thin but cheerful, in a signal box 80 km away.",
+        "spin": 0.05,
+        "lean": {
+          "econ": 0,
+          "soc": 0.1
+        },
+        "gov": 0
+      },
+      {
+        "id": "rail",
+        "label": "For the workers",
+        "headline": "Signal box staff threatened with cuts save a dog",
+        "lede": "The two rail workers who found Biscuit work in one of the signal boxes Ardescan Rail plans to automate. Who will spot the next stray?",
+        "spin": 0.5,
+        "lean": {
+          "econ": -0.6,
+          "soc": 0
+        },
+        "gov": -0.2
+      },
+      {
+        "id": "chips",
+        "label": "For regulation",
+        "headline": "Microchip law brings Biscuit home",
+        "lede": "Biscuit's chip, compulsory since a law many called meddling, took her home in an hour. Supporters say this is why the rule exists.",
+        "spin": 0.2,
+        "lean": {
+          "econ": -0.2,
+          "soc": 0.4
+        },
+        "gov": 0.2
+      }
+    ]
+  },
+  {
+    "id": "hum-02",
+    "topic": "human",
+    "importance": 2,
+    "facts": "Agnes Pirlo of Oldwater turned 105, making her the oldest resident of the spa town. She credits cold baths and 'never arguing with fools'; she lives alone with daily visits from a council carer.",
+    "actors": [
+      "person:Agnes Pirlo, 105",
+      "group:pensioners",
+      "group:carers"
+    ],
+    "groups": [
+      "pensioners",
+      "carers"
+    ],
+    "slants": [
+      {
+        "id": "straight",
+        "label": "Straight",
+        "headline": "Oldwater woman turns 105 with daily carer visits",
+        "lede": "Agnes Pirlo, now Oldwater's oldest resident, turned 105. She credits cold baths and not arguing with fools, and lives alone with a council carer's daily visit.",
+        "spin": 0.05,
+        "lean": {
+          "econ": 0,
+          "soc": 0
+        },
+        "gov": 0
+      },
+      {
+        "id": "wry",
+        "label": "Wry",
+        "headline": "Never argue with fools, says Oldwater's 105-year-old",
+        "lede": "Agnes Pirlo has outlived eleven prime ministers by following one rule. Asked if it applies to politicians, she only smiled.",
+        "spin": 0.1,
+        "lean": {
+          "econ": 0,
+          "soc": 0
+        },
+        "gov": -0.1
+      },
+      {
+        "id": "care",
+        "label": "For public services",
+        "headline": "At 105, Agnes stays home thanks to her carer",
+        "lede": "Agnes Pirlo's daily visit from a council carer is what lets her stay in her own home, a service under strain across Oldwater.",
+        "spin": 0.2,
+        "lean": {
+          "econ": -0.5,
+          "soc": 0.1
+        },
+        "gov": -0.2
+      },
+      {
+        "id": "self-reliance",
+        "label": "For self-reliance",
+        "headline": "Cold baths and grit: the secret of a long life",
+        "lede": "No fuss, no handouts, just cold water and common sense: Agnes Pirlo shows how the old generation looked after itself.",
+        "spin": 0.5,
+        "lean": {
+          "econ": 0.5,
+          "soc": 0.4
+        },
+        "gov": 0
+      }
+    ]
+  },
+  {
+    "id": "hum-03",
+    "topic": "human",
+    "importance": 2,
+    "facts": "Mill worker Benedek Sorrell of Kessick won 14 million crowns in the State Lottery and says he will keep his job at the Corran spinning mill. Last year the lottery sold 61% of its tickets in the country's poorest quarter of districts.",
+    "actors": [
+      "person:Benedek Sorrell, mill worker",
+      "institution:the State Lottery"
+    ],
+    "groups": [
+      "dockworkers",
+      "shopkeepers",
+      "pensioners",
+      "carers"
+    ],
+    "slants": [
+      {
+        "id": "straight",
+        "label": "Straight",
+        "headline": "Kessick mill worker wins 14m crowns, keeps his job",
+        "lede": "Benedek Sorrell of Kessick won 14 million crowns in the State Lottery and says he will stay at the Corran mill.",
+        "spin": 0.05,
+        "lean": {
+          "econ": 0,
+          "soc": 0
+        },
+        "gov": 0
+      },
+      {
+        "id": "warm",
+        "label": "Sympathetic",
+        "headline": "Millionaire Benedek clocks on at six as usual",
+        "lede": "Kessick's newest millionaire was at the mill gates before dawn. 'The lads would never let me hear the end of it,' he said.",
+        "spin": 0.1,
+        "lean": {
+          "econ": 0,
+          "soc": 0.2
+        },
+        "gov": 0
+      },
+      {
+        "id": "critic",
+        "label": "For the workers",
+        "headline": "Lottery's dream is paid for by the poorest",
+        "lede": "One worker won big. But six in ten lottery tickets are sold in Ardesca's poorest districts, a tax on hope that the state is happy to collect.",
+        "spin": 0.25,
+        "lean": {
+          "econ": -0.6,
+          "soc": 0
+        },
+        "gov": -0.3
+      },
+      {
+        "id": "market",
+        "label": "For the market",
+        "headline": "Lucky ticket shows anyone can strike it rich",
+        "lede": "From mill floor to millionaire overnight: Benedek Sorrell is proof that in Ardesca fortune can smile on anyone.",
+        "spin": 0.5,
+        "lean": {
+          "econ": 0.6,
+          "soc": 0.1
+        },
+        "gov": 0.1
+      }
+    ]
+  },
+  {
+    "id": "hum-04",
+    "topic": "human",
+    "importance": 2,
+    "facts": "Ewan Tarrow, keeper of the Grey Ness lighthouse near Saltreach, retires after 41 years. The Harbour Board will automate the light, Ardesca's last manned lighthouse, saving 220,000 crowns a year.",
+    "actors": [
+      "person:Ewan Tarrow, lighthouse keeper",
+      "institution:the Harbour Board"
+    ],
+    "groups": [
+      "farmers",
+      "pensioners",
+      "dockworkers"
+    ],
+    "slants": [
+      {
+        "id": "straight",
+        "label": "Straight",
+        "headline": "Last lighthouse keeper retires as Grey Ness goes automatic",
+        "lede": "Ewan Tarrow retires after 41 years at Grey Ness, Ardesca's last manned lighthouse. The Harbour Board will automate it, saving 220,000 crowns a year.",
+        "spin": 0.05,
+        "lean": {
+          "econ": 0,
+          "soc": 0
+        },
+        "gov": 0
+      },
+      {
+        "id": "farewell",
+        "label": "Sympathetic",
+        "headline": "After 41 years, the keeper of Grey Ness says goodnight",
+        "lede": "Ewan Tarrow has climbed 114 steps every evening since he was 23. On Friday he will climb them for the last time.",
+        "spin": 0.05,
+        "lean": {
+          "econ": 0,
+          "soc": 0.2
+        },
+        "gov": 0
+      },
+      {
+        "id": "fishers",
+        "label": "For the coast",
+        "headline": "Saltreach fishermen fear a light with no one watching",
+        "lede": "A keeper saw boats in trouble and raised the alarm. A machine only blinks, and Saltreach crews say they will be less safe.",
+        "spin": 0.25,
+        "lean": {
+          "econ": -0.4,
+          "soc": 0.3
+        },
+        "gov": -0.2
+      },
+      {
+        "id": "progress",
+        "label": "For business",
+        "headline": "Modern light saves 220,000 crowns a year",
+        "lede": "Sentiment aside, an automated light is as safe as a manned one, and the savings will pay for better harbour radar.",
+        "spin": 0.3,
+        "lean": {
+          "econ": 0.6,
+          "soc": 0
+        },
+        "gov": 0.2
+      },
+      {
+        "id": "doom",
+        "label": "Sensational",
+        "headline": "Lights go out on the Saltreach coast",
+        "lede": "Ardesca's coast is going dark as the Harbour Board pulls out the last lighthouse keeper to save money.",
+        "spin": 0.75,
+        "lean": {
+          "econ": -0.3,
+          "soc": 0.2
+        },
+        "gov": -0.4
+      }
+    ]
+  },
+  {
+    "id": "hum-05",
+    "topic": "human",
+    "importance": 2,
+    "facts": "Pupils and parents at Brackenford primary school in Hallow Vale raised 9,300 crowns in a week of bake sales to repair the roof of their classroom block. The council had put the repair on a waiting list of 140 schools.",
+    "actors": [
+      "institution:Brackenford primary school",
+      "institution:the Hallow Vale district council",
+      "group:carers"
+    ],
+    "groups": [
+      "carers",
+      "farmers",
+      "shopkeepers",
+      "pensioners"
+    ],
+    "slants": [
+      {
+        "id": "straight",
+        "label": "Straight",
+        "headline": "Bake sales raise 9,300 crowns for school roof",
+        "lede": "Brackenford primary in Hallow Vale raised 9,300 crowns in a week of bake sales to repair a classroom roof the council had put on a list of 140 schools.",
+        "spin": 0.05,
+        "lean": {
+          "econ": 0,
+          "soc": 0
+        },
+        "gov": 0
+      },
+      {
+        "id": "warm",
+        "label": "Sympathetic",
+        "headline": "Brackenford bakes its way to a dry classroom",
+        "lede": "Seven hundred jam tarts, a mountain of scones and one giant carrot cake later, Brackenford's children will no longer need buckets under the leaks.",
+        "spin": 0.05,
+        "lean": {
+          "econ": 0,
+          "soc": 0.1
+        },
+        "gov": 0
+      },
+      {
+        "id": "state",
+        "label": "Against the government",
+        "headline": "Children sell cakes to fix a roof the state ignored",
+        "lede": "Schools are now so starved of money that seven-year-olds must bake to keep the rain out, while {gov} looks on.",
+        "spin": 0.5,
+        "lean": {
+          "econ": -0.5,
+          "soc": -0.1
+        },
+        "gov": -0.7
+      },
+      {
+        "id": "community",
+        "label": "For self-reliance",
+        "headline": "Hallow Vale doesn't wait for the council",
+        "lede": "While officials shuffled a waiting list, Brackenford's families rolled up their sleeves and fixed the problem themselves.",
+        "spin": 0.2,
+        "lean": {
+          "econ": 0.5,
+          "soc": 0.4
+        },
+        "gov": 0.1
+      }
+    ]
+  },
+  {
+    "id": "hum-06",
+    "topic": "human",
+    "importance": 2,
+    "facts": "Villagers in Brackwater, in the Marrows, have bought their only pub, the Plough and Anchor, for 410,000 crowns after 312 residents bought shares. It had been closed for a year and was set to become a holiday home.",
+    "actors": [
+      "group:farmers",
+      "company:the Plough and Anchor"
+    ],
+    "groups": [
+      "farmers",
+      "shopkeepers",
+      "pensioners"
+    ],
+    "slants": [
+      {
+        "id": "straight",
+        "label": "Straight",
+        "headline": "Brackwater villagers buy their pub for 410,000 crowns",
+        "lede": "Brackwater's 312 shareholders have bought the Plough and Anchor for 410,000 crowns. The pub, shut for a year, was due to become a holiday home.",
+        "spin": 0.05,
+        "lean": {
+          "econ": 0,
+          "soc": 0
+        },
+        "gov": 0
+      },
+      {
+        "id": "cheers",
+        "label": "Sympathetic",
+        "headline": "Brackwater raises a glass to its own pub",
+        "lede": "The taps are back on at the Plough and Anchor, and this time the whole village owns them.",
+        "spin": 0.05,
+        "lean": {
+          "econ": 0,
+          "soc": 0.2
+        },
+        "gov": 0
+      },
+      {
+        "id": "coop",
+        "label": "For the workers",
+        "headline": "Villagers show co-operatives can beat speculators",
+        "lede": "A village took on second-home buyers and won. Brackwater's co-op pub is a model for a countryside being sold off piece by piece.",
+        "spin": 0.25,
+        "lean": {
+          "econ": -0.6,
+          "soc": 0
+        },
+        "gov": 0
+      },
+      {
+        "id": "enterprise",
+        "label": "For the market",
+        "headline": "312 new landlords keep a village alive",
+        "lede": "Brackwater didn't ask for a grant. Its residents put up their own money and became publicans, enterprise at its finest.",
+        "spin": 0.5,
+        "lean": {
+          "econ": 0.6,
+          "soc": 0.2
+        },
+        "gov": 0
+      }
+    ]
+  },
+  {
+    "id": "hum-07",
+    "topic": "human",
+    "importance": 4,
+    "facts": "The Merrow Isles ferry 'Saint Brida' lost engine power in a gale with 140 passengers aboard and drifted for three hours before seven Saltreach fishing boats towed her into harbour. No one was hurt; the coastguard's nearest rescue boat was out of service for repairs.",
+    "actors": [
+      "company:Isles Ferry Line",
+      "institution:the Ardescan Coastguard",
+      "group:farmers"
+    ],
+    "groups": [
+      "farmers",
+      "pensioners",
+      "dockworkers",
+      "officials"
+    ],
+    "slants": [
+      {
+        "id": "straight",
+        "label": "Straight",
+        "headline": "Fishing boats tow stricken ferry with 140 aboard to safety",
+        "lede": "Seven Saltreach fishing boats towed the ferry 'Saint Brida' to harbour after she drifted for three hours without power in a gale with 140 aboard. No one was hurt.",
+        "spin": 0.05,
+        "lean": {
+          "econ": 0,
+          "soc": 0
+        },
+        "gov": 0
+      },
+      {
+        "id": "heroes",
+        "label": "Sympathetic",
+        "headline": "Saltreach fishermen brave the gale to save 140",
+        "lede": "When the 'Saint Brida' lost her engines, seven fishing crews put to sea into a gale and brought every passenger home.",
+        "spin": 0.05,
+        "lean": {
+          "econ": 0,
+          "soc": 0.2
+        },
+        "gov": 0
+      },
+      {
+        "id": "coastguard",
+        "label": "Against the government",
+        "headline": "Rescue boat lay idle as ferry drifted",
+        "lede": "The coastguard's only nearby lifeboat was up on blocks. It took fishermen to do the state's job, and {gov} owes Saltreach an answer.",
+        "spin": 0.25,
+        "lean": {
+          "econ": -0.4,
+          "soc": 0.2
+        },
+        "gov": -0.8
+      },
+      {
+        "id": "pro-gov",
+        "label": "For the government",
+        "headline": "{pm} praises fishermen and orders ferry inquiry",
+        "lede": "Prime Minister {pm} thanked the Saltreach crews and ordered an inquiry into why the ferry's engines failed in the first place.",
+        "spin": 0.2,
+        "lean": "gov",
+        "gov": 0.7
+      },
+      {
+        "id": "disaster",
+        "label": "Sensational",
+        "headline": "Terror at sea: 140 cheat death on ghost ferry",
+        "lede": "Screaming passengers clung to the rails as the crippled ferry was hurled about by mountainous seas for three nightmare hours.",
+        "spin": 0.6,
+        "lean": {
+          "econ": 0,
+          "soc": 0.3
+        },
+        "gov": -0.3
+      }
+    ]
+  },
+  {
+    "id": "hum-08",
+    "topic": "human",
+    "importance": 3,
+    "facts": "An 82-year-old Oldwater widow, Rosa Delacourt, lost 74,000 crowns, her life savings, to a caller posing as her bank's fraud team. The Calder Bank refuses to refund her because she approved the transfers; such losses doubled in two years.",
+    "actors": [
+      "person:Rosa Delacourt, 82",
+      "company:the Calder Bank",
+      "group:pensioners"
+    ],
+    "groups": [
+      "pensioners",
+      "brokers",
+      "carers",
+      "officials"
+    ],
+    "slants": [
+      {
+        "id": "straight",
+        "label": "Straight",
+        "headline": "Widow, 82, loses 74,000 crowns to phone scam",
+        "lede": "Rosa Delacourt, 82, lost her 74,000-crown savings to a caller posing as her bank. The Calder Bank refuses a refund because she approved the transfers.",
+        "spin": 0.05,
+        "lean": {
+          "econ": 0,
+          "soc": 0
+        },
+        "gov": 0
+      },
+      {
+        "id": "regulate",
+        "label": "For regulation",
+        "headline": "Banks must pay back scam victims, by law",
+        "lede": "Rosa Delacourt did what a voice claiming to be her bank told her. Losses have doubled in two years; it is time banks were made to refund victims.",
+        "spin": 0.2,
+        "lean": {
+          "econ": -0.5,
+          "soc": 0.3
+        },
+        "gov": -0.2
+      },
+      {
+        "id": "responsibility",
+        "label": "For the market",
+        "headline": "Bank cannot pay for every scam, experts warn",
+        "lede": "Banks warn customers again and again never to move money on a caller's say-so. Forcing refunds would raise costs for every saver.",
+        "spin": 0.3,
+        "lean": {
+          "econ": 0.6,
+          "soc": 0
+        },
+        "gov": 0
+      },
+      {
+        "id": "welfare",
+        "label": "For public services",
+        "headline": "Scam leaves widow with only her state pension",
+        "lede": "At 82, Rosa Delacourt must live on a pension that barely covers her heating, a reminder of why the state safety net matters.",
+        "spin": 0.25,
+        "lean": {
+          "econ": -0.6,
+          "soc": 0.1
+        },
+        "gov": -0.1
+      },
+      {
+        "id": "heartless",
+        "label": "Sensational",
+        "headline": "Heartless bank tells robbed widow: tough luck",
+        "lede": "Callous bankers have turned their backs on a frail widow fleeced of every crown, after laughing off her pleas.",
+        "spin": 0.6,
+        "lean": {
+          "econ": -0.3,
+          "soc": 0.3
+        },
+        "gov": 0
+      }
+    ]
+  },
+  {
+    "id": "hum-09",
+    "topic": "human",
+    "importance": 2,
+    "facts": "Twin sisters separated as babies in a state children's home in 1964 met for the first time in Fennick after one found the other through adoption records opened to the public last year. Some 3,000 people have applied to see their files.",
+    "actors": [
+      "person:Margit Sall and Lena Oyelaran, twins",
+      "institution:the National Records Office"
+    ],
+    "groups": [
+      "pensioners",
+      "carers",
+      "officials"
+    ],
+    "slants": [
+      {
+        "id": "straight",
+        "label": "Straight",
+        "headline": "Twins parted in 1964 reunited through opened records",
+        "lede": "Twin sisters separated in a state children's home in 1964 met in Fennick after one traced the other through newly opened adoption records.",
+        "spin": 0.05,
+        "lean": {
+          "econ": 0,
+          "soc": 0
+        },
+        "gov": 0
+      },
+      {
+        "id": "warm",
+        "label": "Sympathetic",
+        "headline": "\"I knew her laugh at once\": twins meet at 62",
+        "lede": "Margit and Lena spent sixty years apart in towns 40 km from each other. On Tuesday they hugged on a Fennick platform and did not let go.",
+        "spin": 0.05,
+        "lean": {
+          "econ": 0,
+          "soc": 0
+        },
+        "gov": 0
+      },
+      {
+        "id": "openness",
+        "label": "For civil liberties",
+        "headline": "Opening the files gave twins their lives back",
+        "lede": "For decades the state kept adoptees from their own records. Since the law changed, 3,000 people have asked to see theirs.",
+        "spin": 0.2,
+        "lean": {
+          "econ": -0.2,
+          "soc": -0.6
+        },
+        "gov": 0
+      },
+      {
+        "id": "privacy",
+        "label": "For privacy",
+        "headline": "Opened files leave birth mothers exposed",
+        "lede": "Behind every happy reunion is a mother promised secrecy sixty years ago. The new law broke that promise without asking her.",
+        "spin": 0.5,
+        "lean": {
+          "econ": 0.1,
+          "soc": 0.6
+        },
+        "gov": -0.1
+      }
+    ]
+  },
+  {
+    "id": "hum-10",
+    "topic": "human",
+    "importance": 1,
+    "facts": "Fennick bus company Lindqvist Coaches told driver Arno Bellweather to stop singing to passengers on the route 9 bus after one complaint. A petition to let him carry on has 11,000 signatures.",
+    "actors": [
+      "company:Lindqvist Coaches",
+      "person:Arno Bellweather, bus driver"
+    ],
+    "groups": [
+      "shopkeepers",
+      "pensioners",
+      "carers"
+    ],
+    "slants": [
+      {
+        "id": "straight",
+        "label": "Straight",
+        "headline": "Singing bus driver silenced after one complaint",
+        "lede": "Lindqvist Coaches told route 9 driver Arno Bellweather to stop singing after one complaint. A petition backing him has 11,000 names.",
+        "spin": 0.05,
+        "lean": {
+          "econ": 0,
+          "soc": 0
+        },
+        "gov": 0
+      },
+      {
+        "id": "warm",
+        "label": "Sympathetic",
+        "headline": "Fennick wants its singing bus driver back",
+        "lede": "For six years Arno Bellweather has sung commuters to work. One grumble ended it, and 11,000 people want him to start again.",
+        "spin": 0.05,
+        "lean": {
+          "econ": 0,
+          "soc": -0.2
+        },
+        "gov": 0
+      },
+      {
+        "id": "bureaucracy",
+        "label": "Scornful",
+        "headline": "Rulebook stops the music on the number 9",
+        "lede": "A whole town's favourite bus ride has been silenced by a company more afraid of one complaint than eager to please 11,000.",
+        "spin": 0.25,
+        "lean": {
+          "econ": 0.2,
+          "soc": -0.5
+        },
+        "gov": 0
+      },
+      {
+        "id": "rules",
+        "label": "Law and order",
+        "headline": "Drivers should drive, not perform",
+        "lede": "A bus is not a concert hall. A driver's job is to keep his eyes on the road, and the company is right to say so.",
+        "spin": 0.5,
+        "lean": {
+          "econ": 0.2,
+          "soc": 0.6
+        },
+        "gov": 0
+      }
+    ]
+  },
+  {
+    "id": "hum-11",
+    "topic": "human",
+    "importance": 1,
+    "facts": "Kessick pensioner Osric Fale returned a library book, a guide to beekeeping, 53 years overdue. The library waived the fine, which would have been about 9,600 crowns, and has asked him to give a talk on bees.",
+    "actors": [
+      "person:Osric Fale, pensioner",
+      "institution:Kessick public library"
+    ],
+    "groups": [
+      "pensioners",
+      "carers"
+    ],
+    "slants": [
+      {
+        "id": "straight",
+        "label": "Straight",
+        "headline": "Beekeeping book returned 53 years late, fine waived",
+        "lede": "Osric Fale returned a beekeeping guide to Kessick library 53 years late. The 9,600-crown fine was waived; he has been asked to give a talk on bees.",
+        "spin": 0.05,
+        "lean": {
+          "econ": 0,
+          "soc": 0
+        },
+        "gov": 0
+      },
+      {
+        "id": "wry",
+        "label": "Wry",
+        "headline": "Book back after 53 years, and it worked",
+        "lede": "Osric Fale borrowed a book about bees in his twenties. Six hives and fifty-three years later, he decided he had finished with it.",
+        "spin": 0.05,
+        "lean": {
+          "econ": 0,
+          "soc": 0
+        },
+        "gov": 0
+      },
+      {
+        "id": "libraries",
+        "label": "For public services",
+        "headline": "A library's long memory shows its worth",
+        "lede": "Kessick library kept a record of one borrower for half a century, and still has its doors open, for now.",
+        "spin": 0.25,
+        "lean": {
+          "econ": -0.5,
+          "soc": 0
+        },
+        "gov": 0
+      },
+      {
+        "id": "fines",
+        "label": "Law and order",
+        "headline": "9,600 crowns let off as library goes soft",
+        "lede": "Rules are rules, unless you are late enough. Kessick library's amnesty sends the wrong message to every borrower who paid.",
+        "spin": 0.55,
+        "lean": {
+          "econ": 0.3,
+          "soc": 0.6
+        },
+        "gov": 0
+      }
+    ]
+  },
+  {
+    "id": "hum-12",
+    "topic": "human",
+    "importance": 2,
+    "facts": "Nine-year-old Pippa Rennert of Fennick wrote to Prime Minister {pm} about a pothole outside her school; the road was repaired three days later. The local council says 4,100 potholes are awaiting repair in the district.",
+    "actors": [
+      "person:Pippa Rennert, 9",
+      "government",
+      "institution:Fennick town council"
+    ],
+    "groups": [
+      "shopkeepers",
+      "carers",
+      "pensioners"
+    ],
+    "slants": [
+      {
+        "id": "straight",
+        "label": "Straight",
+        "headline": "Girl writes to {pm}, pothole fixed in three days",
+        "lede": "Pippa Rennert, 9, wrote to Prime Minister {pm} about a pothole outside her Fennick school; it was fixed three days later. 4,100 more await repair in the district.",
+        "spin": 0.05,
+        "lean": {
+          "econ": 0,
+          "soc": 0
+        },
+        "gov": 0
+      },
+      {
+        "id": "pro-gov",
+        "label": "For the government",
+        "headline": "{pm} answers a schoolgirl's letter",
+        "lede": "Prime Minister {pm} took the time to read a nine-year-old's letter and made sure her school road was mended within days.",
+        "spin": 0.25,
+        "lean": "gov",
+        "gov": 0.7
+      },
+      {
+        "id": "wry",
+        "label": "Wry",
+        "headline": "Fennick drivers urged to recruit a nine-year-old",
+        "lede": "Fennick has 4,100 potholes and one Pippa Rennert. Motorists are said to be queuing at her school gate with notepaper.",
+        "spin": 0.1,
+        "lean": {
+          "econ": 0,
+          "soc": -0.1
+        },
+        "gov": -0.3
+      },
+      {
+        "id": "anti-gov",
+        "label": "Against the government",
+        "headline": "One pothole fixed for a photo, 4,100 left",
+        "lede": "A nine-year-old's letter got a pothole filled in time for the cameras. The other 4,100 holes in Fennick wait on.",
+        "spin": 0.5,
+        "lean": {
+          "econ": -0.3,
+          "soc": 0
+        },
+        "gov": -0.7
+      }
+    ]
+  },
+  {
+    "id": "hum-13",
+    "topic": "human",
+    "importance": 3,
+    "facts": "Health inspectors closed a 'community fridge' outside a Port Selden church hall where shops and neighbours leave spare food, citing no temperature records. Volunteers say 200 people a week used it; they have applied for a licence.",
+    "actors": [
+      "institution:Port Selden city council",
+      "group:carers",
+      "group:shopkeepers"
+    ],
+    "groups": [
+      "carers",
+      "shopkeepers",
+      "pensioners",
+      "dockworkers"
+    ],
+    "slants": [
+      {
+        "id": "straight",
+        "label": "Straight",
+        "headline": "Inspectors close Port Selden community fridge",
+        "lede": "Inspectors closed a community fridge used by 200 people a week outside a Port Selden hall, citing missing temperature records. Volunteers have applied for a licence.",
+        "spin": 0.05,
+        "lean": {
+          "econ": 0,
+          "soc": 0
+        },
+        "gov": 0
+      },
+      {
+        "id": "kind",
+        "label": "Sympathetic",
+        "headline": "Red tape locks the fridge that fed 200 a week",
+        "lede": "Neighbours shared food that would otherwise be thrown away. Now a padlock and a missing form stand between it and the hungry.",
+        "spin": 0.2,
+        "lean": {
+          "econ": -0.2,
+          "soc": -0.5
+        },
+        "gov": -0.1
+      },
+      {
+        "id": "safety",
+        "label": "Law and order",
+        "headline": "Rules exist to stop the hungry getting sick",
+        "lede": "Food left in a warm fridge can make people ill, and the vulnerable most of all. The inspectors did their job.",
+        "spin": 0.25,
+        "lean": {
+          "econ": 0.1,
+          "soc": 0.6
+        },
+        "gov": 0.1
+      },
+      {
+        "id": "poverty",
+        "label": "For the workers",
+        "headline": "Port Selden families rely on a street fridge",
+        "lede": "Two hundred people a week depend on leftovers outside a church hall. That is the real scandal, not the paperwork.",
+        "spin": 0.3,
+        "lean": {
+          "econ": -0.7,
+          "soc": 0
+        },
+        "gov": -0.4
+      },
+      {
+        "id": "scornful",
+        "label": "Scornful",
+        "headline": "Do-gooders flout hygiene laws with mystery food",
+        "lede": "A fridge of unlabelled leftovers sat on a public street with no checks at all, until inspectors stepped in.",
+        "spin": 0.6,
+        "lean": {
+          "econ": 0.4,
+          "soc": 0.6
+        },
+        "gov": 0
+      }
+    ]
+  },
+  {
+    "id": "hum-14",
+    "topic": "human",
+    "importance": 2,
+    "facts": "A bakery opened in Fennick four years ago by Yusuf and Tamsin Haldane, who moved from Orlesk, won the national bread prize for its rye loaf. The couple employ nine local people and say they waited 14 months for work permits.",
+    "actors": [
+      "person:Yusuf and Tamsin Haldane, bakers",
+      "foreign:Orlesk"
+    ],
+    "groups": [
+      "shopkeepers",
+      "officials",
+      "carers"
+    ],
+    "slants": [
+      {
+        "id": "straight",
+        "label": "Straight",
+        "headline": "Fennick bakery founded by Orlesk couple wins bread prize",
+        "lede": "A Fennick bakery opened by Yusuf and Tamsin Haldane, who moved from Orlesk, won the national bread prize. They employ nine and waited 14 months for permits.",
+        "spin": 0.05,
+        "lean": {
+          "econ": 0,
+          "soc": 0
+        },
+        "gov": 0
+      },
+      {
+        "id": "welcome",
+        "label": "For openness",
+        "headline": "Newcomers bake the best loaf in Ardesca",
+        "lede": "A couple who crossed the border with a starter dough and a dream now employ nine Fennick people and make the country's finest bread.",
+        "spin": 0.2,
+        "lean": {
+          "econ": 0.2,
+          "soc": -0.5
+        },
+        "gov": 0
+      },
+      {
+        "id": "permits",
+        "label": "For business",
+        "headline": "14 months of paperwork nearly stopped a prize bakery",
+        "lede": "The Haldanes' story is a triumph despite the state, which kept them waiting over a year before they could hire a single baker.",
+        "spin": 0.25,
+        "lean": {
+          "econ": 0.6,
+          "soc": -0.2
+        },
+        "gov": -0.3
+      },
+      {
+        "id": "grudging",
+        "label": "Patriotic",
+        "headline": "Foreign rye beats the Ardescan loaf",
+        "lede": "Ardesca's own bakers, many of them family firms for generations, lost the national prize to a recipe from over the border.",
+        "spin": 0.55,
+        "lean": {
+          "econ": 0,
+          "soc": 0.6
+        },
+        "gov": 0
+      }
+    ]
+  },
+  {
+    "id": "hum-15",
+    "topic": "human",
+    "importance": 1,
+    "facts": "Ida Kernow, 79, graduated in history from Lisle University, sixty years after leaving school at 15 to work in a Kessick mill. She studied part-time on a free place for over-65s that the university plans to end next year.",
+    "actors": [
+      "person:Ida Kernow, 79",
+      "institution:Lisle University"
+    ],
+    "groups": [
+      "pensioners",
+      "students",
+      "carers"
+    ],
+    "slants": [
+      {
+        "id": "straight",
+        "label": "Straight",
+        "headline": "Former mill girl graduates from Lisle at 79",
+        "lede": "Ida Kernow, 79, who left school at 15 for a Kessick mill, graduated in history from Lisle on a free over-65s place the university plans to end.",
+        "spin": 0.05,
+        "lean": {
+          "econ": 0,
+          "soc": 0
+        },
+        "gov": 0
+      },
+      {
+        "id": "warm",
+        "label": "Sympathetic",
+        "headline": "Ida, 79, throws her cap with the class",
+        "lede": "Classmates sixty years younger cheered as Ida Kernow crossed the stage. 'I was always going to finish,' she said.",
+        "spin": 0.05,
+        "lean": {
+          "econ": 0,
+          "soc": 0
+        },
+        "gov": 0
+      },
+      {
+        "id": "access",
+        "label": "For public services",
+        "headline": "Free place that made Ida a graduate is axed",
+        "lede": "Ida Kernow's degree was paid for by a scheme Lisle is about to scrap. The next mill girl may not get her chance.",
+        "spin": 0.2,
+        "lean": {
+          "econ": -0.6,
+          "soc": -0.2
+        },
+        "gov": -0.2
+      },
+      {
+        "id": "cost",
+        "label": "For the market",
+        "headline": "Why should students pay for free pensioner places?",
+        "lede": "Young people graduate in debt while pensioners study free. Lisle is right to end a perk that young students subsidise.",
+        "spin": 0.5,
+        "lean": {
+          "econ": 0.6,
+          "soc": 0.1
+        },
+        "gov": 0
+      }
+    ]
+  },
+  {
+    "id": "hum-16",
+    "topic": "human",
+    "importance": 1,
+    "facts": "Corwin Ashby, 67, a retired Port Selden docker, finished a 640 km walk from Saltreach to the Vostran border and back in 31 days, raising 88,000 crowns for the hospice that cared for his wife.",
+    "actors": [
+      "person:Corwin Ashby, retired docker",
+      "institution:St Wenna's Hospice"
+    ],
+    "groups": [
+      "dockworkers",
+      "pensioners",
+      "carers"
+    ],
+    "slants": [
+      {
+        "id": "straight",
+        "label": "Straight",
+        "headline": "Retired docker walks 640 km for hospice",
+        "lede": "Corwin Ashby, 67, walked 640 km in 31 days and raised 88,000 crowns for the Port Selden hospice that cared for his wife.",
+        "spin": 0.05,
+        "lean": {
+          "econ": 0,
+          "soc": 0
+        },
+        "gov": 0
+      },
+      {
+        "id": "warm",
+        "label": "Sympathetic",
+        "headline": "For Mara: a docker walks the length of the country",
+        "lede": "Corwin Ashby wore out three pairs of boots and never complained once. Every step, he said, was for his late wife.",
+        "spin": 0.05,
+        "lean": {
+          "econ": 0,
+          "soc": 0.1
+        },
+        "gov": 0
+      },
+      {
+        "id": "charity",
+        "label": "For public services",
+        "headline": "Hospices should not need 640-km walks to survive",
+        "lede": "St Wenna's gets less than a third of its money from the state. Its care should not depend on a widower's blistered feet.",
+        "spin": 0.25,
+        "lean": {
+          "econ": -0.6,
+          "soc": 0
+        },
+        "gov": -0.3
+      },
+      {
+        "id": "spirit",
+        "label": "For self-reliance",
+        "headline": "Generosity, not taxes, keeps hospices going",
+        "lede": "Corwin Ashby and thousands like him show that Ardescans look after each other without waiting for the state to do it.",
+        "spin": 0.5,
+        "lean": {
+          "econ": 0.6,
+          "soc": 0.3
+        },
+        "gov": 0
+      }
+    ]
+  },
+  {
+    "id": "hum-17",
+    "topic": "human",
+    "importance": 2,
+    "facts": "Lisle residents are renting out garden sheds, sofas and even a converted hearse to festival-goers for up to 200 crowns a night. Lisle council says 1,900 rooms are listed online, many without permits; students say their own rents rose 15% this year.",
+    "actors": [
+      "institution:Lisle town council",
+      "group:students",
+      "group:shopkeepers"
+    ],
+    "groups": [
+      "students",
+      "shopkeepers",
+      "carers"
+    ],
+    "slants": [
+      {
+        "id": "straight",
+        "label": "Straight",
+        "headline": "Lisle sheds and sofas let for 200 crowns a night",
+        "lede": "Lisle residents are renting sheds, sofas and a converted hearse to festival-goers for up to 200 crowns a night. Some 1,900 rooms are listed, many without permits.",
+        "spin": 0.05,
+        "lean": {
+          "econ": 0,
+          "soc": 0
+        },
+        "gov": 0
+      },
+      {
+        "id": "wry",
+        "label": "Wry",
+        "headline": "Sleep in a hearse: Lisle finds room at the festival",
+        "lede": "Lisle has never had enough beds for its festival. This year it found a novel answer: a hearse with a mattress, 200 crowns a night.",
+        "spin": 0.05,
+        "lean": {
+          "econ": 0,
+          "soc": 0
+        },
+        "gov": 0
+      },
+      {
+        "id": "enterprise",
+        "label": "For the market",
+        "headline": "Festival lets Lisle homeowners cash in",
+        "lede": "Every spare shed in Lisle is earning its keep. Free enterprise has housed thousands of visitors the town could never have fitted in.",
+        "spin": 0.25,
+        "lean": {
+          "econ": 0.7,
+          "soc": -0.1
+        },
+        "gov": 0
+      },
+      {
+        "id": "housing",
+        "label": "For tenants",
+        "headline": "Festival cash-in drives up student rents",
+        "lede": "As landlords chase festival money, Lisle's students face rents up 15%. A cap on short lets is overdue.",
+        "spin": 0.3,
+        "lean": {
+          "econ": -0.6,
+          "soc": 0.1
+        },
+        "gov": -0.2
+      },
+      {
+        "id": "order",
+        "label": "Law and order",
+        "headline": "Illegal lets turn Lisle into a free-for-all",
+        "lede": "Unlicensed rooms, fire risks and strangers in back gardens: Lisle's festival has become a lawless lodging market.",
+        "spin": 0.55,
+        "lean": {
+          "econ": 0.1,
+          "soc": 0.7
+        },
+        "gov": -0.1
+      }
+    ],
+    "when": {
+      "flags": [
+        "festival"
+      ]
+    }
+  },
+  {
+    "id": "hum-18",
+    "topic": "human",
+    "importance": 1,
+    "facts": "Orla Pennick, who has set {paper}'s crossword for 38 years under the name 'Magpie', will retire at the end of the month. In her last puzzle, readers spotted the hidden words 'new broom' and 'so long'.",
+    "actors": [
+      "person:Orla Pennick, crossword setter",
+      "group:pensioners"
+    ],
+    "groups": [
+      "pensioners",
+      "officials",
+      "carers"
+    ],
+    "slants": [
+      {
+        "id": "straight",
+        "label": "Straight",
+        "headline": "Magpie, {paper}'s crossword setter, retires after 38 years",
+        "lede": "Orla Pennick, who has set {paper}'s crossword as 'Magpie' for 38 years, retires at the end of the month. Her last puzzle hides the words 'new broom' and 'so long'.",
+        "spin": 0.05,
+        "lean": {
+          "econ": 0,
+          "soc": 0
+        },
+        "gov": 0
+      },
+      {
+        "id": "warm",
+        "label": "Sympathetic",
+        "headline": "Farewell to Magpie, who kept Ardesca puzzling",
+        "lede": "Generations of readers have argued over Magpie's clues on the morning train. After 38 years she is putting down her pencil.",
+        "spin": 0.05,
+        "lean": {
+          "econ": 0,
+          "soc": 0
+        },
+        "gov": 0
+      },
+      {
+        "id": "protest",
+        "label": "Wry",
+        "headline": "Magpie's last puzzle hides a parting shot",
+        "lede": "Crossword solvers say Magpie's final grid holds a message for the paper's new owner, and it is not 'welcome'.",
+        "spin": 0.3,
+        "lean": {
+          "econ": 0,
+          "soc": -0.3
+        },
+        "gov": 0
+      },
+      {
+        "id": "owner",
+        "label": "For the owner",
+        "headline": "Fresh start for the puzzle page under {owner}",
+        "lede": "As {paper} begins a new chapter under {owner}, a beloved setter retires on a high, opening the puzzle page to new talent.",
+        "spin": 0.5,
+        "lean": {
+          "econ": 0.2,
+          "soc": 0.2
+        },
+        "gov": 0
+      }
+    ],
+    "when": {
+      "flags": [
+        "sold"
+      ]
+    }
+  },
+  {
+    "id": "hum-19",
+    "topic": "human",
+    "importance": 2,
+    "facts": "With the Directorate's 10pm curfew in force, Saltreach couple Fenna Rook and Dario Quell married at 5am, the earliest time the town hall would allow. Guests danced on the quay until the 9am fishing boats left.",
+    "actors": [
+      "person:Fenna Rook and Dario Quell, newly-weds",
+      "institution:the National Directorate"
+    ],
+    "groups": [
+      "farmers",
+      "carers",
+      "pensioners"
+    ],
+    "slants": [
+      {
+        "id": "straight",
+        "label": "Straight",
+        "headline": "Saltreach couple marry at dawn to beat curfew",
+        "lede": "Because of the 10pm curfew, Saltreach's Fenna Rook and Dario Quell married at 5am. Guests danced on the quay until the fishing boats sailed at nine.",
+        "spin": 0.05,
+        "lean": {
+          "econ": 0,
+          "soc": 0
+        },
+        "gov": 0
+      },
+      {
+        "id": "warm",
+        "label": "Sympathetic",
+        "headline": "Love finds a way at five in the morning",
+        "lede": "No curfew could stop Fenna and Dario. They married at dawn, and half of Saltreach turned out in their best clothes to watch.",
+        "spin": 0.05,
+        "lean": {
+          "econ": 0,
+          "soc": 0
+        },
+        "gov": -0.1
+      },
+      {
+        "id": "regime",
+        "label": "For the Directorate",
+        "headline": "Saltreach shows how to live with the new rules",
+        "lede": "A sensible couple adapted cheerfully to the curfew, proving that order and happiness go together.",
+        "spin": 0.5,
+        "lean": {
+          "econ": 0.2,
+          "soc": 0.8
+        },
+        "gov": 0.8
+      },
+      {
+        "id": "liberty",
+        "label": "For civil liberties",
+        "headline": "Even weddings now run on the generals' clock",
+        "lede": "In Ardesca today, a couple must marry before sunrise to have a party at all. Fenna and Dario made the best of a curfew no one voted for.",
+        "spin": 0.2,
+        "lean": {
+          "econ": -0.2,
+          "soc": -0.7
+        },
+        "gov": -0.7
+      }
+    ],
+    "when": {
+      "flags": [
+        "junta"
+      ]
+    }
+  },
+  {
+    "id": "hum-20",
+    "topic": "human",
+    "importance": 1,
+    "facts": "Coldharbour, a Marrows village of 43 voters, has declared its count first in every election since 1958. This year volunteers will carry the ballot box down the hill on a farm tractor, as usual; a ministry plan to merge its polling station was dropped.",
+    "actors": [
+      "institution:the Electoral Office",
+      "group:farmers"
+    ],
+    "groups": [
+      "farmers",
+      "pensioners",
+      "officials"
+    ],
+    "slants": [
+      {
+        "id": "straight",
+        "label": "Straight",
+        "headline": "Village of 43 voters aims to declare first again",
+        "lede": "Coldharbour in the Marrows, with 43 voters, has declared first in every election since 1958, and will again carry its ballot box by tractor.",
+        "spin": 0.05,
+        "lean": {
+          "econ": 0,
+          "soc": 0
+        },
+        "gov": 0
+      },
+      {
+        "id": "wry",
+        "label": "Wry",
+        "headline": "The tractor that tells Ardesca who won",
+        "lede": "Political scientists have their polls. Ardesca has a tractor from Coldharbour, which has never yet lost the race to declare.",
+        "spin": 0.05,
+        "lean": {
+          "econ": 0,
+          "soc": 0
+        },
+        "gov": 0
+      },
+      {
+        "id": "local",
+        "label": "For the countryside",
+        "headline": "Coldharbour saves its polling station from closure",
+        "lede": "Officials wanted to merge Coldharbour's polling station to save money. The village said no, and its 43 votes will still be counted at home.",
+        "spin": 0.2,
+        "lean": {
+          "econ": -0.2,
+          "soc": 0.5
+        },
+        "gov": -0.1
+      },
+      {
+        "id": "waste",
+        "label": "For taxpayers",
+        "headline": "A whole polling station for 43 people",
+        "lede": "In a campaign full of promises to cut waste, nobody dares mention a polling station that serves fewer people than a bus.",
+        "spin": 0.5,
+        "lean": {
+          "econ": 0.6,
+          "soc": 0
+        },
+        "gov": 0
+      }
+    ],
+    "when": {
+      "flags": [
+        "election"
+      ]
+    }
+  },
+  {
+    "id": "hum-21",
+    "topic": "human",
+    "importance": 2,
+    "facts": "Greta Vell, 71, a school cook in Kessick for 44 years, served the first meals of the government's free school breakfast scheme. The scheme will reach 290,000 pupils at a cost of 150 million crowns a year.",
+    "actors": [
+      "person:Greta Vell, school cook",
+      "government",
+      "group:carers"
+    ],
+    "groups": [
+      "carers",
+      "pensioners",
+      "dockworkers",
+      "shopkeepers"
+    ],
+    "slants": [
+      {
+        "id": "straight",
+        "label": "Straight",
+        "headline": "Veteran school cook serves first free breakfasts",
+        "lede": "Greta Vell, a Kessick school cook for 44 years, served the first meals of the free breakfast scheme, which will reach 290,000 pupils for 150 million crowns a year.",
+        "spin": 0.05,
+        "lean": {
+          "econ": 0,
+          "soc": 0
+        },
+        "gov": 0
+      },
+      {
+        "id": "pro-gov",
+        "label": "For the government",
+        "headline": "{pm} ends the hungry school morning",
+        "lede": "No child will start lessons on an empty stomach under Prime Minister {pm}'s free breakfasts, served first by a cook with 44 years at the stove.",
+        "spin": 0.2,
+        "lean": {
+          "econ": -0.5,
+          "soc": 0
+        },
+        "gov": 0.8
+      },
+      {
+        "id": "warm",
+        "label": "Sympathetic",
+        "headline": "Greta's porridge starts a new day in Kessick",
+        "lede": "Greta Vell has fed three generations of Kessick children. On Monday she ladled out the first free breakfasts with the same smile.",
+        "spin": 0.05,
+        "lean": {
+          "econ": 0,
+          "soc": 0
+        },
+        "gov": 0.1
+      },
+      {
+        "id": "cost",
+        "label": "For taxpayers",
+        "headline": "150 million crowns a year for cornflakes",
+        "lede": "Parents who can feed their children now get it free on the taxpayer, in a scheme that will cost the country dearly.",
+        "spin": 0.5,
+        "lean": {
+          "econ": 0.6,
+          "soc": 0.2
+        },
+        "gov": -0.7
+      }
+    ],
+    "when": {
+      "govEcon": [
+        -1,
+        -0.25
+      ]
+    }
+  },
+  {
+    "id": "hum-22",
+    "topic": "human",
+    "importance": 1,
+    "facts": "Hilde Brannock, 91, of Saltreach, will attend her 70th Harbour Cup final this weekend. She has missed only two since 1952, once for her wedding and once for the great storm of 1979, and has a ticket from the ballot.",
+    "actors": [
+      "person:Hilde Brannock, 91",
+      "group:pensioners"
+    ],
+    "groups": [
+      "pensioners",
+      "dockworkers",
+      "farmers"
+    ],
+    "slants": [
+      {
+        "id": "straight",
+        "label": "Straight",
+        "headline": "Saltreach fan, 91, heads to her 70th Cup final",
+        "lede": "Hilde Brannock, 91, will attend her 70th Harbour Cup final this weekend, having missed only two since 1952. She won her ticket in the ballot.",
+        "spin": 0.05,
+        "lean": {
+          "econ": 0,
+          "soc": 0
+        },
+        "gov": 0
+      },
+      {
+        "id": "warm",
+        "label": "Sympathetic",
+        "headline": "Seventy finals, one wedding and a storm",
+        "lede": "Hilde Brannock chose her wedding day carefully, she says. It was the only final she missed on purpose.",
+        "spin": 0.05,
+        "lean": {
+          "econ": 0,
+          "soc": 0.1
+        },
+        "gov": 0
+      },
+      {
+        "id": "fans",
+        "label": "For the fans",
+        "headline": "A real fan, still queuing in the ballot at 91",
+        "lede": "Seventy finals and Hilde Brannock still had to try her luck in the ballot, while sponsors' guests got their seats handed over.",
+        "spin": 0.25,
+        "lean": {
+          "econ": -0.5,
+          "soc": 0
+        },
+        "gov": 0
+      },
+      {
+        "id": "nostalgia",
+        "label": "Patriotic",
+        "headline": "Hilde remembers when the Cup was the people's game",
+        "lede": "In Hilde's day the Cup final belonged to dockers and fishermen. Today, she says, it belongs to people who leave before the end.",
+        "spin": 0.5,
+        "lean": {
+          "econ": -0.2,
+          "soc": 0.5
+        },
+        "gov": 0
+      }
+    ],
+    "when": {
+      "flags": [
+        "cup"
+      ]
+    }
+  }
+]

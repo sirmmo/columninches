@@ -1,0 +1,1523 @@
+[
+  {
+    "id": "lan-01",
+    "topic": "land",
+    "importance": 3,
+    "facts": "Hallow Vale's wheat harvest reached 1.9 million tonnes, the best in 12 years. Grain prices at the Fennick exchange fell 15%, and farmers' groups say many will barely cover their costs.",
+    "actors": [
+      "group:farmers",
+      "institution:the Fennick Grain Exchange"
+    ],
+    "groups": [
+      "farmers",
+      "shopkeepers",
+      "pensioners"
+    ],
+    "slants": [
+      {
+        "id": "straight",
+        "label": "Straight",
+        "headline": "Hallow Vale brings in best harvest in 12 years",
+        "lede": "Hallow Vale's wheat harvest reached 1.9 million tonnes, the best in 12 years, but grain prices fell 15% and farmers say many will barely cover costs.",
+        "spin": 0,
+        "lean": {
+          "econ": 0,
+          "soc": 0
+        },
+        "gov": 0
+      },
+      {
+        "id": "patriotic",
+        "label": "Patriotic",
+        "headline": "A golden year for Ardescan wheat",
+        "lede": "The fields of Hallow Vale have given Ardesca its finest harvest in a dozen years, 1.9 million tonnes of grain.",
+        "spin": 0.15,
+        "lean": {
+          "econ": 0,
+          "soc": 0.5
+        },
+        "gov": 0.2
+      },
+      {
+        "id": "farmers",
+        "label": "For farmers",
+        "headline": "Bumper crop, empty pockets for Vale farmers",
+        "lede": "Vale farmers grew more wheat than in 12 years and watched the price fall 15% before it left the field.",
+        "spin": 0.2,
+        "lean": {
+          "econ": -0.3,
+          "soc": 0.4
+        },
+        "gov": -0.2
+      },
+      {
+        "id": "market",
+        "label": "For the market",
+        "headline": "Big harvest means cheaper bread on the way",
+        "lede": "Shoppers can look forward to cheaper bread and flour, now that a record harvest has sent grain prices tumbling.",
+        "spin": 0.5,
+        "lean": {
+          "econ": 0.6,
+          "soc": 0
+        },
+        "gov": 0.2
+      }
+    ]
+  },
+  {
+    "id": "lan-02",
+    "topic": "land",
+    "importance": 3,
+    "facts": "The copper moth, an orchard pest, has been found in Hallow Vale; 12 farms are quarantined and the apple crop is at risk. The agriculture ministry ordered spraying within 5 km, which beekeepers fear will harm their hives.",
+    "actors": [
+      "government",
+      "group:farmers",
+      "institution:the Beekeepers' Society"
+    ],
+    "groups": [
+      "farmers",
+      "students",
+      "shopkeepers"
+    ],
+    "slants": [
+      {
+        "id": "straight",
+        "label": "Straight",
+        "headline": "Copper moth found in Hallow Vale orchards",
+        "lede": "The copper moth has been found in Hallow Vale; 12 farms are quarantined and spraying ordered within 5 km. Beekeepers fear for their hives.",
+        "spin": 0,
+        "lean": {
+          "econ": 0,
+          "soc": 0
+        },
+        "gov": 0
+      },
+      {
+        "id": "farmers",
+        "label": "For farmers",
+        "headline": "Vale growers fight to save the apple crop",
+        "lede": "Orchard farmers in Hallow Vale are working day and night to stop the copper moth before it takes the harvest.",
+        "spin": 0.15,
+        "lean": {
+          "econ": 0,
+          "soc": 0.5
+        },
+        "gov": 0
+      },
+      {
+        "id": "green",
+        "label": "For the environment",
+        "headline": "Spraying order alarms the Vale's beekeepers",
+        "lede": "Beekeepers fear the ministry's spray will do more damage to their hives than the moth ever could to the apples.",
+        "spin": 0.25,
+        "lean": {
+          "econ": -0.4,
+          "soc": -0.5
+        },
+        "gov": -0.3
+      },
+      {
+        "id": "pro-gov",
+        "label": "For the government",
+        "headline": "Ministry acts fast to contain orchard pest",
+        "lede": "The agriculture ministry moved within days to quarantine 12 farms and stop the copper moth spreading.",
+        "spin": 0.2,
+        "lean": "gov",
+        "gov": 0.6
+      },
+      {
+        "id": "panic",
+        "label": "Sensational",
+        "headline": "Plague of moths threatens Ardesca's apples",
+        "lede": "A plague of moths is sweeping through Ardesca's orchards and the nation's apple harvest hangs by a thread.",
+        "spin": 0.6,
+        "lean": {
+          "econ": 0,
+          "soc": 0.3
+        },
+        "gov": -0.2
+      }
+    ]
+  },
+  {
+    "id": "lan-03",
+    "topic": "land",
+    "importance": 4,
+    "facts": "The Fisheries Board cut the Saltreach fleet's cod quota by 18% for next year, after surveys put cod stocks at their lowest in 20 years. Fishers say a third of the boats may have to tie up.",
+    "actors": [
+      "institution:the Fisheries Board",
+      "group:farmers"
+    ],
+    "groups": [
+      "farmers",
+      "shopkeepers",
+      "students",
+      "officials"
+    ],
+    "slants": [
+      {
+        "id": "straight",
+        "label": "Straight",
+        "headline": "Saltreach cod quota cut by 18%",
+        "lede": "The Fisheries Board cut the Saltreach cod quota by 18% after surveys put stocks at a 20-year low. Fishers say a third of boats may tie up.",
+        "spin": 0,
+        "lean": {
+          "econ": 0,
+          "soc": 0
+        },
+        "gov": 0
+      },
+      {
+        "id": "green",
+        "label": "For the environment",
+        "headline": "Quota cut gives the cod a chance to recover",
+        "lede": "With cod at their lowest in 20 years, a smaller catch now is the only way to keep a fishery for Saltreach's grandchildren.",
+        "spin": 0.15,
+        "lean": {
+          "econ": -0.4,
+          "soc": -0.4
+        },
+        "gov": 0.3
+      },
+      {
+        "id": "fishers",
+        "label": "Sympathetic",
+        "headline": "A third of Saltreach boats face tying up",
+        "lede": "Saltreach skippers fear a third of the fleet will lie idle in the harbour next year.",
+        "spin": 0.2,
+        "lean": {
+          "econ": -0.3,
+          "soc": 0.3
+        },
+        "gov": -0.2
+      },
+      {
+        "id": "anti-gov",
+        "label": "Against the government",
+        "headline": "Coast betrayed by quota cut, says {opp}",
+        "lede": "{opp} deputies say {gov} has abandoned the fishing coast, cutting the cod catch without a crown of help for Saltreach.",
+        "spin": 0.35,
+        "lean": {
+          "econ": 0.1,
+          "soc": 0.4
+        },
+        "gov": -0.7
+      },
+      {
+        "id": "angry",
+        "label": "For the fishers",
+        "headline": "Desk scientists sink the Saltreach fleet",
+        "lede": "Scientists who have never hauled a net have decided the fate of Saltreach on the strength of a few surveys.",
+        "spin": 0.55,
+        "lean": {
+          "econ": 0,
+          "soc": 0.6
+        },
+        "gov": -0.5
+      }
+    ]
+  },
+  {
+    "id": "lan-04",
+    "topic": "land",
+    "importance": 2,
+    "facts": "The State Forestry Service will fell 400 hectares of old spruce plantation in the Marrows and replant with mixed native broadleaf. Some walking trails will close for two years; the work brings 60 forestry jobs.",
+    "actors": [
+      "institution:the State Forestry Service",
+      "group:farmers"
+    ],
+    "groups": [
+      "farmers",
+      "students",
+      "pensioners"
+    ],
+    "slants": [
+      {
+        "id": "straight",
+        "label": "Straight",
+        "headline": "Marrows spruce to be felled and replanted",
+        "lede": "The State Forestry Service will fell 400 hectares of spruce in the Marrows and replant with native broadleaf, closing some trails for two years.",
+        "spin": 0,
+        "lean": {
+          "econ": 0,
+          "soc": 0
+        },
+        "gov": 0
+      },
+      {
+        "id": "green",
+        "label": "For the environment",
+        "headline": "The Marrows will get its old woods back",
+        "lede": "Dark ranks of spruce will give way to oak, ash and birch, the woods the Marrows had before the plantations came.",
+        "spin": 0.2,
+        "lean": {
+          "econ": -0.3,
+          "soc": -0.3
+        },
+        "gov": 0.2
+      },
+      {
+        "id": "walkers",
+        "label": "For walkers",
+        "headline": "Chainsaws to close Marrows trails for two years",
+        "lede": "Walkers will be shut out of favourite Marrows paths for two years while the foresters work.",
+        "spin": 0.2,
+        "lean": {
+          "econ": 0,
+          "soc": 0.3
+        },
+        "gov": -0.2
+      },
+      {
+        "id": "panic",
+        "label": "Sensational",
+        "headline": "Marrows forest to be razed",
+        "lede": "Hundreds of hectares of Marrows forest are about to vanish under the chainsaw.",
+        "spin": 0.6,
+        "lean": {
+          "econ": -0.2,
+          "soc": 0.2
+        },
+        "gov": -0.3
+      }
+    ]
+  },
+  {
+    "id": "lan-05",
+    "topic": "land",
+    "importance": 2,
+    "facts": "The Hallow Vale Dairy Cooperative, owned by 340 farms, opened its own cheese plant in Brenmoor, so members will no longer sell milk to Pellam Foods. It will pay members 4% more for their milk.",
+    "actors": [
+      "institution:the Hallow Vale Dairy Cooperative",
+      "company:Pellam Foods",
+      "group:farmers"
+    ],
+    "groups": [
+      "farmers",
+      "shopkeepers",
+      "brokers"
+    ],
+    "slants": [
+      {
+        "id": "straight",
+        "label": "Straight",
+        "headline": "Vale dairy farmers open their own cheese plant",
+        "lede": "The Hallow Vale Dairy Cooperative, owned by 340 farms, opened a cheese plant in Brenmoor and will pay members 4% more for milk.",
+        "spin": 0,
+        "lean": {
+          "econ": 0,
+          "soc": 0
+        },
+        "gov": 0
+      },
+      {
+        "id": "farmers",
+        "label": "For farmers",
+        "headline": "Vale farmers cut out the middleman",
+        "lede": "Tired of taking what Pellam Foods offered, 340 Vale farms now turn their own milk into cheese.",
+        "spin": 0.15,
+        "lean": {
+          "econ": -0.4,
+          "soc": 0.3
+        },
+        "gov": 0
+      },
+      {
+        "id": "patriotic",
+        "label": "Patriotic",
+        "headline": "Brenmoor cheese, a taste of the real Ardesca",
+        "lede": "Made from Vale milk by Vale farmers, the first wheels from Brenmoor are as Ardescan as cheese can be.",
+        "spin": 0.2,
+        "lean": {
+          "econ": 0,
+          "soc": 0.6
+        },
+        "gov": 0.1
+      },
+      {
+        "id": "scornful",
+        "label": "Scornful",
+        "headline": "Farmers bet the herd on a cheese factory",
+        "lede": "Three hundred farms have staked their future on beating a seasoned food company at its own game.",
+        "spin": 0.5,
+        "lean": {
+          "econ": 0.5,
+          "soc": 0
+        },
+        "gov": 0
+      }
+    ]
+  },
+  {
+    "id": "lan-06",
+    "topic": "land",
+    "importance": 5,
+    "facts": "Hallow Vale's reservoirs fell to 31% and the water authority banned irrigation for three weeks to protect drinking supplies for towns. Potato and maize yields are forecast to fall by a quarter.",
+    "actors": [
+      "institution:the Vale Water Authority",
+      "group:farmers"
+    ],
+    "groups": [
+      "farmers",
+      "shopkeepers",
+      "pensioners",
+      "officials"
+    ],
+    "slants": [
+      {
+        "id": "straight",
+        "label": "Straight",
+        "headline": "Irrigation banned as Vale reservoirs fall to 31%",
+        "lede": "Hallow Vale's reservoirs fell to 31% and irrigation is banned for three weeks to protect town supplies. Potato and maize yields may fall by a quarter.",
+        "spin": 0,
+        "lean": {
+          "econ": 0,
+          "soc": 0
+        },
+        "gov": 0
+      },
+      {
+        "id": "farmers",
+        "label": "For farmers",
+        "headline": "Vale crops left to wither under irrigation ban",
+        "lede": "Farmers watched their potatoes and maize wilt yesterday, forbidden to water them for three weeks in the heat.",
+        "spin": 0.25,
+        "lean": {
+          "econ": 0,
+          "soc": 0.5
+        },
+        "gov": -0.4
+      },
+      {
+        "id": "authority",
+        "label": "Responsible",
+        "headline": "Ban keeps the taps running in Vale towns",
+        "lede": "The water authority says the irrigation ban is the only way to make sure homes and hospitals do not run dry.",
+        "spin": 0.15,
+        "lean": {
+          "econ": -0.2,
+          "soc": 0.3
+        },
+        "gov": 0.4
+      },
+      {
+        "id": "market",
+        "label": "For the market",
+        "headline": "Let farmers trade water, not queue for it",
+        "lede": "A blanket ban treats every field alike. Let farmers buy and sell water, and it will go where it is worth most.",
+        "spin": 0.4,
+        "lean": {
+          "econ": 0.7,
+          "soc": -0.1
+        },
+        "gov": -0.2
+      },
+      {
+        "id": "panic",
+        "label": "Sensational",
+        "headline": "Food shortages feared as fields burn",
+        "lede": "Ardesca could run short of potatoes this winter as the drought scorches the Vale.",
+        "spin": 0.65,
+        "lean": {
+          "econ": 0,
+          "soc": 0.3
+        },
+        "gov": -0.4
+      }
+    ],
+    "when": {
+      "flags": [
+        "drought"
+      ]
+    }
+  },
+  {
+    "id": "lan-07",
+    "topic": "land",
+    "importance": 3,
+    "facts": "Springs have failed in six villages in the Marrows, which are now supplied by water tankers. Hill farmers are selling sheep early as the grass dries, and lamb prices at Fennick market fell 20%.",
+    "actors": [
+      "group:farmers",
+      "institution:the Marrows District Council"
+    ],
+    "groups": [
+      "farmers",
+      "pensioners",
+      "shopkeepers"
+    ],
+    "slants": [
+      {
+        "id": "straight",
+        "label": "Straight",
+        "headline": "Marrows villages on water tankers as springs fail",
+        "lede": "Six Marrows villages rely on water tankers after their springs failed. Hill farmers are selling sheep early and lamb prices fell 20%.",
+        "spin": 0,
+        "lean": {
+          "econ": 0,
+          "soc": 0
+        },
+        "gov": 0
+      },
+      {
+        "id": "warm",
+        "label": "Sympathetic",
+        "headline": "Hill farmers forced to sell their flocks cheap",
+        "lede": "With the grass gone brown, Marrows shepherds are selling ewes they spent years breeding for whatever Fennick market will pay.",
+        "spin": 0.15,
+        "lean": {
+          "econ": -0.2,
+          "soc": 0.5
+        },
+        "gov": -0.2
+      },
+      {
+        "id": "shoppers",
+        "label": "For shoppers",
+        "headline": "Cheap lamb on the menu as drought bites",
+        "lede": "There is one silver lining to the dry spell: lamb is a fifth cheaper at market.",
+        "spin": 0.3,
+        "lean": {
+          "econ": 0.4,
+          "soc": 0
+        },
+        "gov": 0.1
+      },
+      {
+        "id": "anti-gov",
+        "label": "Against the government",
+        "headline": "Villages run dry while the capital waters its lawns",
+        "lede": "Six Marrows villages queue at tankers for water while gardens in Port Selden stay green, and the government shrugs.",
+        "spin": 0.55,
+        "lean": {
+          "econ": -0.2,
+          "soc": 0.4
+        },
+        "gov": -0.6
+      }
+    ],
+    "when": {
+      "flags": [
+        "drought"
+      ]
+    }
+  },
+  {
+    "id": "lan-08",
+    "topic": "land",
+    "importance": 2,
+    "facts": "The price of Marrows wool fell to 0.90 crowns a kilo, a 40-year low and less than the cost of shearing, as textile mills cut orders in the downturn. Some farmers have begun burning fleeces.",
+    "actors": [
+      "group:farmers",
+      "company:Corvane Mills"
+    ],
+    "groups": [
+      "farmers",
+      "shopkeepers"
+    ],
+    "slants": [
+      {
+        "id": "straight",
+        "label": "Straight",
+        "headline": "Wool price falls to a 40-year low",
+        "lede": "Marrows wool fetched 0.90 crowns a kilo, a 40-year low and less than shearing costs, as mills cut orders. Some farmers are burning fleeces.",
+        "spin": 0,
+        "lean": {
+          "econ": 0,
+          "soc": 0
+        },
+        "gov": 0
+      },
+      {
+        "id": "farmers",
+        "label": "For farmers",
+        "headline": "Shearing now costs more than the fleece is worth",
+        "lede": "Marrows sheep farmers are paying to shear wool that no one will buy, and some have taken to burning it.",
+        "spin": 0.15,
+        "lean": {
+          "econ": -0.2,
+          "soc": 0.5
+        },
+        "gov": -0.2
+      },
+      {
+        "id": "scornful",
+        "label": "Scornful",
+        "headline": "Farmers burn fleeces for the cameras",
+        "lede": "A handful of farmers set light to their wool for the photographers. The market has moved on; so should they.",
+        "spin": 0.65,
+        "lean": {
+          "econ": 0.6,
+          "soc": -0.2
+        },
+        "gov": 0
+      }
+    ],
+    "when": {
+      "flags": [
+        "slump"
+      ]
+    }
+  },
+  {
+    "id": "lan-09",
+    "topic": "land",
+    "importance": 3,
+    "facts": "Farmland prices in Hallow Vale rose 18% in a year to an average 28,000 crowns a hectare, with investors from Port Selden among the buyers. Young farmers' groups say they are being priced out.",
+    "actors": [
+      "group:farmers",
+      "group:brokers",
+      "institution:the Young Farmers' Clubs"
+    ],
+    "groups": [
+      "farmers",
+      "brokers",
+      "students"
+    ],
+    "slants": [
+      {
+        "id": "straight",
+        "label": "Straight",
+        "headline": "Hallow Vale farmland prices up 18%",
+        "lede": "Hallow Vale farmland rose 18% in a year to 28,000 crowns a hectare, with city investors among the buyers. Young farmers say they are priced out.",
+        "spin": 0,
+        "lean": {
+          "econ": 0,
+          "soc": 0
+        },
+        "gov": 0
+      },
+      {
+        "id": "market",
+        "label": "For the market",
+        "headline": "Land boom rewards Vale farmers who held on",
+        "lede": "Families who kept farming through the lean years are sitting on land worth 18% more than last year.",
+        "spin": 0.2,
+        "lean": {
+          "econ": 0.6,
+          "soc": 0
+        },
+        "gov": 0.1
+      },
+      {
+        "id": "young",
+        "label": "For young farmers",
+        "headline": "City money prices young farmers off the land",
+        "lede": "Young people raised on Vale farms cannot afford a field of their own as Port Selden money pushes up prices.",
+        "spin": 0.2,
+        "lean": {
+          "econ": -0.4,
+          "soc": 0.4
+        },
+        "gov": -0.2
+      },
+      {
+        "id": "patriotic",
+        "label": "Patriotic",
+        "headline": "Capital speculators grab the Vale",
+        "lede": "Speculators from Port Selden are buying up the Vale field by field, and the farming families who worked it are being driven out.",
+        "spin": 0.55,
+        "lean": {
+          "econ": -0.3,
+          "soc": 0.6
+        },
+        "gov": -0.2
+      }
+    ],
+    "when": {
+      "flags": [
+        "boom"
+      ]
+    }
+  },
+  {
+    "id": "lan-10",
+    "topic": "land",
+    "importance": 3,
+    "facts": "The parties are campaigning hard in Hallow Vale. All four say they will keep support for farms; Hearth promises to double the young-farmer grant, while Free Exchange would phase subsidies out over ten years.",
+    "actors": [
+      "party:hearth",
+      "party:exchange",
+      "party:steadfast",
+      "party:commonweal",
+      "group:farmers"
+    ],
+    "groups": [
+      "farmers",
+      "officials",
+      "shopkeepers"
+    ],
+    "slants": [
+      {
+        "id": "straight",
+        "label": "Straight",
+        "headline": "Parties chase the farm vote in Hallow Vale",
+        "lede": "All four parties pledged to support farms in Hallow Vale. Hearth would double the young-farmer grant; Free Exchange would phase out subsidies over ten years.",
+        "spin": 0,
+        "lean": {
+          "econ": 0,
+          "soc": 0
+        },
+        "gov": 0
+      },
+      {
+        "id": "hearth",
+        "label": "For farmers",
+        "headline": "Hearth pledges double grants for young farmers",
+        "lede": "Hearth promised the Vale a new generation of farmers, doubling the grant for young people starting out on the land.",
+        "spin": 0.15,
+        "lean": {
+          "econ": -0.4,
+          "soc": 0.5
+        },
+        "gov": 0
+      },
+      {
+        "id": "exchange",
+        "label": "For the market",
+        "headline": "Only Free Exchange dares to wean farms off subsidy",
+        "lede": "Free Exchange alone told farmers the truth: subsidies must end, and Vale farms can stand on their own feet within ten years.",
+        "spin": 0.3,
+        "lean": {
+          "econ": 0.7,
+          "soc": -0.2
+        },
+        "gov": 0
+      },
+      {
+        "id": "fear",
+        "label": "For the countryside",
+        "headline": "Free Exchange would kill off family farms",
+        "lede": "Free Exchange's plan to end farm subsidies would wipe out the family farms that make Hallow Vale what it is.",
+        "spin": 0.55,
+        "lean": {
+          "econ": -0.3,
+          "soc": 0.5
+        },
+        "gov": 0
+      }
+    ],
+    "when": {
+      "flags": [
+        "election"
+      ]
+    }
+  },
+  {
+    "id": "lan-11",
+    "topic": "land",
+    "importance": 4,
+    "facts": "The government will build a 90 km irrigation canal through Hallow Vale at a cost of 600 million crowns, run by a state water company. Naturalists say the route crosses part of the Fenmarsh wetland.",
+    "actors": [
+      "government",
+      "group:farmers",
+      "institution:the Fenmarsh Naturalists' Trust"
+    ],
+    "groups": [
+      "farmers",
+      "officials",
+      "brokers",
+      "shopkeepers",
+      "students"
+    ],
+    "slants": [
+      {
+        "id": "straight",
+        "label": "Straight",
+        "headline": "State to build a 600 million crown Vale canal",
+        "lede": "The government will build a 90 km irrigation canal through Hallow Vale for 600 million crowns. Naturalists say its route crosses the Fenmarsh wetland.",
+        "spin": 0,
+        "lean": {
+          "econ": 0,
+          "soc": 0
+        },
+        "gov": 0
+      },
+      {
+        "id": "pro-gov",
+        "label": "For the government",
+        "headline": "{pm} brings water to Hallow Vale for good",
+        "lede": "Prime Minister {pm} promised that no Vale farmer will again watch crops die for want of water, with a 90 km canal to be built by the state.",
+        "spin": 0.25,
+        "lean": {
+          "econ": -0.6,
+          "soc": 0.2
+        },
+        "gov": 0.9
+      },
+      {
+        "id": "market",
+        "label": "For the market",
+        "headline": "600 million for a ditch farmers could dig themselves",
+        "lede": "Farmers who want water could club together and pay for it. Instead taxpayers will spend 600 million crowns on a state canal.",
+        "spin": 0.35,
+        "lean": {
+          "econ": 0.7,
+          "soc": 0
+        },
+        "gov": -0.6
+      },
+      {
+        "id": "green",
+        "label": "For the environment",
+        "headline": "Canal will cut through the Fenmarsh, naturalists warn",
+        "lede": "The Vale canal's route crosses the Fenmarsh, one of the last wetlands in Ardesca, and naturalists fear for its birds.",
+        "spin": 0.15,
+        "lean": {
+          "econ": -0.3,
+          "soc": -0.5
+        },
+        "gov": -0.4
+      },
+      {
+        "id": "scornful",
+        "label": "Scornful",
+        "headline": "{pm}'s vanity canal: a ditch to nowhere",
+        "lede": "Prime Minister {pm} wants a monument, and Ardesca will pay 600 million crowns for the longest ditch in its history.",
+        "spin": 0.75,
+        "lean": {
+          "econ": 0.6,
+          "soc": 0.1
+        },
+        "gov": -0.8
+      }
+    ],
+    "when": {
+      "govEcon": [
+        -1,
+        -0.2
+      ]
+    }
+  },
+  {
+    "id": "lan-12",
+    "topic": "land",
+    "importance": 4,
+    "facts": "The government will sell 120,000 hectares, about 30% of state forest land, most of it in the Marrows, to private timber firms. Public access is guaranteed in law for 25 years; ministers say new owners will invest in sawmills.",
+    "actors": [
+      "government",
+      "institution:the State Forestry Service",
+      "group:farmers"
+    ],
+    "groups": [
+      "farmers",
+      "pensioners",
+      "students",
+      "brokers"
+    ],
+    "slants": [
+      {
+        "id": "straight",
+        "label": "Straight",
+        "headline": "State to sell nearly a third of its forests",
+        "lede": "The government will sell 120,000 hectares of state forest, mostly in the Marrows, to timber firms. Public access is guaranteed for 25 years.",
+        "spin": 0,
+        "lean": {
+          "econ": 0,
+          "soc": 0
+        },
+        "gov": 0
+      },
+      {
+        "id": "pro-gov",
+        "label": "For the government",
+        "headline": "Forest sale to bring sawmills and jobs to the Marrows",
+        "lede": "Prime Minister {pm} says private owners will invest in the Marrows' forests and build the sawmills the hills have long needed.",
+        "spin": 0.2,
+        "lean": {
+          "econ": 0.6,
+          "soc": 0.2
+        },
+        "gov": 0.8
+      },
+      {
+        "id": "walkers",
+        "label": "For walkers",
+        "headline": "Access guaranteed for only 25 years, walkers warn",
+        "lede": "Walkers say the promise of access runs out in 25 years, and after that the gates could close for good.",
+        "spin": 0.15,
+        "lean": {
+          "econ": -0.3,
+          "soc": -0.2
+        },
+        "gov": -0.5
+      },
+      {
+        "id": "patriotic",
+        "label": "Patriotic",
+        "headline": "Ardesca's woods should not be for sale",
+        "lede": "The forests of the Marrows belong to every Ardescan, and {gov} has no right to sell them off.",
+        "spin": 0.4,
+        "lean": {
+          "econ": -0.3,
+          "soc": 0.6
+        },
+        "gov": -0.6
+      },
+      {
+        "id": "panic",
+        "label": "Sensational",
+        "headline": "Marrows forests sold off to chainsaw barons",
+        "lede": "The ancient woods of the Marrows are being handed to timber barons who will strip the hills bare.",
+        "spin": 0.65,
+        "lean": {
+          "econ": -0.6,
+          "soc": -0.1
+        },
+        "gov": -0.8
+      }
+    ],
+    "when": {
+      "govEcon": [
+        0.2,
+        1
+      ]
+    }
+  },
+  {
+    "id": "lan-13",
+    "topic": "land",
+    "importance": 4,
+    "facts": "About 900 tractors drove into Port Selden to protest against cheap food imports and new limits on nitrate fertiliser, blocking Harbour Road for six hours. The government said it would meet farm leaders but keep the nitrate rules.",
+    "actors": [
+      "group:farmers",
+      "government",
+      "institution:the Selden Constabulary"
+    ],
+    "groups": [
+      "farmers",
+      "shopkeepers",
+      "officials",
+      "students",
+      "dockworkers"
+    ],
+    "slants": [
+      {
+        "id": "straight",
+        "label": "Straight",
+        "headline": "900 tractors block Port Selden in farm protest",
+        "lede": "About 900 tractors blocked Harbour Road for six hours in protest at cheap imports and nitrate limits. The government will meet farm leaders but keep the rules.",
+        "spin": 0,
+        "lean": {
+          "econ": 0,
+          "soc": 0
+        },
+        "gov": 0
+      },
+      {
+        "id": "farmers",
+        "label": "For farmers",
+        "headline": "Farmers bring their fight to the capital",
+        "lede": "Farmers drove through the night from Hallow Vale and the Marrows to tell Port Selden that the countryside is being squeezed.",
+        "spin": 0.15,
+        "lean": {
+          "econ": 0,
+          "soc": 0.5
+        },
+        "gov": -0.4
+      },
+      {
+        "id": "pro-gov",
+        "label": "For the government",
+        "headline": "Nitrate rules stay, but the door is open",
+        "lede": "The government told farm leaders it will listen to their concerns, while keeping the nitrate limits that protect Ardesca's rivers.",
+        "spin": 0.15,
+        "lean": "gov",
+        "gov": 0.7
+      },
+      {
+        "id": "green",
+        "label": "For the environment",
+        "headline": "Farmers fight the rules that keep rivers clean",
+        "lede": "Behind the tractors' horns lies a demand to keep pouring nitrates into Ardesca's rivers.",
+        "spin": 0.3,
+        "lean": {
+          "econ": -0.4,
+          "soc": -0.5
+        },
+        "gov": 0.3
+      },
+      {
+        "id": "order",
+        "label": "Law and order",
+        "headline": "Tractor mob holds the capital hostage",
+        "lede": "A convoy of tractors held Port Selden to ransom yesterday, trapping commuters and ambulances for six hours.",
+        "spin": 0.55,
+        "lean": {
+          "econ": 0.3,
+          "soc": 0.7
+        },
+        "gov": 0.3
+      }
+    ],
+    "when": {
+      "flags": [
+        "protest"
+      ]
+    }
+  },
+  {
+    "id": "lan-14",
+    "topic": "land",
+    "importance": 2,
+    "facts": "The oyster beds in Saltreach bay reopened after five years, closed because of sewage from the town's old outfall. A new treatment works cost 40 million crowns.",
+    "actors": [
+      "institution:Saltreach Town Council",
+      "group:farmers"
+    ],
+    "groups": [
+      "farmers",
+      "shopkeepers",
+      "students"
+    ],
+    "slants": [
+      {
+        "id": "straight",
+        "label": "Straight",
+        "headline": "Saltreach oyster beds reopen after five years",
+        "lede": "Saltreach bay's oyster beds reopened after five years, once a 40 million crown treatment works stopped sewage reaching them.",
+        "spin": 0,
+        "lean": {
+          "econ": 0,
+          "soc": 0
+        },
+        "gov": 0
+      },
+      {
+        "id": "green",
+        "label": "For the environment",
+        "headline": "Clean-up brings the oysters back to Saltreach",
+        "lede": "Five years and 40 million crowns after the sewage stopped, Saltreach bay is clean enough for oysters again.",
+        "spin": 0.15,
+        "lean": {
+          "econ": -0.4,
+          "soc": -0.3
+        },
+        "gov": 0.2
+      },
+      {
+        "id": "warm",
+        "label": "Warm",
+        "headline": "Saltreach toasts the return of its oysters",
+        "lede": "The oyster boats were out at dawn and the harbour bars were full by noon, as Saltreach celebrated its first harvest in five years.",
+        "spin": 0.15,
+        "lean": {
+          "econ": 0,
+          "soc": 0.4
+        },
+        "gov": 0
+      },
+      {
+        "id": "scornful",
+        "label": "Scornful",
+        "headline": "Five years of lost catches over a little sewage",
+        "lede": "Saltreach's oystermen lost five seasons and the town spent 40 million crowns, all over a pipe that should have been fixed in a week.",
+        "spin": 0.6,
+        "lean": {
+          "econ": 0.5,
+          "soc": 0.2
+        },
+        "gov": -0.2
+      }
+    ]
+  },
+  {
+    "id": "lan-15",
+    "topic": "land",
+    "importance": 3,
+    "facts": "Ardescan Rail will close the 50 km Marrows branch line between Fennick and Hollin Cross in June, carrying about 210 passengers a day. Buses will replace the trains.",
+    "actors": [
+      "institution:Ardescan Rail",
+      "group:pensioners",
+      "group:farmers"
+    ],
+    "groups": [
+      "farmers",
+      "pensioners",
+      "students",
+      "officials"
+    ],
+    "slants": [
+      {
+        "id": "straight",
+        "label": "Straight",
+        "headline": "Marrows branch line to close, buses to replace trains",
+        "lede": "Ardescan Rail will close the Fennick to Hollin Cross line in June. It carries about 210 passengers a day; buses will replace it.",
+        "spin": 0,
+        "lean": {
+          "econ": 0,
+          "soc": 0
+        },
+        "gov": 0
+      },
+      {
+        "id": "rural",
+        "label": "For the countryside",
+        "headline": "The Marrows cut off as the last train runs",
+        "lede": "After a century, the Marrows lose their railway, and with it a lifeline to the doctors, schools and markets of Fennick.",
+        "spin": 0.3,
+        "lean": {
+          "econ": -0.3,
+          "soc": 0.5
+        },
+        "gov": -0.4
+      },
+      {
+        "id": "market",
+        "label": "For the market",
+        "headline": "Railway closes a line hardly anyone uses",
+        "lede": "With just 210 passengers a day, the Hollin Cross line was costing far more than it carried; a bus will do the job.",
+        "spin": 0.2,
+        "lean": {
+          "econ": 0.6,
+          "soc": 0
+        },
+        "gov": 0.2
+      },
+      {
+        "id": "panic",
+        "label": "Sensational",
+        "headline": "Railway abandons the Marrows' old folk",
+        "lede": "Elderly villagers in the Marrows will be stranded in their homes once Ardescan Rail tears up their line.",
+        "spin": 0.6,
+        "lean": {
+          "econ": -0.3,
+          "soc": 0.4
+        },
+        "gov": -0.4
+      }
+    ]
+  },
+  {
+    "id": "lan-16",
+    "topic": "land",
+    "importance": 2,
+    "facts": "A lynx has been photographed in the Marrows, the first sighting there in 80 years. A sheep farmer near Hollin Cross reported three lambs killed; the wildlife service is investigating.",
+    "actors": [
+      "institution:the Wildlife Service",
+      "group:farmers"
+    ],
+    "groups": [
+      "farmers",
+      "students",
+      "pensioners"
+    ],
+    "slants": [
+      {
+        "id": "straight",
+        "label": "Straight",
+        "headline": "Lynx seen in the Marrows after 80 years",
+        "lede": "A lynx has been photographed in the Marrows, the first in 80 years. A sheep farmer reported three lambs killed; the wildlife service is investigating.",
+        "spin": 0,
+        "lean": {
+          "econ": 0,
+          "soc": 0
+        },
+        "gov": 0
+      },
+      {
+        "id": "green",
+        "label": "For the environment",
+        "headline": "Wild cat's return is a triumph for the Marrows",
+        "lede": "The lynx is back in the Marrows after 80 years, a sign that the hills are growing wild again.",
+        "spin": 0.2,
+        "lean": {
+          "econ": -0.3,
+          "soc": -0.5
+        },
+        "gov": 0
+      },
+      {
+        "id": "farmers",
+        "label": "For farmers",
+        "headline": "Shepherds fear for flocks as the lynx returns",
+        "lede": "Marrows shepherds are checking their flocks at night after three lambs were found dead near Hollin Cross.",
+        "spin": 0.15,
+        "lean": {
+          "econ": 0,
+          "soc": 0.5
+        },
+        "gov": 0
+      },
+      {
+        "id": "panic",
+        "label": "Sensational",
+        "headline": "Killer cat stalks the Marrows",
+        "lede": "A predator unseen for 80 years is prowling the Marrows, and the lambs are already dying.",
+        "spin": 0.6,
+        "lean": {
+          "econ": 0,
+          "soc": 0.4
+        },
+        "gov": -0.1
+      }
+    ]
+  },
+  {
+    "id": "lan-17",
+    "topic": "land",
+    "importance": 3,
+    "facts": "The fisheries patrol escorted two trawlers from the Merrow Isles out of Ardescan waters off Saltreach. The Merrow skippers said they had strayed in fog; Saltreach skippers called for more patrols.",
+    "actors": [
+      "institution:the Fisheries Patrol",
+      "foreign:the Merrow Isles",
+      "group:farmers"
+    ],
+    "groups": [
+      "farmers",
+      "officials",
+      "dockworkers"
+    ],
+    "slants": [
+      {
+        "id": "straight",
+        "label": "Straight",
+        "headline": "Patrol escorts two Merrow trawlers from Ardescan waters",
+        "lede": "The fisheries patrol escorted two Merrow Isles trawlers out of Ardescan waters off Saltreach. The skippers said they strayed in fog.",
+        "spin": 0,
+        "lean": {
+          "econ": 0,
+          "soc": 0
+        },
+        "gov": 0
+      },
+      {
+        "id": "patriotic",
+        "label": "Patriotic",
+        "headline": "Hands off our fish, Saltreach tells the Merrow Isles",
+        "lede": "Saltreach skippers want more patrols after two Merrow trawlers were caught fishing in Ardescan waters.",
+        "spin": 0.2,
+        "lean": {
+          "econ": -0.1,
+          "soc": 0.7
+        },
+        "gov": -0.1
+      },
+      {
+        "id": "calm",
+        "label": "For good neighbours",
+        "headline": "Fog, not piracy, behind trawler stray",
+        "lede": "Two Merrow boats lost in fog were politely shown the way home. Our island neighbours are friends, not raiders.",
+        "spin": 0.25,
+        "lean": {
+          "econ": 0.2,
+          "soc": -0.4
+        },
+        "gov": 0.2
+      },
+      {
+        "id": "panic",
+        "label": "Sensational",
+        "headline": "Merrow pirates raid Ardesca's fishing grounds",
+        "lede": "Foreign trawlers are plundering Ardesca's fishing grounds, and our patrol can only escort them home.",
+        "spin": 0.7,
+        "lean": {
+          "econ": 0,
+          "soc": 0.6
+        },
+        "gov": -0.3
+      }
+    ]
+  },
+  {
+    "id": "lan-18",
+    "topic": "land",
+    "importance": 2,
+    "facts": "A council survey found 38% of houses in Saltreach's old town are second or holiday homes. Young fishing families say they cannot afford to buy; shopkeepers say summer visitors keep them in business.",
+    "actors": [
+      "institution:Saltreach Town Council",
+      "group:farmers",
+      "group:shopkeepers"
+    ],
+    "groups": [
+      "farmers",
+      "brokers",
+      "students",
+      "shopkeepers"
+    ],
+    "slants": [
+      {
+        "id": "straight",
+        "label": "Straight",
+        "headline": "Holiday homes make up 38% of Saltreach old town",
+        "lede": "Some 38% of houses in Saltreach's old town are second or holiday homes, a survey found. Young families say they are priced out; shops depend on summer visitors.",
+        "spin": 0,
+        "lean": {
+          "econ": 0,
+          "soc": 0
+        },
+        "gov": 0
+      },
+      {
+        "id": "locals",
+        "label": "For the locals",
+        "headline": "Saltreach youngsters priced out by weekenders",
+        "lede": "Young fishing families cannot afford a cottage in the town their grandparents built, as weekenders buy up the old streets.",
+        "spin": 0.15,
+        "lean": {
+          "econ": -0.4,
+          "soc": 0.4
+        },
+        "gov": -0.2
+      },
+      {
+        "id": "market",
+        "label": "For the market",
+        "headline": "Holiday-home owners keep Saltreach shops alive",
+        "lede": "Saltreach's shopkeepers say summer visitors are what keep their doors open through the year.",
+        "spin": 0.2,
+        "lean": {
+          "econ": 0.6,
+          "soc": -0.2
+        },
+        "gov": 0
+      },
+      {
+        "id": "scornful",
+        "label": "Scornful",
+        "headline": "Capital's rich turn fishing town into a ghost village",
+        "lede": "Out of season, Saltreach's old town is dark and silent: the city's rich have bought it and gone home.",
+        "spin": 0.55,
+        "lean": {
+          "econ": -0.6,
+          "soc": 0.3
+        },
+        "gov": 0
+      }
+    ]
+  },
+  {
+    "id": "lan-19",
+    "topic": "land",
+    "importance": 1,
+    "facts": "About 4,100 farms are now paid 220 crowns a hectare to leave field margins wild. In the pilot area, skylark counts rose 30% in three years.",
+    "actors": [
+      "government",
+      "group:farmers"
+    ],
+    "groups": [
+      "farmers",
+      "students"
+    ],
+    "slants": [
+      {
+        "id": "straight",
+        "label": "Straight",
+        "headline": "Skylarks up 30% where farmers leave field edges wild",
+        "lede": "About 4,100 farms are paid 220 crowns a hectare to leave field margins wild. Skylark counts in the pilot area rose 30% in three years.",
+        "spin": 0,
+        "lean": {
+          "econ": 0,
+          "soc": 0
+        },
+        "gov": 0
+      },
+      {
+        "id": "green",
+        "label": "For the environment",
+        "headline": "Wild margins bring the skylark back",
+        "lede": "Leave the edges of a field alone and the birds come back: skylarks are up 30% where farmers let margins grow wild.",
+        "spin": 0.15,
+        "lean": {
+          "econ": -0.3,
+          "soc": -0.4
+        },
+        "gov": 0.2
+      },
+      {
+        "id": "scornful",
+        "label": "Scornful",
+        "headline": "Farmers paid to grow weeds",
+        "lede": "Taxpayers are handing farmers 220 crowns a hectare for doing nothing at all to their fields.",
+        "spin": 0.5,
+        "lean": {
+          "econ": 0.6,
+          "soc": 0.2
+        },
+        "gov": -0.2
+      }
+    ]
+  },
+  {
+    "id": "lan-20",
+    "topic": "land",
+    "importance": 1,
+    "facts": "The Hallow Vale Show drew a record 62,000 visitors. The champion bull, Brenmoor Baron, sold at auction for 41,000 crowns.",
+    "actors": [
+      "institution:the Hallow Vale Show",
+      "group:farmers"
+    ],
+    "groups": [
+      "farmers",
+      "pensioners",
+      "shopkeepers"
+    ],
+    "slants": [
+      {
+        "id": "straight",
+        "label": "Straight",
+        "headline": "Prize bull fetches 41,000 crowns at Vale show",
+        "lede": "A record 62,000 visitors came to the Hallow Vale Show, where the champion bull Brenmoor Baron sold for 41,000 crowns.",
+        "spin": 0,
+        "lean": {
+          "econ": 0,
+          "soc": 0
+        },
+        "gov": 0
+      },
+      {
+        "id": "warm",
+        "label": "Warm",
+        "headline": "Brenmoor Baron crowned king of the Vale",
+        "lede": "He weighs as much as a small car and has better manners than most: Brenmoor Baron is the Vale's champion.",
+        "spin": 0.15,
+        "lean": {
+          "econ": 0,
+          "soc": 0.4
+        },
+        "gov": 0
+      },
+      {
+        "id": "scornful",
+        "label": "Scornful",
+        "headline": "41,000 crowns for a bull while farms go under",
+        "lede": "While small farms struggle to stay afloat, the Vale's wealthy breeders spent 41,000 crowns on a single bull.",
+        "spin": 0.5,
+        "lean": {
+          "econ": -0.5,
+          "soc": 0
+        },
+        "gov": -0.1
+      }
+    ]
+  },
+  {
+    "id": "lan-21",
+    "topic": "land",
+    "importance": 3,
+    "facts": "The price of fertiliser rose 35% in a year, driven by higher gas costs. Most of Ardesca's fertiliser comes from Vostra; farmers' groups say many will spread less this spring.",
+    "actors": [
+      "foreign:Vostra",
+      "group:farmers"
+    ],
+    "groups": [
+      "farmers",
+      "shopkeepers",
+      "brokers"
+    ],
+    "slants": [
+      {
+        "id": "straight",
+        "label": "Straight",
+        "headline": "Fertiliser prices up 35% in a year",
+        "lede": "Fertiliser prices rose 35% in a year on higher gas costs. Most comes from Vostra, and farmers say many will spread less this spring.",
+        "spin": 0,
+        "lean": {
+          "econ": 0,
+          "soc": 0
+        },
+        "gov": 0
+      },
+      {
+        "id": "farmers",
+        "label": "For farmers",
+        "headline": "Fertiliser costs squeeze Vale farms",
+        "lede": "Farmers face a hard choice this spring: pay 35% more for fertiliser or accept a smaller harvest.",
+        "spin": 0.15,
+        "lean": {
+          "econ": -0.1,
+          "soc": 0.4
+        },
+        "gov": -0.2
+      },
+      {
+        "id": "patriotic",
+        "label": "Patriotic",
+        "headline": "Vostra has our farms over a barrel",
+        "lede": "Ardesca's farms depend on fertiliser from Vostra, and our northern neighbour is making us pay for it.",
+        "spin": 0.5,
+        "lean": {
+          "econ": -0.1,
+          "soc": 0.7
+        },
+        "gov": -0.2
+      },
+      {
+        "id": "anti-gov",
+        "label": "Against the government",
+        "headline": "Farmers left to fend for themselves on {pm}'s watch",
+        "lede": "As fertiliser bills soar by a third, farmers say Prime Minister {pm} has offered them nothing.",
+        "spin": 0.4,
+        "lean": {
+          "econ": 0,
+          "soc": 0.3
+        },
+        "gov": -0.7
+      }
+    ]
+  },
+  {
+    "id": "lan-22",
+    "topic": "land",
+    "importance": 2,
+    "facts": "Hollin Cross Timber, a sawmill in the Marrows, won an order to supply frames for 2,000 timber homes across Ardesca. It will hire 70 more workers.",
+    "actors": [
+      "company:Hollin Cross Timber",
+      "group:farmers"
+    ],
+    "groups": [
+      "farmers",
+      "shopkeepers",
+      "brokers"
+    ],
+    "slants": [
+      {
+        "id": "straight",
+        "label": "Straight",
+        "headline": "Marrows sawmill wins order for 2,000 timber homes",
+        "lede": "Hollin Cross Timber, a Marrows sawmill, won an order for frames for 2,000 homes and will hire 70 more workers.",
+        "spin": 0,
+        "lean": {
+          "econ": 0,
+          "soc": 0
+        },
+        "gov": 0
+      },
+      {
+        "id": "local",
+        "label": "Local pride",
+        "headline": "Marrows timber to build homes across Ardesca",
+        "lede": "Wood from the Marrows hills will frame 2,000 new homes, and 70 more local people will have work at the mill.",
+        "spin": 0.15,
+        "lean": {
+          "econ": 0.1,
+          "soc": 0.5
+        },
+        "gov": 0.1
+      },
+      {
+        "id": "business",
+        "label": "For business",
+        "headline": "Timber firm proves the hills can prosper",
+        "lede": "Hollin Cross Timber shows what a small firm can do in the Marrows when it is left to get on with it.",
+        "spin": 0.3,
+        "lean": {
+          "econ": 0.6,
+          "soc": 0
+        },
+        "gov": 0
+      },
+      {
+        "id": "scornful",
+        "label": "Scornful",
+        "headline": "Hills to be stripped for builders' profits",
+        "lede": "The Marrows' woods will be felled to fill builders' order books, and the hills will pay the price.",
+        "spin": 0.6,
+        "lean": {
+          "econ": -0.5,
+          "soc": -0.3
+        },
+        "gov": -0.1
+      }
+    ]
+  }
+]

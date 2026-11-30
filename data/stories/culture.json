@@ -1,0 +1,1517 @@
+[
+  {
+    "id": "cul-01",
+    "topic": "culture",
+    "importance": 3,
+    "facts": "Kessick town council withdrew permission for 'The Tollkeeper's Daughter' at the Millgate Playhouse two days before opening, after the local police union called it insulting to officers. The play shows a corrupt sergeant; 1,400 tickets had been sold.",
+    "actors": [
+      "institution:Kessick town council",
+      "institution:the Selden Constabulary",
+      "person:Ada Morrow, playwright"
+    ],
+    "groups": [
+      "students",
+      "carers",
+      "pensioners",
+      "officials"
+    ],
+    "slants": [
+      {
+        "id": "straight",
+        "label": "Straight",
+        "headline": "Kessick council pulls play after police complaint",
+        "lede": "Kessick council has withdrawn permission for 'The Tollkeeper's Daughter' two days before it opened, after the police union said its corrupt sergeant insulted officers. Some 1,400 tickets had been sold.",
+        "spin": 0.05,
+        "lean": {
+          "econ": 0,
+          "soc": 0
+        },
+        "gov": 0
+      },
+      {
+        "id": "liberty",
+        "label": "For civil liberties",
+        "headline": "Kessick bans a play for offending the police",
+        "lede": "A town council has silenced a playwright because the police disliked her villain. If a sergeant on stage may not be crooked, what else may Ardescans no longer imagine?",
+        "spin": 0.2,
+        "lean": {
+          "econ": -0.2,
+          "soc": -0.7
+        },
+        "gov": -0.2
+      },
+      {
+        "id": "order",
+        "label": "Law and order",
+        "headline": "Council stands by officers and drops slur play",
+        "lede": "Kessick councillors refused a stage to a play that smears every officer as a crook, siding with the men and women who keep the town's streets safe.",
+        "spin": 0.55,
+        "lean": {
+          "econ": 0.1,
+          "soc": 0.7
+        },
+        "gov": 0.2
+      },
+      {
+        "id": "scornful",
+        "label": "Scornful",
+        "headline": "Thin-skinned police try their hand at theatre criticism",
+        "lede": "The Selden Constabulary has a new beat: reviewing plays. Its verdict on Kessick's latest drama was swift, and the council obligingly closed the show.",
+        "spin": 0.3,
+        "lean": {
+          "econ": -0.1,
+          "soc": -0.5
+        },
+        "gov": -0.1
+      }
+    ]
+  },
+  {
+    "id": "cul-02",
+    "topic": "culture",
+    "importance": 3,
+    "facts": "The National Museum in Port Selden will close four of its eleven galleries on weekdays after its state grant was cut by 12%, to 41 million crowns. Entry stays free; the museum says 60 posts will go.",
+    "actors": [
+      "institution:the National Museum",
+      "government",
+      "person:Ilse Varnham, museum director"
+    ],
+    "groups": [
+      "carers",
+      "students",
+      "officials",
+      "pensioners"
+    ],
+    "slants": [
+      {
+        "id": "straight",
+        "label": "Straight",
+        "headline": "National Museum shuts galleries on weekdays after cut",
+        "lede": "The National Museum will close four of its eleven galleries on weekdays after a 12% cut to its state grant, now 41 million crowns. Sixty posts will go; entry stays free.",
+        "spin": 0.05,
+        "lean": {
+          "econ": 0,
+          "soc": 0
+        },
+        "gov": 0
+      },
+      {
+        "id": "pro-gov",
+        "label": "For the government",
+        "headline": "Museum told to live within its means",
+        "lede": "Ministers defended a 12% trim to the National Museum's grant, saying 41 million crowns a year is generous and every public body must find savings.",
+        "spin": 0.2,
+        "lean": "gov",
+        "gov": 0.7
+      },
+      {
+        "id": "anti-gov",
+        "label": "Against the government",
+        "headline": "{pm} lets the lights go out at the museum",
+        "lede": "Schoolchildren will find locked doors at the National Museum after {gov} cut its grant by 12%, costing sixty jobs.",
+        "spin": 0.25,
+        "lean": {
+          "econ": -0.4,
+          "soc": -0.1
+        },
+        "gov": -0.8
+      },
+      {
+        "id": "market",
+        "label": "For the market",
+        "headline": "A modest ticket price could save every gallery",
+        "lede": "Free entry is a luxury the National Museum can no longer afford. A small charge for adults would keep all eleven galleries open, and visitors would hardly notice.",
+        "spin": 0.3,
+        "lean": {
+          "econ": 0.6,
+          "soc": 0.1
+        },
+        "gov": 0.1
+      },
+      {
+        "id": "sensational",
+        "label": "Sensational",
+        "headline": "Treasures left in the dark as museum is gutted",
+        "lede": "Priceless treasures will sit unguarded in darkened halls as the National Museum is gutted by cuts, staff warned last night.",
+        "spin": 0.65,
+        "lean": {
+          "econ": -0.3,
+          "soc": 0.1
+        },
+        "gov": -0.5
+      }
+    ]
+  },
+  {
+    "id": "cul-03",
+    "topic": "culture",
+    "importance": 3,
+    "facts": "Saltreach council will vote next week on moving the statue of shipowner Josiah Harl, whose fleets pressed fishermen into service two centuries ago, from the harbour square to the town museum. A petition to move it has 6,200 names; one to keep it has 5,900.",
+    "actors": [
+      "institution:Saltreach council",
+      "group:students",
+      "group:farmers"
+    ],
+    "groups": [
+      "students",
+      "farmers",
+      "pensioners",
+      "shopkeepers"
+    ],
+    "slants": [
+      {
+        "id": "straight",
+        "label": "Straight",
+        "headline": "Saltreach to vote on moving Harl statue",
+        "lede": "Saltreach council votes next week on moving Josiah Harl's statue from the harbour square to the museum. Rival petitions have about 6,000 names each.",
+        "spin": 0.05,
+        "lean": {
+          "econ": 0,
+          "soc": 0
+        },
+        "gov": 0
+      },
+      {
+        "id": "heritage",
+        "label": "For heritage",
+        "headline": "Hands off Harl, says a town that remembers",
+        "lede": "Josiah Harl built Saltreach's harbour. Nearly six thousand townsfolk say his statue should stay where it has stood for 150 years, warts and all.",
+        "spin": 0.25,
+        "lean": {
+          "econ": 0.2,
+          "soc": 0.6
+        },
+        "gov": 0
+      },
+      {
+        "id": "reform",
+        "label": "For the reformers",
+        "headline": "Saltreach weighs a monument to forced labour",
+        "lede": "For two centuries a man who pressed fishermen into his fleets has looked down on Saltreach's harbour. Over six thousand residents say he belongs in a museum, with the full story told.",
+        "spin": 0.2,
+        "lean": {
+          "econ": -0.3,
+          "soc": -0.5
+        },
+        "gov": 0
+      },
+      {
+        "id": "culture-war",
+        "label": "Sensational",
+        "headline": "Mob of students wants to tear down town hero",
+        "lede": "Activists from out of town are set on toppling Saltreach's beloved founder, and the council looks ready to cave in.",
+        "spin": 0.75,
+        "lean": {
+          "econ": 0.3,
+          "soc": 0.7
+        },
+        "gov": -0.1
+      }
+    ]
+  },
+  {
+    "id": "cul-04",
+    "topic": "culture",
+    "importance": 3,
+    "facts": "The Ardescan Broadcasting Service licence fee will rise by 8 crowns to 172 crowns a year from spring, the first rise in four years. The ABS says it will keep its regional radio stations open; pensioners over 80 stay exempt.",
+    "actors": [
+      "institution:the Ardescan Broadcasting Service",
+      "government"
+    ],
+    "groups": [
+      "pensioners",
+      "carers",
+      "shopkeepers",
+      "officials"
+    ],
+    "slants": [
+      {
+        "id": "straight",
+        "label": "Straight",
+        "headline": "ABS licence fee rises 8 crowns to 172",
+        "lede": "The ABS licence fee will rise by 8 crowns to 172 crowns a year from spring, its first rise in four years. Regional radio stations stay open and over-80s remain exempt.",
+        "spin": 0.05,
+        "lean": {
+          "econ": 0,
+          "soc": 0
+        },
+        "gov": 0
+      },
+      {
+        "id": "public",
+        "label": "For public service",
+        "headline": "Eight crowns to keep local radio on air",
+        "lede": "For less than the price of a coffee a month, every corner of Ardesca keeps its own radio station and the news without adverts.",
+        "spin": 0.2,
+        "lean": {
+          "econ": -0.5,
+          "soc": -0.1
+        },
+        "gov": 0.2
+      },
+      {
+        "id": "market",
+        "label": "For the market",
+        "headline": "Households forced to pay more for the ABS",
+        "lede": "Families who never watch it must hand over more each year to the state broadcaster. It is time the ABS earned its money like everyone else.",
+        "spin": 0.3,
+        "lean": {
+          "econ": 0.7,
+          "soc": 0
+        },
+        "gov": -0.2
+      },
+      {
+        "id": "outrage",
+        "label": "Sensational",
+        "headline": "Licence fee raid squeezes struggling pensioners",
+        "lede": "Hard-pressed pensioners face another bill from the ABS this spring as the state broadcaster raids their purses once more.",
+        "spin": 0.6,
+        "lean": {
+          "econ": 0.3,
+          "soc": 0.3
+        },
+        "gov": -0.4
+      }
+    ]
+  },
+  {
+    "id": "cul-05",
+    "topic": "culture",
+    "importance": 2,
+    "facts": "'Low Tide at Saltreach', a film about a fishing family by director Rosalind Okafor, won the top prize at the Orlesk film festival. It was made for 3 million crowns, a third of it from the state film fund.",
+    "actors": [
+      "person:Rosalind Okafor, director",
+      "institution:the State Film Fund",
+      "foreign:the Orlesk film festival"
+    ],
+    "groups": [
+      "students",
+      "farmers",
+      "carers"
+    ],
+    "slants": [
+      {
+        "id": "straight",
+        "label": "Straight",
+        "headline": "Saltreach fishing film wins top prize in Orlesk",
+        "lede": "Rosalind Okafor's 'Low Tide at Saltreach' has won the top prize at the Orlesk film festival. The 3-million-crown film got a third of its budget from the state film fund.",
+        "spin": 0.05,
+        "lean": {
+          "econ": 0,
+          "soc": 0
+        },
+        "gov": 0
+      },
+      {
+        "id": "patriotic",
+        "label": "Patriotic",
+        "headline": "Ardescan film conquers Orlesk",
+        "lede": "Our neighbours crowned an Ardescan film the best of the year: a triumph for a small country with a big heart.",
+        "spin": 0.2,
+        "lean": {
+          "econ": 0,
+          "soc": 0.4
+        },
+        "gov": 0.2
+      },
+      {
+        "id": "state",
+        "label": "For the film fund",
+        "headline": "Public money pays off with a winner",
+        "lede": "One crown in three behind 'Low Tide at Saltreach' came from the state film fund, which critics wanted scrapped last year.",
+        "spin": 0.2,
+        "lean": {
+          "econ": -0.6,
+          "soc": -0.1
+        },
+        "gov": 0.3
+      },
+      {
+        "id": "market",
+        "label": "For the market",
+        "headline": "Taxpayers fund a film few Ardescans will see",
+        "lede": "Festival juries love it, but a state-funded art film about fishing nets is unlikely to fill many cinemas in Fennick.",
+        "spin": 0.5,
+        "lean": {
+          "econ": 0.6,
+          "soc": 0.1
+        },
+        "gov": -0.2
+      }
+    ]
+  },
+  {
+    "id": "cul-06",
+    "topic": "culture",
+    "importance": 2,
+    "facts": "Fennick's central library will be run by volunteers from March after the town council cut its library budget by 400,000 crowns. Eight paid staff will be offered other council jobs; opening hours drop from 52 to 30 a week.",
+    "actors": [
+      "institution:Fennick town council",
+      "group:shopkeepers",
+      "group:carers"
+    ],
+    "groups": [
+      "carers",
+      "pensioners",
+      "shopkeepers",
+      "students"
+    ],
+    "slants": [
+      {
+        "id": "straight",
+        "label": "Straight",
+        "headline": "Volunteers to run Fennick library as hours shrink",
+        "lede": "Fennick's central library passes to volunteers in March after a 400,000-crown budget cut. Opening hours fall from 52 to 30 a week; the eight staff are offered other posts.",
+        "spin": 0.05,
+        "lean": {
+          "econ": 0,
+          "soc": 0
+        },
+        "gov": 0
+      },
+      {
+        "id": "community",
+        "label": "Sympathetic",
+        "headline": "Fennick's neighbours rally to keep the doors open",
+        "lede": "Retired teachers, students and shopkeepers have signed up to stamp books and run story hour so that Fennick never loses its library.",
+        "spin": 0.2,
+        "lean": {
+          "econ": 0.3,
+          "soc": 0.3
+        },
+        "gov": 0
+      },
+      {
+        "id": "workers",
+        "label": "For the workers",
+        "headline": "Skilled librarians replaced by unpaid helpers",
+        "lede": "Trained library staff are being pushed out in favour of free labour, and Fennick loses 22 hours of opening a week.",
+        "spin": 0.25,
+        "lean": {
+          "econ": -0.6,
+          "soc": -0.1
+        },
+        "gov": -0.2
+      },
+      {
+        "id": "scornful",
+        "label": "Scornful",
+        "headline": "Fennick library becomes a lending club for amateurs",
+        "lede": "Bookshelves left to well-meaning amateurs: the end of a proper library in Fennick, and a model the whole country will soon copy.",
+        "spin": 0.55,
+        "lean": {
+          "econ": -0.4,
+          "soc": 0.2
+        },
+        "gov": -0.3
+      }
+    ]
+  },
+  {
+    "id": "cul-07",
+    "topic": "culture",
+    "importance": 3,
+    "facts": "'Paper Crowns', a song by singer Nell Varga mocking politicians of every party, has topped the charts for three weeks. ABS radio has played it only after 10pm, saying a lyric is 'unsuitable for daytime'; the ABS denies political pressure.",
+    "actors": [
+      "person:Nell Varga, singer",
+      "institution:the Ardescan Broadcasting Service"
+    ],
+    "groups": [
+      "students",
+      "carers",
+      "dockworkers"
+    ],
+    "slants": [
+      {
+        "id": "straight",
+        "label": "Straight",
+        "headline": "Nell Varga protest song tops charts, ABS limits airplay",
+        "lede": "Nell Varga's 'Paper Crowns', which mocks politicians of all parties, has led the charts for three weeks. ABS radio plays it only after 10pm, citing an unsuitable lyric.",
+        "spin": 0.05,
+        "lean": {
+          "econ": 0,
+          "soc": 0
+        },
+        "gov": 0
+      },
+      {
+        "id": "liberty",
+        "label": "For civil liberties",
+        "headline": "The song the ABS does not want you to hear",
+        "lede": "Ardesca's most popular song is kept off daytime radio by the state broadcaster. The ABS blames one lyric; listeners can judge for themselves.",
+        "spin": 0.3,
+        "lean": {
+          "econ": -0.3,
+          "soc": -0.7
+        },
+        "gov": -0.3
+      },
+      {
+        "id": "order",
+        "label": "For decency",
+        "headline": "ABS right to keep rude chart song off air",
+        "lede": "Parents driving children to school need not hear Nell Varga's coarse lyrics. The ABS has made a sensible call.",
+        "spin": 0.2,
+        "lean": {
+          "econ": 0.1,
+          "soc": 0.6
+        },
+        "gov": 0.1
+      },
+      {
+        "id": "conspiracy",
+        "label": "Sensational",
+        "headline": "Ministers gag pop star who dared to laugh",
+        "lede": "Nell Varga sang the truth about Ardesca's rulers, and within days the state radio had buried her hit. Who gave the order?",
+        "spin": 0.75,
+        "lean": {
+          "econ": -0.2,
+          "soc": -0.5
+        },
+        "gov": -0.8
+      }
+    ]
+  },
+  {
+    "id": "cul-08",
+    "topic": "culture",
+    "importance": 2,
+    "facts": "Sales of Ardesca's national daily papers fell 9% last year, to 1.1 million copies a day. The Courier announced it will cut 40 newsroom jobs and close its bureaux in Saltreach and the Marrows.",
+    "actors": [
+      "company:The Courier",
+      "institution:the Ardescan Press Council"
+    ],
+    "groups": [
+      "brokers",
+      "officials",
+      "students"
+    ],
+    "slants": [
+      {
+        "id": "straight",
+        "label": "Straight",
+        "headline": "Paper sales fall 9% as Courier cuts 40 jobs",
+        "lede": "National daily sales fell 9% last year to 1.1 million a day. The Courier will cut 40 newsroom jobs and close its Saltreach and Marrows bureaux.",
+        "spin": 0.05,
+        "lean": {
+          "econ": 0,
+          "soc": 0
+        },
+        "gov": 0
+      },
+      {
+        "id": "market",
+        "label": "For the market",
+        "headline": "Papers must adapt or die, and some will",
+        "lede": "Readers have moved on, and the papers that survive will be the ones that change fastest. The Courier is at least facing the numbers.",
+        "spin": 0.25,
+        "lean": {
+          "econ": 0.6,
+          "soc": -0.1
+        },
+        "gov": 0
+      },
+      {
+        "id": "state",
+        "label": "For public support",
+        "headline": "Local news dies in the Marrows and Saltreach",
+        "lede": "Two regions lose their reporters as the Courier shrinks. Without public help for local news, who will watch the councils?",
+        "spin": 0.25,
+        "lean": {
+          "econ": -0.6,
+          "soc": 0
+        },
+        "gov": -0.2
+      },
+      {
+        "id": "gloat",
+        "label": "Scornful",
+        "headline": "Rival Courier sinks under its own sermons",
+        "lede": "Ardesca's most self-righteous paper is finally paying for lecturing its readers. The Courier sheds staff as the public turns the page.",
+        "spin": 0.6,
+        "lean": {
+          "econ": 0.3,
+          "soc": 0.4
+        },
+        "gov": 0
+      }
+    ]
+  },
+  {
+    "id": "cul-09",
+    "topic": "culture",
+    "importance": 2,
+    "facts": "The Grand Theatre of Port Selden, 150 years old, will close for two years for a restoration costing 30 million crowns. Half comes from the state; the rest from donors, including 4 million from shipping heir Bastian Coyle.",
+    "actors": [
+      "institution:the Grand Theatre",
+      "person:Bastian Coyle, donor",
+      "government"
+    ],
+    "groups": [
+      "officials",
+      "brokers",
+      "carers"
+    ],
+    "slants": [
+      {
+        "id": "straight",
+        "label": "Straight",
+        "headline": "Grand Theatre to close two years for 30m restoration",
+        "lede": "Port Selden's Grand Theatre will close for two years for a 30-million-crown restoration, half paid by the state and half by donors.",
+        "spin": 0.05,
+        "lean": {
+          "econ": 0,
+          "soc": 0
+        },
+        "gov": 0
+      },
+      {
+        "id": "patrons",
+        "label": "For private patrons",
+        "headline": "Generous donors rescue a national treasure",
+        "lede": "Private patrons led by Bastian Coyle have stepped in to save the Grand Theatre, showing what giving can do when the state alone cannot.",
+        "spin": 0.3,
+        "lean": {
+          "econ": 0.6,
+          "soc": 0.3
+        },
+        "gov": 0
+      },
+      {
+        "id": "priorities",
+        "label": "For the workers",
+        "headline": "15 million public crowns for an opera house",
+        "lede": "While Kessick's clinics wait for repairs, the state is spending 15 million crowns so Port Selden's wealthy can enjoy plusher seats.",
+        "spin": 0.5,
+        "lean": {
+          "econ": -0.6,
+          "soc": 0
+        },
+        "gov": -0.4
+      },
+      {
+        "id": "pro-gov",
+        "label": "For the government",
+        "headline": "{pm} backs restoration of a 150-year-old landmark",
+        "lede": "Prime Minister {pm}'s government will match donors crown for crown to restore the Grand Theatre for its next 150 years.",
+        "spin": 0.15,
+        "lean": "gov",
+        "gov": 0.6
+      }
+    ]
+  },
+  {
+    "id": "cul-10",
+    "topic": "culture",
+    "importance": 3,
+    "facts": "The High Bench ordered Courier reporter Daria Lunt to name the source of her report on Harbour Board contracts or face a fine of 2,000 crowns a day. Lunt says she will not; press groups call the ruling a threat to every journalist.",
+    "actors": [
+      "person:Daria Lunt, reporter",
+      "institution:the High Bench",
+      "institution:the Harbour Board"
+    ],
+    "groups": [
+      "students",
+      "officials",
+      "brokers",
+      "dockworkers"
+    ],
+    "slants": [
+      {
+        "id": "straight",
+        "label": "Straight",
+        "headline": "Court orders reporter to name Harbour Board source",
+        "lede": "The High Bench ordered reporter Daria Lunt to name her source on Harbour Board contracts or pay 2,000 crowns a day. She refuses.",
+        "spin": 0.05,
+        "lean": {
+          "econ": 0,
+          "soc": 0
+        },
+        "gov": 0
+      },
+      {
+        "id": "liberty",
+        "label": "For press freedom",
+        "headline": "If Lunt talks, every whistleblower goes quiet",
+        "lede": "Daria Lunt exposed questionable Harbour Board deals. Now the courts want her source, and every official with a secret to share is watching.",
+        "spin": 0.2,
+        "lean": {
+          "econ": -0.2,
+          "soc": -0.7
+        },
+        "gov": -0.2
+      },
+      {
+        "id": "order",
+        "label": "For the courts",
+        "headline": "Reporters are not above the law, judges rule",
+        "lede": "The High Bench has reminded the press that a court order is not optional. Ms Lunt may admire her source, but the law applies to her too.",
+        "spin": 0.25,
+        "lean": {
+          "econ": 0.1,
+          "soc": 0.7
+        },
+        "gov": 0.2
+      },
+      {
+        "id": "martyr",
+        "label": "Sensational",
+        "headline": "Brave reporter faces ruin for telling the truth",
+        "lede": "Daria Lunt could lose everything she owns for exposing corruption at the docks, as the establishment closes ranks.",
+        "spin": 0.55,
+        "lean": {
+          "econ": -0.3,
+          "soc": -0.4
+        },
+        "gov": -0.5
+      }
+    ]
+  },
+  {
+    "id": "cul-11",
+    "topic": "culture",
+    "importance": 2,
+    "facts": "The government's new Culture Pass will give every 18-year-old 300 crowns to spend on books, theatre, concerts and museums. It will cost 19 million crowns a year; a similar pass in Orlesk was mostly spent on comics and concert tickets.",
+    "actors": [
+      "government",
+      "group:students"
+    ],
+    "groups": [
+      "students",
+      "carers",
+      "shopkeepers"
+    ],
+    "slants": [
+      {
+        "id": "straight",
+        "label": "Straight",
+        "headline": "Every 18-year-old to get 300-crown Culture Pass",
+        "lede": "Each 18-year-old will receive 300 crowns to spend on books, theatre, concerts and museums, at a cost of 19 million crowns a year.",
+        "spin": 0.05,
+        "lean": {
+          "econ": 0,
+          "soc": 0
+        },
+        "gov": 0
+      },
+      {
+        "id": "pro-gov",
+        "label": "For the government",
+        "headline": "{pm} opens the nation's culture to the young",
+        "lede": "Prime Minister {pm} said the Culture Pass would put a book or a play within reach of every young Ardescan, whatever their family can afford.",
+        "spin": 0.15,
+        "lean": "gov",
+        "gov": 0.7
+      },
+      {
+        "id": "shops",
+        "label": "For bookshops",
+        "headline": "Pass means a boost for local bookshops",
+        "lede": "Independent bookshops in Fennick and Lisle are bracing for a rush of young customers with 300 crowns to spend.",
+        "spin": 0.2,
+        "lean": {
+          "econ": 0.4,
+          "soc": 0
+        },
+        "gov": 0.2
+      },
+      {
+        "id": "scornful",
+        "label": "Scornful",
+        "headline": "19 million crowns for comics and pop concerts",
+        "lede": "If Orlesk is anything to go by, the state's culture money will buy rather more festival wristbands than poetry.",
+        "spin": 0.55,
+        "lean": {
+          "econ": 0.5,
+          "soc": 0.4
+        },
+        "gov": -0.6
+      }
+    ]
+  },
+  {
+    "id": "cul-12",
+    "topic": "culture",
+    "importance": 2,
+    "facts": "The Kessick Philharmonic and the Port Selden Symphony will merge next year into a single National Orchestra of 96 players, down from 140 across the two. Management says the merger saves 5 million crowns a year; the musicians' union calls it a takeover.",
+    "actors": [
+      "institution:the Kessick Philharmonic",
+      "institution:the Port Selden Symphony",
+      "group:carers"
+    ],
+    "groups": [
+      "carers",
+      "pensioners",
+      "officials"
+    ],
+    "slants": [
+      {
+        "id": "straight",
+        "label": "Straight",
+        "headline": "Two orchestras merge, cutting 44 musicians",
+        "lede": "The Kessick Philharmonic and Port Selden Symphony will become one 96-player National Orchestra next year, saving 5 million crowns. The two now employ 140 players.",
+        "spin": 0.05,
+        "lean": {
+          "econ": 0,
+          "soc": 0
+        },
+        "gov": 0
+      },
+      {
+        "id": "business",
+        "label": "For business",
+        "headline": "One strong orchestra beats two struggling ones",
+        "lede": "Merging two half-empty orchestras into a single national ensemble is the kind of hard sense the arts have long avoided.",
+        "spin": 0.25,
+        "lean": {
+          "econ": 0.6,
+          "soc": 0.1
+        },
+        "gov": 0.1
+      },
+      {
+        "id": "kessick",
+        "label": "For the workers",
+        "headline": "Capital swallows Kessick's orchestra",
+        "lede": "Kessick's Philharmonic, born in the mills, is being folded into a Port Selden outfit, and 44 musicians are shown the door.",
+        "spin": 0.25,
+        "lean": {
+          "econ": -0.6,
+          "soc": 0.2
+        },
+        "gov": -0.2
+      },
+      {
+        "id": "doom",
+        "label": "Sensational",
+        "headline": "Music falls silent across Ardesca",
+        "lede": "Ardesca's concert halls are going quiet as orchestras are slashed, an end to two centuries of music, players warned.",
+        "spin": 0.75,
+        "lean": {
+          "econ": -0.4,
+          "soc": 0
+        },
+        "gov": -0.3
+      }
+    ]
+  },
+  {
+    "id": "cul-13",
+    "topic": "culture",
+    "importance": 1,
+    "facts": "Viewers sent 3,100 complaints to the ABS after an episode of the soap 'Harbour Lights' showed a docker's family going hungry during a strike. The ABS said the storyline was 'fair and carefully researched'.",
+    "actors": [
+      "institution:the Ardescan Broadcasting Service",
+      "group:dockworkers"
+    ],
+    "groups": [
+      "dockworkers",
+      "pensioners",
+      "carers"
+    ],
+    "slants": [
+      {
+        "id": "straight",
+        "label": "Straight",
+        "headline": "3,100 complain over soap strike storyline",
+        "lede": "The ABS received 3,100 complaints over a 'Harbour Lights' episode showing a docker's family going hungry in a strike. It called the storyline fair.",
+        "spin": 0.05,
+        "lean": {
+          "econ": 0,
+          "soc": 0
+        },
+        "gov": 0
+      },
+      {
+        "id": "workers",
+        "label": "For the workers",
+        "headline": "Soap tells the truth about strikes, and critics squirm",
+        "lede": "'Harbour Lights' showed what a strike costs a working family. The complaints say more about the complainers than the show.",
+        "spin": 0.25,
+        "lean": {
+          "econ": -0.6,
+          "soc": -0.1
+        },
+        "gov": 0
+      },
+      {
+        "id": "bias",
+        "label": "For business",
+        "headline": "State broadcaster turns soap into union broadcast",
+        "lede": "Licence-payers' money has paid for another sob story with a picket line, and 3,100 viewers have had enough of the ABS's slant.",
+        "spin": 0.55,
+        "lean": {
+          "econ": 0.6,
+          "soc": 0.3
+        },
+        "gov": -0.1
+      }
+    ]
+  },
+  {
+    "id": "cul-14",
+    "topic": "culture",
+    "importance": 1,
+    "facts": "Radio Marrows, which broadcasts two hours a day in the hill country's old dialect, will stay on air after 2,300 listeners raised 180,000 crowns. The ABS had dropped its grant last spring.",
+    "actors": [
+      "institution:Radio Marrows",
+      "institution:the Ardescan Broadcasting Service"
+    ],
+    "groups": [
+      "farmers",
+      "pensioners",
+      "students"
+    ],
+    "slants": [
+      {
+        "id": "straight",
+        "label": "Straight",
+        "headline": "Listeners raise 180,000 crowns to save Radio Marrows",
+        "lede": "Radio Marrows, which broadcasts in the hill dialect two hours a day, is saved after 2,300 listeners raised 180,000 crowns to replace its lost ABS grant.",
+        "spin": 0.05,
+        "lean": {
+          "econ": 0,
+          "soc": 0
+        },
+        "gov": 0
+      },
+      {
+        "id": "heritage",
+        "label": "Patriotic",
+        "headline": "The Marrows keeps its voice",
+        "lede": "The old tongue of the hills will still be heard on the airwaves, thanks to the stubborn people who speak it.",
+        "spin": 0.15,
+        "lean": {
+          "econ": 0.1,
+          "soc": 0.5
+        },
+        "gov": 0
+      },
+      {
+        "id": "self-help",
+        "label": "For the market",
+        "headline": "Listeners do what the ABS would not",
+        "lede": "When the state broadcaster walked away, Radio Marrows' own audience paid up. A lesson in who really values what.",
+        "spin": 0.3,
+        "lean": {
+          "econ": 0.6,
+          "soc": 0
+        },
+        "gov": -0.2
+      },
+      {
+        "id": "neglect",
+        "label": "Against the government",
+        "headline": "Capital abandons a dying dialect to bake sales",
+        "lede": "The ABS spends millions in Port Selden but left the Marrows' dialect to survive on jam jars and goodwill, and {gov} said nothing.",
+        "spin": 0.5,
+        "lean": {
+          "econ": -0.4,
+          "soc": 0.2
+        },
+        "gov": -0.6
+      }
+    ]
+  },
+  {
+    "id": "cul-15",
+    "topic": "culture",
+    "importance": 2,
+    "facts": "Kessick council painted over a mural of striking mill workers from 1911 on the side of the old Corran mill, saying it had no permission and had been reported by the building's new owners. The artists, known as the Weft Collective, say they will paint it again.",
+    "actors": [
+      "institution:Kessick town council",
+      "company:Corran Mill Lofts",
+      "group:dockworkers"
+    ],
+    "groups": [
+      "dockworkers",
+      "students",
+      "shopkeepers"
+    ],
+    "slants": [
+      {
+        "id": "straight",
+        "label": "Straight",
+        "headline": "Kessick council paints over mill strike mural",
+        "lede": "Kessick council painted over an unpermitted mural of 1911 mill strikers after the building's owners complained. The Weft Collective vows to repaint it.",
+        "spin": 0.05,
+        "lean": {
+          "econ": 0,
+          "soc": 0
+        },
+        "gov": 0
+      },
+      {
+        "id": "property",
+        "label": "For property owners",
+        "headline": "Owners' wall, owners' choice, says council",
+        "lede": "Whatever its message, the mural went up without the owners' consent. Kessick council simply enforced the rules every householder lives by.",
+        "spin": 0.2,
+        "lean": {
+          "econ": 0.6,
+          "soc": 0.4
+        },
+        "gov": 0
+      },
+      {
+        "id": "memory",
+        "label": "For the workers",
+        "headline": "Developers erase the memory of Kessick strikers",
+        "lede": "The men and women who fought for Kessick's mill workers are gone from the wall they worked behind, whitewashed for luxury flats.",
+        "spin": 0.3,
+        "lean": {
+          "econ": -0.7,
+          "soc": -0.2
+        },
+        "gov": 0
+      },
+      {
+        "id": "vandals",
+        "label": "Law and order",
+        "headline": "Graffiti gang threatens to strike again",
+        "lede": "Activists who defaced a historic mill have promised to return, and Kessick's police seem in no hurry to stop them.",
+        "spin": 0.6,
+        "lean": {
+          "econ": 0.3,
+          "soc": 0.7
+        },
+        "gov": 0
+      }
+    ]
+  },
+  {
+    "id": "cul-16",
+    "topic": "culture",
+    "importance": 3,
+    "facts": "The Lisle festival opened with a record 210,000 tickets sold. After last year's late-night disturbances, the Selden Constabulary has doubled its officers in the town and bars must close at 1am, two hours earlier than before.",
+    "actors": [
+      "institution:the Lisle festival",
+      "institution:the Selden Constabulary",
+      "group:students"
+    ],
+    "groups": [
+      "students",
+      "shopkeepers",
+      "carers"
+    ],
+    "slants": [
+      {
+        "id": "straight",
+        "label": "Straight",
+        "headline": "Lisle festival opens with record ticket sales",
+        "lede": "The Lisle festival opened with a record 210,000 tickets sold, twice the usual police presence and bars closing at 1am, two hours earlier than last year.",
+        "spin": 0.05,
+        "lean": {
+          "econ": 0,
+          "soc": 0
+        },
+        "gov": 0
+      },
+      {
+        "id": "joy",
+        "label": "Celebratory",
+        "headline": "Lisle throws open its doors to a record crowd",
+        "lede": "Street bands, cellar theatres and 210,000 ticket-holders: the Lisle festival is back and bigger than ever.",
+        "spin": 0.15,
+        "lean": {
+          "econ": 0,
+          "soc": -0.2
+        },
+        "gov": 0.1
+      },
+      {
+        "id": "order",
+        "label": "Law and order",
+        "headline": "Police step up to keep festival safe this year",
+        "lede": "After last summer's trouble, extra officers and earlier closing will let families enjoy Lisle without fear.",
+        "spin": 0.2,
+        "lean": {
+          "econ": 0.1,
+          "soc": 0.7
+        },
+        "gov": 0.3
+      },
+      {
+        "id": "liberty",
+        "label": "For civil liberties",
+        "headline": "Curfew and coppers dampen festival spirit",
+        "lede": "Lisle's festival was born in the small hours. Now it has a bedtime, and police on every corner to enforce it.",
+        "spin": 0.5,
+        "lean": {
+          "econ": -0.2,
+          "soc": -0.7
+        },
+        "gov": -0.4
+      }
+    ],
+    "when": {
+      "flags": [
+        "festival"
+      ]
+    }
+  },
+  {
+    "id": "cul-17",
+    "topic": "culture",
+    "importance": 2,
+    "facts": "The mining company Tarrant Ores withdrew its 1.2 million-crown sponsorship of the Lisle festival after 60 performers signed a letter condemning its open-pit plans in the Marrows. The festival says it will cut ticket subsidies for students to cover the gap.",
+    "actors": [
+      "company:Tarrant Ores",
+      "institution:the Lisle festival",
+      "group:students"
+    ],
+    "groups": [
+      "students",
+      "farmers",
+      "brokers"
+    ],
+    "slants": [
+      {
+        "id": "straight",
+        "label": "Straight",
+        "headline": "Miner quits as Lisle sponsor after artist protest",
+        "lede": "Tarrant Ores has withdrawn 1.2 million crowns from the Lisle festival after 60 performers condemned its Marrows mining plans. Student ticket subsidies will be cut.",
+        "spin": 0.05,
+        "lean": {
+          "econ": 0,
+          "soc": 0
+        },
+        "gov": 0
+      },
+      {
+        "id": "green",
+        "label": "For the protesters",
+        "headline": "Artists send miners packing from Lisle",
+        "lede": "Sixty performers refused to let a company digging up the Marrows polish its name at Ardesca's favourite festival, and won.",
+        "spin": 0.25,
+        "lean": {
+          "econ": -0.5,
+          "soc": -0.4
+        },
+        "gov": 0
+      },
+      {
+        "id": "business",
+        "label": "For business",
+        "headline": "Activists cost students their cheap tickets",
+        "lede": "A loud letter has driven away a 1.2-million-crown sponsor, and it is students, not the signatories, who will pay at the box office.",
+        "spin": 0.2,
+        "lean": {
+          "econ": 0.6,
+          "soc": 0.2
+        },
+        "gov": 0
+      },
+      {
+        "id": "scornful",
+        "label": "Scornful",
+        "headline": "Festival darlings bite the hand that feeds them",
+        "lede": "Lisle's performers have discovered their principles, and somebody else's budget will pay for them.",
+        "spin": 0.55,
+        "lean": {
+          "econ": 0.5,
+          "soc": 0.4
+        },
+        "gov": 0
+      }
+    ],
+    "when": {
+      "flags": [
+        "festival"
+      ]
+    }
+  },
+  {
+    "id": "cul-18",
+    "topic": "culture",
+    "importance": 4,
+    "facts": "The censor appointed by the Ministry of Information struck three plays from the National Playhouse's season, including a revival of the 80-year-old comedy 'The Mayor's Spectacles'. The Playhouse refunded 22,000 tickets and gave no public reason.",
+    "actors": [
+      "institution:the Ministry of Information",
+      "institution:the National Playhouse",
+      "government"
+    ],
+    "groups": [
+      "students",
+      "carers",
+      "officials",
+      "pensioners"
+    ],
+    "slants": [
+      {
+        "id": "straight",
+        "label": "Straight",
+        "headline": "Censor strikes three plays from National Playhouse season",
+        "lede": "The Ministry of Information's censor has removed three plays from the National Playhouse's season, including 'The Mayor's Spectacles'. 22,000 tickets were refunded.",
+        "spin": 0.05,
+        "lean": {
+          "econ": 0,
+          "soc": 0
+        },
+        "gov": 0
+      },
+      {
+        "id": "pro-gov",
+        "label": "For the government",
+        "headline": "Playhouse season revised for calmer times",
+        "lede": "The National Playhouse will stage a refreshed programme this season, the Ministry of Information said, in keeping with the needs of the moment.",
+        "spin": 0.55,
+        "lean": "gov",
+        "gov": 0.8
+      },
+      {
+        "id": "liberty",
+        "label": "For civil liberties",
+        "headline": "Even an 80-year-old comedy is too dangerous now",
+        "lede": "A farce about a mayor who loses his glasses has been banned. Theatregoers may wonder what the Ministry fears they will see.",
+        "spin": 0.2,
+        "lean": {
+          "econ": -0.2,
+          "soc": -0.8
+        },
+        "gov": -0.7
+      },
+      {
+        "id": "order",
+        "label": "Law and order",
+        "headline": "Stage is no place to stir unrest, ministry says",
+        "lede": "In unsettled times, the Ministry of Information argues, a national theatre should steady the country rather than mock it.",
+        "spin": 0.3,
+        "lean": {
+          "econ": 0.1,
+          "soc": 0.7
+        },
+        "gov": 0.5
+      },
+      {
+        "id": "quiet",
+        "label": "Sympathetic",
+        "headline": "22,000 theatregoers left with refunds and questions",
+        "lede": "Pensioners who had booked months ahead were among 22,000 handed refunds at the National Playhouse, with no explanation offered.",
+        "spin": 0.15,
+        "lean": {
+          "econ": -0.1,
+          "soc": -0.3
+        },
+        "gov": -0.3
+      }
+    ],
+    "when": {
+      "flags": [
+        "censor"
+      ]
+    }
+  },
+  {
+    "id": "cul-19",
+    "topic": "culture",
+    "importance": 2,
+    "facts": "Poetry readings held in wine cellars beneath Lisle have drawn up to 300 people a night since the censor took up post. Organisers say no banned text is read; the Ministry of Information says it is 'aware of the gatherings'.",
+    "actors": [
+      "institution:the Ministry of Information",
+      "group:students"
+    ],
+    "groups": [
+      "students",
+      "carers",
+      "officials"
+    ],
+    "slants": [
+      {
+        "id": "straight",
+        "label": "Straight",
+        "headline": "Cellar poetry nights draw crowds in Lisle",
+        "lede": "Up to 300 people a night attend poetry readings in Lisle's wine cellars. Organisers say nothing banned is read; the Ministry of Information says it is aware.",
+        "spin": 0.05,
+        "lean": {
+          "econ": 0,
+          "soc": 0
+        },
+        "gov": 0
+      },
+      {
+        "id": "liberty",
+        "label": "For civil liberties",
+        "headline": "Lisle finds its voice underground",
+        "lede": "When the stage is watched, verse goes to the cellars. In Lisle, hundreds gather nightly to hear words read aloud while they still may.",
+        "spin": 0.2,
+        "lean": {
+          "econ": -0.2,
+          "soc": -0.7
+        },
+        "gov": -0.4
+      },
+      {
+        "id": "order",
+        "label": "Law and order",
+        "headline": "Ministry keeps an eye on secret cellar gatherings",
+        "lede": "Crowded, unlicensed meetings under Lisle's streets have caught the attention of the authorities, and with reason.",
+        "spin": 0.5,
+        "lean": {
+          "econ": 0.1,
+          "soc": 0.7
+        },
+        "gov": 0.5
+      },
+      {
+        "id": "wry",
+        "label": "Wry",
+        "headline": "Nothing banned, just poems, say the cellar poets",
+        "lede": "The verses are perfectly legal, the organisers insist. It is only the candles, the whispering and the lookout on the stairs that are new.",
+        "spin": 0.1,
+        "lean": {
+          "econ": 0,
+          "soc": -0.3
+        },
+        "gov": -0.1
+      }
+    ],
+    "when": {
+      "flags": [
+        "censor"
+      ]
+    }
+  },
+  {
+    "id": "cul-20",
+    "topic": "culture",
+    "importance": 5,
+    "facts": "The National Directorate ordered the ABS to replace its evening programmes with a two-hour 'Hour of the Nation' of military music, statements and films. General Stane said it would 'remind Ardescans what unites them'. Three ABS presenters resigned.",
+    "actors": [
+      "institution:the National Directorate",
+      "person:General Aurel Stane",
+      "institution:the Ardescan Broadcasting Service"
+    ],
+    "groups": [
+      "students",
+      "pensioners",
+      "officials",
+      "carers"
+    ],
+    "slants": [
+      {
+        "id": "straight",
+        "label": "Straight",
+        "headline": "Directorate orders nightly patriotic hours on the ABS",
+        "lede": "The National Directorate has ordered the ABS to fill its evenings with a two-hour 'Hour of the Nation' of military music and statements. Three presenters resigned.",
+        "spin": 0.05,
+        "lean": {
+          "econ": 0,
+          "soc": 0
+        },
+        "gov": 0
+      },
+      {
+        "id": "regime",
+        "label": "For the Directorate",
+        "headline": "Stane gives the nation's screens a common purpose",
+        "lede": "General Stane said the 'Hour of the Nation' would remind Ardescans of everything that unites them after years of division.",
+        "spin": 0.5,
+        "lean": {
+          "econ": 0.2,
+          "soc": 0.8
+        },
+        "gov": 0.9
+      },
+      {
+        "id": "quiet-dissent",
+        "label": "Wry",
+        "headline": "Two hours of brass bands each evening",
+        "lede": "ABS viewers will now spend their evenings with military marches. Three of the broadcaster's best-known faces chose to spend theirs elsewhere.",
+        "spin": 0.15,
+        "lean": {
+          "econ": 0,
+          "soc": -0.4
+        },
+        "gov": -0.5
+      },
+      {
+        "id": "liberty",
+        "label": "For civil liberties",
+        "headline": "Free broadcasting ends at seven every evening",
+        "lede": "The ABS has been turned into a mouthpiece by order of the generals, and the presenters who said no are gone.",
+        "spin": 0.25,
+        "lean": {
+          "econ": -0.2,
+          "soc": -0.8
+        },
+        "gov": -0.9
+      },
+      {
+        "id": "order",
+        "label": "Law and order",
+        "headline": "Calm returns to the airwaves after the chaos",
+        "lede": "No more shouting panels and scandal-hunting: the ABS will offer steady, patriotic fare to a country that needs to heal.",
+        "spin": 0.6,
+        "lean": {
+          "econ": 0.1,
+          "soc": 0.7
+        },
+        "gov": 0.7
+      }
+    ],
+    "when": {
+      "flags": [
+        "junta"
+      ]
+    }
+  },
+  {
+    "id": "cul-21",
+    "topic": "culture",
+    "importance": 3,
+    "facts": "After the sale of {paper} to {owner}, the Assembly's media committee will hold hearings on newspaper ownership. Five companies or families now control papers selling 80% of daily copies, up from 60% ten years ago.",
+    "actors": [
+      "institution:the Assembly",
+      "group:officials",
+      "group:brokers"
+    ],
+    "groups": [
+      "officials",
+      "brokers",
+      "students"
+    ],
+    "slants": [
+      {
+        "id": "straight",
+        "label": "Straight",
+        "headline": "Assembly to examine who owns the papers",
+        "lede": "The Assembly's media committee will hold hearings on newspaper ownership after the sale of {paper}. Five owners now control 80% of daily sales.",
+        "spin": 0.05,
+        "lean": {
+          "econ": 0,
+          "soc": 0
+        },
+        "gov": 0
+      },
+      {
+        "id": "plural",
+        "label": "For pluralism",
+        "headline": "Five owners now control what Ardesca reads",
+        "lede": "Four papers in five sold each morning belong to five owners. The Assembly is right to ask whether that leaves room for dissent.",
+        "spin": 0.2,
+        "lean": {
+          "econ": -0.5,
+          "soc": -0.3
+        },
+        "gov": 0
+      },
+      {
+        "id": "market",
+        "label": "For the market",
+        "headline": "Deputies meddle in a free market for news",
+        "lede": "Readers choose papers, not committees. If Ardescans buy five owners' titles, that is a verdict the Assembly should respect.",
+        "spin": 0.25,
+        "lean": {
+          "econ": 0.7,
+          "soc": -0.1
+        },
+        "gov": 0
+      },
+      {
+        "id": "loyal",
+        "label": "For the owner",
+        "headline": "Assembly witch-hunt targets {paper}'s new era",
+        "lede": "Deputies who never liked this paper have seized on its change of ownership to drag its new backer before a committee.",
+        "spin": 0.65,
+        "lean": {
+          "econ": 0.3,
+          "soc": 0.3
+        },
+        "gov": -0.2
+      }
+    ],
+    "when": {
+      "flags": [
+        "sold"
+      ]
+    }
+  },
+  {
+    "id": "cul-22",
+    "topic": "culture",
+    "importance": 4,
+    "facts": "The government plans to sell ABS 2, the broadcaster's second channel, to private bidders by the end of the year, expecting about 600 million crowns. ABS 2 carries most of the service's arts, children's and regional programmes; the main channel stays public.",
+    "actors": [
+      "government",
+      "institution:the Ardescan Broadcasting Service",
+      "group:brokers"
+    ],
+    "groups": [
+      "brokers",
+      "carers",
+      "students",
+      "pensioners",
+      "officials"
+    ],
+    "slants": [
+      {
+        "id": "straight",
+        "label": "Straight",
+        "headline": "Government to sell ABS 2 for an expected 600m",
+        "lede": "The government will sell ABS 2 to private bidders this year, hoping for 600 million crowns. The channel carries most arts, children's and regional programmes.",
+        "spin": 0.05,
+        "lean": {
+          "econ": 0,
+          "soc": 0
+        },
+        "gov": 0
+      },
+      {
+        "id": "pro-gov",
+        "label": "For the government",
+        "headline": "{pm} frees broadcasting from the state budget",
+        "lede": "Prime Minister {pm} said a private ABS 2 would compete for viewers, invest more and bring 600 million crowns back to taxpayers.",
+        "spin": 0.2,
+        "lean": {
+          "econ": 0.6,
+          "soc": 0
+        },
+        "gov": 0.8
+      },
+      {
+        "id": "public",
+        "label": "For public service",
+        "headline": "Children's and arts shows put up for sale",
+        "lede": "The channel that carries Ardesca's children's programmes, its concerts and its regional news is to go to the highest bidder.",
+        "spin": 0.2,
+        "lean": {
+          "econ": -0.6,
+          "soc": -0.1
+        },
+        "gov": -0.6
+      },
+      {
+        "id": "brokers",
+        "label": "For investors",
+        "headline": "A 600-million-crown prize for bold bidders",
+        "lede": "ABS 2 is the biggest media sale in a generation, and Port Selden's investment houses are already circling.",
+        "spin": 0.25,
+        "lean": {
+          "econ": 0.7,
+          "soc": -0.1
+        },
+        "gov": 0.4
+      },
+      {
+        "id": "fire-sale",
+        "label": "Sensational",
+        "headline": "Ministers sell off the nation for adverts",
+        "lede": "Ardescan television is being flogged to the cheapest bidder, and soon only shopping channels will be left.",
+        "spin": 0.7,
+        "lean": {
+          "econ": -0.5,
+          "soc": 0.2
+        },
+        "gov": -0.8
+      }
+    ],
+    "when": {
+      "govEcon": [
+        0.25,
+        1
+      ]
+    }
+  }
+]

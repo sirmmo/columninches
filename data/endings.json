@@ -1,0 +1,48 @@
+{
+  "title": [
+    { "when": { "cause": ["end"] }, "text": "Thirty editions" },
+    { "when": { "cause": ["end"], "credMin": 0.7 }, "text": "The paper of record" },
+    { "when": { "cause": ["end"], "credMax": 0.3 }, "text": "Thirty editions, and not a word believed" },
+    { "when": { "cause": ["end"], "govKind": "junta" }, "text": "The last free month" },
+    { "when": { "cause": ["fired"] }, "text": "Clearing out the desk" },
+    { "when": { "cause": ["closed"] }, "text": "Silenced" },
+    { "when": { "cause": ["closed"], "govKind": "junta" }, "text": "The presses fall quiet" },
+    { "when": { "cause": ["broke"] }, "text": "Out of crowns" }
+  ],
+  "country": [
+    { "text": "A month on, Ardesca is governed by {gov}. Along the way it was governed by {governments}." },
+    { "when": { "shift": ["none"] }, "text": "Ardesca ended the month much where it began. Governments came and went ({governments}), but the country's mind barely moved: a stubborn, sensible, unmovable people." },
+    { "when": { "shift": ["state"] }, "text": "Over the month Ardesca turned toward the state. People who had trusted the market began to ask what the government would do for them. The country is now governed by {gov}." },
+    { "when": { "shift": ["market"] }, "text": "Over the month Ardesca warmed to the market. Talk in the cafés turned to enterprise, taxes and the price of things, and the country is now governed by {gov}." },
+    { "when": { "shift": ["liberty"] }, "text": "Over the month Ardesca loosened its collar. Students, shopkeepers and even some pensioners began to ask why so many things were forbidden. The country is now governed by {gov}." },
+    { "when": { "shift": ["order"] }, "text": "Over the month Ardesca grew anxious and stern. People wanted locks on doors and police on corners, and the country is now governed by {gov}." },
+    { "when": { "govKind": "junta" }, "text": "The month ended under the National Directorate. The general promises elections \"when the country is calm\"; nobody has been told who decides when that is. Before him came {governments}." },
+    { "when": { "govKind": "junta", "shift": ["order"] }, "text": "The country asked for order, and got more of it than it asked for. The National Directorate governs from the Assembly, where the deputies' seats are covered in dust sheets. Before it came {governments}." },
+    { "when": { "govKind": "coalition" }, "text": "Ardesca is governed by {gov}, two parties who agree on little and need each other for everything. Before them came {governments}." },
+    { "when": { "govParty": "commonweal", "govKind": "single" }, "text": "The Commonweal Party governs alone: more public services, fewer rules, higher taxes. Half the country is delighted and the other half has started reading the small print. The month saw {governments}." },
+    { "when": { "govParty": "hearth", "govKind": "single" }, "text": "The Hearth Party governs alone, promising a strong state that looks after its own and keeps a firm eye on everyone else. The month saw {governments}." },
+    { "when": { "govParty": "exchange", "govKind": "single" }, "text": "Free Exchange governs alone: lighter taxes, looser rules, and a great deal of optimism on the Selden exchange. The month saw {governments}." },
+    { "when": { "govParty": "steadfast", "govKind": "single" }, "text": "The Steadfast Party governs alone: low taxes, strong police and a speech about tradition on every occasion. The month saw {governments}." }
+  ],
+  "paper": [
+    { "text": "{paper} sells {circulation} copies a morning. Its owner, {owner}, has opinions about that." },
+    { "when": { "cause": ["end"], "credMin": 0.7 }, "text": "{paper} ends the month trusted. When it says a thing happened, Ardescans believe it happened, and that trust is a kind of power nobody in government can buy. It sells {circulation} copies a morning." },
+    { "when": { "cause": ["end"], "credMin": 0.4, "credMax": 0.7 }, "text": "{paper} ends the month believed, mostly. Readers have learned to read between its lines, which is what readers always do. It sells {circulation} copies a morning." },
+    { "when": { "cause": ["end"], "credMax": 0.4 }, "text": "{paper} ends the month as a megaphone: loud, widely bought, and no longer believed. Its headlines change nobody's mind, because nobody's mind is listening. It sells {circulation} copies a morning." },
+    { "when": { "cause": ["fired"] }, "text": "{paper} goes on without you. The new editor's first front page is very close to what {owner} wanted. Readers notice; some leave." },
+    { "when": { "cause": ["closed"] }, "text": "{paper} is closed by order of the government. Its presses are sealed and its readers buy the papers that are left, which say what they are allowed to say." },
+    { "when": { "cause": ["closed"], "credMin": 0.6 }, "text": "{paper} is closed by order of the government, and its readers miss it. Copies of the last edition are passed hand to hand in Kessick and Lisle until they fall apart." },
+    { "when": { "cause": ["broke"] }, "text": "{paper} hires a new editor, who was cheaper. The front page carries on, as front pages do." }
+  ],
+  "you": [
+    { "text": "As for you: {savings} crowns in the bank, and a conscience somewhere in the middle." },
+    { "when": { "conMin": 70 }, "text": "As for you, you sleep at night. Whatever else you printed, you printed what happened when it mattered." },
+    { "when": { "conMax": 35 }, "text": "As for you, you have a drawer of front pages you would rather not reread, and a habit of looking away from newsagents' windows." },
+    { "when": { "conMin": 35, "conMax": 70 }, "text": "As for you, you made the bargains every editor makes. Some you would make again." },
+    { "when": { "cause": ["fired"], "conMin": 60 }, "text": "As for you, you were sacked for printing what you believed. It is a good line for a memoir, and you have time to write one now." },
+    { "when": { "cause": ["fired"], "conMax": 40 }, "text": "As for you, you bent and bent and were sacked anyway. The owner never thanked you for the bending." },
+    { "when": { "cause": ["closed"], "conMin": 60 }, "text": "As for you, the ministry has your name on a list, and you are rather proud of it." },
+    { "when": { "cause": ["broke"] }, "text": "As for you, you sort letters in Fennick now. Some of them are from readers to {paper}. You do not open them." },
+    { "when": { "savingsMin": 300 }, "text": "As for you, {savings} crowns in the bank and a comfortable chair. The owners were generous to an editor who gave them what they wanted." }
+  ]
+}

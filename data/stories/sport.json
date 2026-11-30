@@ -1,0 +1,1521 @@
+[
+  {
+    "id": "spo-01",
+    "topic": "sport",
+    "importance": 2,
+    "facts": "Selden Harbour FC beat Kessick Athletic 3-1 in the league derby before 31,000 fans at the Quayside Ground. Police made 14 arrests after fans clashed outside the stadium; two officers were hurt.",
+    "actors": [
+      "company:Selden Harbour FC",
+      "company:Kessick Athletic",
+      "institution:the Selden Constabulary"
+    ],
+    "groups": [
+      "dockworkers",
+      "brokers",
+      "shopkeepers"
+    ],
+    "slants": [
+      {
+        "id": "straight",
+        "label": "Straight",
+        "headline": "Harbour beat Kessick 3-1 as police make 14 arrests",
+        "lede": "Selden Harbour FC beat Kessick Athletic 3-1 before 31,000 at the Quayside Ground. Police made 14 arrests after clashes outside; two officers were hurt.",
+        "spin": 0.05,
+        "lean": {
+          "econ": 0,
+          "soc": 0
+        },
+        "gov": 0
+      },
+      {
+        "id": "fans",
+        "label": "For the fans",
+        "headline": "Harbour's derby day belongs to the faithful",
+        "lede": "Thirty-one thousand fans sang Harbour to a famous win. A handful of idiots outside should not define a great afternoon.",
+        "spin": 0.2,
+        "lean": {
+          "econ": -0.2,
+          "soc": -0.3
+        },
+        "gov": 0
+      },
+      {
+        "id": "order",
+        "label": "Law and order",
+        "headline": "Derby thugs leave two officers hurt",
+        "lede": "Two police officers were injured as football hooligans brawled outside the Quayside Ground. It is time for banning orders with teeth.",
+        "spin": 0.3,
+        "lean": {
+          "econ": 0.2,
+          "soc": 0.7
+        },
+        "gov": 0.1
+      },
+      {
+        "id": "riot",
+        "label": "Sensational",
+        "headline": "Derby day riot shames Port Selden",
+        "lede": "Port Selden's streets turned into a battleground as rival mobs fought running battles with police after the derby.",
+        "spin": 0.7,
+        "lean": {
+          "econ": 0.1,
+          "soc": 0.6
+        },
+        "gov": -0.2
+      }
+    ]
+  },
+  {
+    "id": "spo-02",
+    "topic": "sport",
+    "importance": 3,
+    "facts": "Kessick Athletic asked Kessick council for 40 million crowns of public money to rebuild its 90-year-old Millgate stadium, warning that otherwise it may move to a new ground near Fennick. The club made a loss of 3 million crowns last season.",
+    "actors": [
+      "company:Kessick Athletic",
+      "institution:Kessick town council",
+      "person:Gerrit Holm, club chairman"
+    ],
+    "groups": [
+      "dockworkers",
+      "shopkeepers",
+      "brokers",
+      "carers"
+    ],
+    "slants": [
+      {
+        "id": "straight",
+        "label": "Straight",
+        "headline": "Kessick Athletic seeks 40m crowns for stadium rebuild",
+        "lede": "Kessick Athletic has asked the council for 40 million crowns to rebuild Millgate, saying it may otherwise move near Fennick. The club lost 3 million crowns last season.",
+        "spin": 0.05,
+        "lean": {
+          "econ": 0,
+          "soc": 0
+        },
+        "gov": 0
+      },
+      {
+        "id": "town",
+        "label": "For the town",
+        "headline": "Keep Athletic in Kessick, whatever it takes",
+        "lede": "Millgate is the heart of Kessick. Letting the club drift off to Fennick would rip it out; the council should back its own.",
+        "spin": 0.25,
+        "lean": {
+          "econ": -0.4,
+          "soc": 0.4
+        },
+        "gov": 0
+      },
+      {
+        "id": "market",
+        "label": "For the market",
+        "headline": "Loss-making club wants taxpayers to build its ground",
+        "lede": "A business that lost 3 million crowns last year wants the public to pay for its new home. If the ground is worth building, Athletic's owners can build it.",
+        "spin": 0.15,
+        "lean": {
+          "econ": 0.7,
+          "soc": 0
+        },
+        "gov": 0
+      },
+      {
+        "id": "workers",
+        "label": "For the workers",
+        "headline": "Clinics wait while millionaires demand a stadium",
+        "lede": "Kessick's hospital wards need repairs, but the town is being asked to hand 40 million crowns to football club owners.",
+        "spin": 0.5,
+        "lean": {
+          "econ": -0.6,
+          "soc": -0.1
+        },
+        "gov": -0.2
+      },
+      {
+        "id": "blackmail",
+        "label": "Scornful",
+        "headline": "Pay up or we leave, Athletic tells its own town",
+        "lede": "Kessick Athletic has a new tactic, borrowed from landlords and racketeers: give us 40 million crowns or the club goes.",
+        "spin": 0.35,
+        "lean": {
+          "econ": -0.3,
+          "soc": 0.2
+        },
+        "gov": 0
+      }
+    ]
+  },
+  {
+    "id": "spo-03",
+    "topic": "sport",
+    "importance": 4,
+    "facts": "Tomas Aubrell, twice winner of the Tour of the Marrows, tested positive for a banned stimulant after a race in Orlesk. He blames a contaminated supplement and has asked for his second sample to be tested; he faces a two-year ban.",
+    "actors": [
+      "person:Tomas Aubrell, cyclist",
+      "institution:the Ardescan Cycling Federation",
+      "foreign:Orlesk"
+    ],
+    "groups": [
+      "students",
+      "brokers",
+      "shopkeepers",
+      "farmers"
+    ],
+    "slants": [
+      {
+        "id": "straight",
+        "label": "Straight",
+        "headline": "Tour champion Aubrell fails drugs test",
+        "lede": "Twice Tour of the Marrows winner Tomas Aubrell tested positive for a banned stimulant in Orlesk. He blames a contaminated supplement and faces a two-year ban.",
+        "spin": 0.05,
+        "lean": {
+          "econ": 0,
+          "soc": 0
+        },
+        "gov": 0
+      },
+      {
+        "id": "fair",
+        "label": "Sympathetic",
+        "headline": "Aubrell deserves a fair hearing before judgement",
+        "lede": "A positive test is not a verdict. Tomas Aubrell says a supplement was tainted, and the second sample should be heard before his name is ruined.",
+        "spin": 0.2,
+        "lean": {
+          "econ": 0,
+          "soc": -0.5
+        },
+        "gov": 0
+      },
+      {
+        "id": "strict",
+        "label": "Law and order",
+        "headline": "No excuses: cheats must be banned for life",
+        "lede": "Every doper blames a pill. Ardescan cycling needs a life ban for anyone caught, starting with its biggest star.",
+        "spin": 0.3,
+        "lean": {
+          "econ": 0.1,
+          "soc": 0.7
+        },
+        "gov": 0
+      },
+      {
+        "id": "scandal",
+        "label": "Sensational",
+        "headline": "Drug cheat Aubrell exposed, and he is not alone",
+        "lede": "The golden boy of the Marrows is a cheat, and insiders say the whole peloton knew. How many more Tour titles are built on drugs?",
+        "spin": 0.75,
+        "lean": {
+          "econ": 0,
+          "soc": 0.4
+        },
+        "gov": 0
+      }
+    ]
+  },
+  {
+    "id": "spo-04",
+    "topic": "sport",
+    "importance": 2,
+    "facts": "The Tour of the Marrows lost its main sponsor, the Calder Bank, which ended a 4 million-crown deal after 11 years. The State Lottery offered to cover the gap for two years; the race's organisers have not decided.",
+    "actors": [
+      "institution:the Tour of the Marrows",
+      "company:the Calder Bank",
+      "institution:the State Lottery"
+    ],
+    "groups": [
+      "farmers",
+      "shopkeepers",
+      "brokers"
+    ],
+    "slants": [
+      {
+        "id": "straight",
+        "label": "Straight",
+        "headline": "Tour of the Marrows loses its bank sponsor",
+        "lede": "The Calder Bank has ended its 4-million-crown sponsorship of the Tour of the Marrows after 11 years. The State Lottery offers to fill the gap for two years.",
+        "spin": 0.05,
+        "lean": {
+          "econ": 0,
+          "soc": 0
+        },
+        "gov": 0
+      },
+      {
+        "id": "state",
+        "label": "For public support",
+        "headline": "Lottery ready to save the nation's great race",
+        "lede": "When a bank walked away, public lottery money stepped forward so that the Tour keeps climbing the Marrows each summer.",
+        "spin": 0.2,
+        "lean": {
+          "econ": -0.5,
+          "soc": 0.1
+        },
+        "gov": 0.2
+      },
+      {
+        "id": "market",
+        "label": "For the market",
+        "headline": "The Tour needs a sponsor, not a state crutch",
+        "lede": "A race with a million roadside fans should be able to find a backer that wants them. Lottery money would only delay the hard work.",
+        "spin": 0.25,
+        "lean": {
+          "econ": 0.6,
+          "soc": 0
+        },
+        "gov": 0
+      },
+      {
+        "id": "doom",
+        "label": "Sensational",
+        "headline": "Bank pulls plug, and the Tour could die",
+        "lede": "Ardesca's most famous race is on the brink after its paymaster walked out, and the hill villages that live off it fear the worst.",
+        "spin": 0.55,
+        "lean": {
+          "econ": 0,
+          "soc": 0.2
+        },
+        "gov": -0.1
+      }
+    ]
+  },
+  {
+    "id": "spo-05",
+    "topic": "sport",
+    "importance": 1,
+    "facts": "Lisle University's eight beat the Port Selden Rowing Club by two lengths in the annual river race, watched by 20,000 people. Only three of Ardesca's state schools have a rowing club, against 31 private ones.",
+    "actors": [
+      "institution:Lisle University",
+      "institution:the Port Selden Rowing Club"
+    ],
+    "groups": [
+      "students",
+      "brokers",
+      "carers"
+    ],
+    "slants": [
+      {
+        "id": "straight",
+        "label": "Straight",
+        "headline": "Lisle win the annual river race by two lengths",
+        "lede": "Lisle University beat the Port Selden Rowing Club by two lengths before 20,000 spectators. Three state schools and 31 private schools have rowing clubs.",
+        "spin": 0.05,
+        "lean": {
+          "econ": 0,
+          "soc": 0
+        },
+        "gov": 0
+      },
+      {
+        "id": "cheer",
+        "label": "Celebratory",
+        "headline": "Lisle row to glory on the river",
+        "lede": "A gritty Lisle crew pulled clear in the final stretch to win the river race in front of a delighted crowd.",
+        "spin": 0.1,
+        "lean": {
+          "econ": 0,
+          "soc": 0
+        },
+        "gov": 0
+      },
+      {
+        "id": "fair",
+        "label": "For the workers",
+        "headline": "River race is a regatta for the privileged",
+        "lede": "Thirty-one private schools row; three state schools do. The river race shows who still gets to play on Ardesca's water.",
+        "spin": 0.3,
+        "lean": {
+          "econ": -0.6,
+          "soc": -0.2
+        },
+        "gov": -0.1
+      },
+      {
+        "id": "class-war",
+        "label": "Scornful",
+        "headline": "Rich kids paddle while the nation pays",
+        "lede": "Ardesca's gilded youth spent the weekend splashing about on public waters as the state picked up the bill.",
+        "spin": 0.7,
+        "lean": {
+          "econ": -0.6,
+          "soc": 0
+        },
+        "gov": -0.2
+      }
+    ]
+  },
+  {
+    "id": "spo-06",
+    "topic": "sport",
+    "importance": 3,
+    "facts": "Ardesca's national football team lost 2-0 to Vostra in a qualifier in the Vostran capital. Vostran police held 46 Ardescan fans overnight after a scuffle in a square; all were released without charge.",
+    "actors": [
+      "foreign:Vostra",
+      "institution:the Ardescan Football Association",
+      "government"
+    ],
+    "groups": [
+      "dockworkers",
+      "brokers",
+      "shopkeepers",
+      "officials"
+    ],
+    "slants": [
+      {
+        "id": "straight",
+        "label": "Straight",
+        "headline": "Ardesca lose 2-0 in Vostra, 46 fans held overnight",
+        "lede": "Ardesca lost their qualifier 2-0 in Vostra. Vostran police held 46 Ardescan fans overnight after a scuffle; all were released without charge.",
+        "spin": 0.05,
+        "lean": {
+          "econ": 0,
+          "soc": 0
+        },
+        "gov": 0
+      },
+      {
+        "id": "patriotic",
+        "label": "Patriotic",
+        "headline": "Our fans treated like criminals in Vostra",
+        "lede": "Forty-six Ardescans spent a night in Vostran cells, then walked free without a single charge. The foreign ministry must demand answers.",
+        "spin": 0.3,
+        "lean": {
+          "econ": 0,
+          "soc": 0.6
+        },
+        "gov": -0.2
+      },
+      {
+        "id": "pro-gov",
+        "label": "For the government",
+        "headline": "{pm} calls Vostra after fans are freed",
+        "lede": "Prime Minister {pm} spoke to Vostra's leaders as the 46 detained fans were released, praising consular staff for working through the night.",
+        "spin": 0.2,
+        "lean": "gov",
+        "gov": 0.7
+      },
+      {
+        "id": "scornful",
+        "label": "Scornful",
+        "headline": "Outplayed on the pitch, outdrunk off it",
+        "lede": "Ardesca managed no goals in Vostra but plenty of trouble, as our travelling supporters disgraced themselves in a foreign square.",
+        "spin": 0.55,
+        "lean": {
+          "econ": 0,
+          "soc": 0.4
+        },
+        "gov": 0
+      }
+    ]
+  },
+  {
+    "id": "spo-07",
+    "topic": "sport",
+    "importance": 2,
+    "facts": "Harbour FC Women drew a record 6,400 fans for their league match against Saltreach Ladies. Most of the league's players work other jobs and are paid 300 crowns a match; men's league players earn on average 9,000 crowns a week.",
+    "actors": [
+      "company:Harbour FC Women",
+      "group:carers"
+    ],
+    "groups": [
+      "carers",
+      "students",
+      "dockworkers"
+    ],
+    "slants": [
+      {
+        "id": "straight",
+        "label": "Straight",
+        "headline": "Record 6,400 crowd for women's league match",
+        "lede": "Harbour FC Women drew a record 6,400 against Saltreach Ladies. Women's league players get 300 crowns a match; the men average 9,000 crowns a week.",
+        "spin": 0.05,
+        "lean": {
+          "econ": 0,
+          "soc": 0
+        },
+        "gov": 0
+      },
+      {
+        "id": "equal",
+        "label": "For equal pay",
+        "headline": "Record crowds, but players still paid in pocket money",
+        "lede": "The fans have turned up. Now clubs must pay the women who play as professionals rather than as part-timers who clock off at the factory.",
+        "spin": 0.2,
+        "lean": {
+          "econ": -0.5,
+          "soc": -0.4
+        },
+        "gov": 0
+      },
+      {
+        "id": "market",
+        "label": "For the market",
+        "headline": "Women must earn their pay at the gate",
+        "lede": "Wages follow ticket sales. One record crowd is a start; when the stands are full every week, the money will follow.",
+        "spin": 0.3,
+        "lean": {
+          "econ": 0.6,
+          "soc": 0.2
+        },
+        "gov": 0
+      },
+      {
+        "id": "dismissive",
+        "label": "Scornful",
+        "headline": "Six thousand turn up to see the novelty act",
+        "lede": "A curious crowd came along to the women's game, but few believe the novelty will fill the stands for long.",
+        "spin": 0.6,
+        "lean": {
+          "econ": 0.3,
+          "soc": 0.5
+        },
+        "gov": 0
+      }
+    ]
+  },
+  {
+    "id": "spo-08",
+    "topic": "sport",
+    "importance": 3,
+    "facts": "Fennick Rovers, a century-old club owned by its supporters' trust, was sold to Orlesk investment fund Tavor Capital for 55 million crowns after the trust ran out of money. 1,800 fans marched in protest; the fund promises a new training ground.",
+    "actors": [
+      "company:Fennick Rovers",
+      "company:Tavor Capital",
+      "foreign:Orlesk"
+    ],
+    "groups": [
+      "shopkeepers",
+      "brokers",
+      "dockworkers"
+    ],
+    "slants": [
+      {
+        "id": "straight",
+        "label": "Straight",
+        "headline": "Orlesk fund buys Fennick Rovers for 55m crowns",
+        "lede": "Tavor Capital of Orlesk has bought Fennick Rovers from its cash-strapped supporters' trust for 55 million crowns. 1,800 fans marched against the sale.",
+        "spin": 0.05,
+        "lean": {
+          "econ": 0,
+          "soc": 0
+        },
+        "gov": 0
+      },
+      {
+        "id": "business",
+        "label": "For business",
+        "headline": "Foreign money gives Rovers a future",
+        "lede": "Fennick Rovers were weeks from collapse. 55 million crowns and a new training ground are a lifeline, whatever the marchers say.",
+        "spin": 0.2,
+        "lean": {
+          "econ": 0.7,
+          "soc": 0
+        },
+        "gov": 0
+      },
+      {
+        "id": "community",
+        "label": "For the fans",
+        "headline": "A town loses the club it owned for a century",
+        "lede": "For a hundred years Fennick Rovers belonged to Fennick. As of yesterday it belongs to a fund in Orlesk.",
+        "spin": 0.2,
+        "lean": {
+          "econ": -0.5,
+          "soc": 0.3
+        },
+        "gov": 0
+      },
+      {
+        "id": "xenophobe",
+        "label": "Patriotic",
+        "headline": "Orlesk raiders grab another piece of Ardesca",
+        "lede": "First the ports, now the football clubs: foreign speculators are buying up the country, and Fennick is the latest prize.",
+        "spin": 0.7,
+        "lean": {
+          "econ": -0.2,
+          "soc": 0.6
+        },
+        "gov": -0.3
+      }
+    ]
+  },
+  {
+    "id": "spo-09",
+    "topic": "sport",
+    "importance": 2,
+    "facts": "Selden Harbour FC raised season ticket prices by 18%, to 940 crowns for an adult. A dockers' supporters' group has called a boycott of the first home match; the club says the rise pays for a new roof on the stand.",
+    "actors": [
+      "company:Selden Harbour FC",
+      "group:dockworkers"
+    ],
+    "groups": [
+      "dockworkers",
+      "brokers",
+      "shopkeepers"
+    ],
+    "slants": [
+      {
+        "id": "straight",
+        "label": "Straight",
+        "headline": "Harbour FC season tickets up 18%",
+        "lede": "Selden Harbour FC has raised adult season tickets 18% to 940 crowns, saying it will fund a new stand roof. Dockers' supporters call a boycott.",
+        "spin": 0.05,
+        "lean": {
+          "econ": 0,
+          "soc": 0
+        },
+        "gov": 0
+      },
+      {
+        "id": "workers",
+        "label": "For the workers",
+        "headline": "Dockers priced out of their own club",
+        "lede": "The men who built the Quayside Ground's terraces can no longer afford to stand on them. An 18% rise is a slap in the face.",
+        "spin": 0.25,
+        "lean": {
+          "econ": -0.7,
+          "soc": 0
+        },
+        "gov": 0
+      },
+      {
+        "id": "business",
+        "label": "For business",
+        "headline": "A roof over fans is worth paying for",
+        "lede": "Harbour fans have soaked in the rain for decades. A higher price for a dry seat is a fair trade, and still cheaper than many clubs.",
+        "spin": 0.25,
+        "lean": {
+          "econ": 0.6,
+          "soc": 0.1
+        },
+        "gov": 0
+      },
+      {
+        "id": "greed",
+        "label": "Sensational",
+        "headline": "Greedy Harbour bosses fleece loyal fans",
+        "lede": "Harbour's directors have found a fresh way to line their pockets: squeeze the faithful who never miss a match.",
+        "spin": 0.6,
+        "lean": {
+          "econ": -0.5,
+          "soc": 0.1
+        },
+        "gov": 0
+      }
+    ]
+  },
+  {
+    "id": "spo-10",
+    "topic": "sport",
+    "importance": 2,
+    "facts": "Councils sold 23 school playing fields for housing in the past five years, according to figures released to the Assembly. Most were in Port Selden and Fennick; the money raised, 210 million crowns, went into general council budgets.",
+    "actors": [
+      "institution:the Assembly",
+      "government",
+      "group:carers"
+    ],
+    "groups": [
+      "carers",
+      "shopkeepers",
+      "students",
+      "pensioners"
+    ],
+    "slants": [
+      {
+        "id": "straight",
+        "label": "Straight",
+        "headline": "23 school playing fields sold for housing in five years",
+        "lede": "Councils sold 23 school playing fields for housing in five years, raising 210 million crowns for general budgets, Assembly figures show.",
+        "spin": 0.05,
+        "lean": {
+          "econ": 0,
+          "soc": 0
+        },
+        "gov": 0
+      },
+      {
+        "id": "children",
+        "label": "Sympathetic",
+        "headline": "Children's playing fields vanish under new flats",
+        "lede": "Twenty-three fields where children once played football are now car parks and flats. Teachers say the loss shows on every sports day.",
+        "spin": 0.2,
+        "lean": {
+          "econ": -0.4,
+          "soc": 0.1
+        },
+        "gov": -0.3
+      },
+      {
+        "id": "homes",
+        "label": "For the market",
+        "headline": "Idle fields become homes for young families",
+        "lede": "Underused patches of grass have become hundreds of homes in towns desperate for housing, and councils banked 210 million crowns.",
+        "spin": 0.3,
+        "lean": {
+          "econ": 0.6,
+          "soc": 0
+        },
+        "gov": 0.2
+      },
+      {
+        "id": "anti-gov",
+        "label": "Against the government",
+        "headline": "{gov} sells off the nation's playgrounds",
+        "lede": "Not one field is safe from the bulldozers while {gov} looks the other way and councils cash in.",
+        "spin": 0.55,
+        "lean": {
+          "econ": -0.4,
+          "soc": 0.2
+        },
+        "gov": -0.8
+      }
+    ]
+  },
+  {
+    "id": "spo-11",
+    "topic": "sport",
+    "importance": 3,
+    "facts": "A bill before the Assembly would ban betting companies from sponsoring football shirts and stadiums. Eleven of the 16 league clubs carry a betting sponsor, worth about 30 million crowns a year in total; a charity says calls to its gambling helpline doubled in three years.",
+    "actors": [
+      "institution:the Assembly",
+      "company:Lucky Harbour Bets",
+      "institution:the Ardescan Football League"
+    ],
+    "groups": [
+      "dockworkers",
+      "brokers",
+      "carers",
+      "officials"
+    ],
+    "slants": [
+      {
+        "id": "straight",
+        "label": "Straight",
+        "headline": "Bill would ban betting sponsors from football shirts",
+        "lede": "An Assembly bill would ban betting sponsors from shirts and stadiums. Eleven of 16 league clubs have one, worth 30 million crowns a year in all.",
+        "spin": 0.05,
+        "lean": {
+          "econ": 0,
+          "soc": 0
+        },
+        "gov": 0
+      },
+      {
+        "id": "protect",
+        "label": "For regulation",
+        "headline": "Get the bookmakers off our children's shirts",
+        "lede": "Calls to gambling helplines have doubled in three years. Every replica shirt with a betting logo is an advert worn by a child.",
+        "spin": 0.2,
+        "lean": {
+          "econ": -0.4,
+          "soc": 0.5
+        },
+        "gov": 0
+      },
+      {
+        "id": "market",
+        "label": "For the market",
+        "headline": "Nanny bill would cost clubs 30 million crowns",
+        "lede": "Adults may bet if they wish. Banning lawful sponsors would rob clubs of 30 million crowns and change nothing at the bookmakers.",
+        "spin": 0.25,
+        "lean": {
+          "econ": 0.7,
+          "soc": -0.4
+        },
+        "gov": 0
+      },
+      {
+        "id": "scare",
+        "label": "Sensational",
+        "headline": "Betting plague is destroying a generation of fans",
+        "lede": "An epidemic of gambling is sweeping the terraces, ruining young lives as clubs pocket the bookmakers' blood money.",
+        "spin": 0.65,
+        "lean": {
+          "econ": -0.2,
+          "soc": 0.5
+        },
+        "gov": 0
+      }
+    ]
+  },
+  {
+    "id": "spo-12",
+    "topic": "sport",
+    "importance": 5,
+    "facts": "Port Selden formally bid to host the Coastal Games in 2034, a multi-sport event for 40 nations. The bid estimates a cost of 2 billion crowns, half from the state, and promises 18,000 jobs; a rival bid comes from Orlesk.",
+    "actors": [
+      "government",
+      "institution:the Port Selden Games Bid",
+      "foreign:Orlesk",
+      "group:brokers"
+    ],
+    "groups": [
+      "brokers",
+      "dockworkers",
+      "officials",
+      "shopkeepers",
+      "carers"
+    ],
+    "slants": [
+      {
+        "id": "straight",
+        "label": "Straight",
+        "headline": "Port Selden bids for 2-billion-crown Coastal Games",
+        "lede": "Port Selden has bid to host the 2034 Coastal Games, at an estimated cost of 2 billion crowns, half from the state, promising 18,000 jobs. Orlesk is also bidding.",
+        "spin": 0.05,
+        "lean": {
+          "econ": 0,
+          "soc": 0
+        },
+        "gov": 0
+      },
+      {
+        "id": "pro-gov",
+        "label": "For the government",
+        "headline": "{pm} puts Ardesca in the world's shop window",
+        "lede": "Prime Minister {pm} said the Games would bring 18,000 jobs and the eyes of forty nations to Port Selden.",
+        "spin": 0.25,
+        "lean": "gov",
+        "gov": 0.8
+      },
+      {
+        "id": "patriotic",
+        "label": "Patriotic",
+        "headline": "Beat Orlesk, bring the Games home",
+        "lede": "Our neighbours want the Games too. Ardesca has the harbour, the stadiums and the spirit to win, and it must.",
+        "spin": 0.3,
+        "lean": {
+          "econ": 0,
+          "soc": 0.6
+        },
+        "gov": 0.3
+      },
+      {
+        "id": "sceptic",
+        "label": "For taxpayers",
+        "headline": "A billion public crowns for a fortnight of sport",
+        "lede": "Every Games in living memory has cost more than promised. Taxpayers should ask who pays when the 2-billion-crown estimate doubles.",
+        "spin": 0.2,
+        "lean": {
+          "econ": 0.5,
+          "soc": -0.1
+        },
+        "gov": -0.4
+      },
+      {
+        "id": "workers",
+        "label": "For the workers",
+        "headline": "Games bid will price dockers out of their homes",
+        "lede": "Wherever the Games go, rents soar and old neighbourhoods are cleared. Port Selden's dockside families will pay the real price.",
+        "spin": 0.55,
+        "lean": {
+          "econ": -0.7,
+          "soc": 0
+        },
+        "gov": -0.5
+      }
+    ]
+  },
+  {
+    "id": "spo-13",
+    "topic": "sport",
+    "importance": 1,
+    "facts": "The Ironworks Boxing Club in Kessick, which trains 120 teenagers free of charge, will stay open after a local scrapyard owner, Wilma Dace, paid its 60,000-crown rent arrears. The council had withdrawn its youth grant in the spring.",
+    "actors": [
+      "institution:the Ironworks Boxing Club",
+      "person:Wilma Dace, scrapyard owner",
+      "institution:Kessick town council"
+    ],
+    "groups": [
+      "carers",
+      "dockworkers",
+      "shopkeepers"
+    ],
+    "slants": [
+      {
+        "id": "straight",
+        "label": "Straight",
+        "headline": "Scrapyard owner saves Kessick youth boxing club",
+        "lede": "Kessick's Ironworks Boxing Club, which trains 120 teenagers for free, stays open after Wilma Dace paid its 60,000-crown arrears. The council had cut its grant.",
+        "spin": 0.05,
+        "lean": {
+          "econ": 0,
+          "soc": 0
+        },
+        "gov": 0
+      },
+      {
+        "id": "warm",
+        "label": "Sympathetic",
+        "headline": "Wilma Dace steps into the ring for Kessick kids",
+        "lede": "A scrapyard owner who boxed there as a girl has kept 120 teenagers off the streets and in the gym.",
+        "spin": 0.1,
+        "lean": {
+          "econ": 0.1,
+          "soc": 0.2
+        },
+        "gov": 0
+      },
+      {
+        "id": "state",
+        "label": "For public support",
+        "headline": "Charity again fills a hole the council dug",
+        "lede": "One generous woman saved the Ironworks club. But youth work should not depend on luck and a scrapyard's profits.",
+        "spin": 0.25,
+        "lean": {
+          "econ": -0.6,
+          "soc": 0
+        },
+        "gov": -0.2
+      },
+      {
+        "id": "order",
+        "label": "Law and order",
+        "headline": "Boxing club keeps tearaways out of trouble",
+        "lede": "Discipline, early mornings and respect: the Ironworks club does more for order on Kessick's streets than any patrol, and it lives on.",
+        "spin": 0.5,
+        "lean": {
+          "econ": 0.2,
+          "soc": 0.7
+        },
+        "gov": 0
+      }
+    ]
+  },
+  {
+    "id": "spo-14",
+    "topic": "sport",
+    "importance": 3,
+    "facts": "Ardesca's women's football team won the Four Shores tournament in Orlesk, beating the hosts 2-1 in the final. It is the country's first international trophy in any football for 28 years.",
+    "actors": [
+      "institution:the Ardescan Football Association",
+      "foreign:Orlesk",
+      "person:Mirela Sato, team captain"
+    ],
+    "groups": [
+      "carers",
+      "students",
+      "dockworkers",
+      "shopkeepers"
+    ],
+    "slants": [
+      {
+        "id": "straight",
+        "label": "Straight",
+        "headline": "Ardesca's women win Four Shores tournament in Orlesk",
+        "lede": "Ardesca's women's team beat Orlesk 2-1 in the Four Shores final, the country's first international football trophy in 28 years.",
+        "spin": 0.05,
+        "lean": {
+          "econ": 0,
+          "soc": 0
+        },
+        "gov": 0
+      },
+      {
+        "id": "patriotic",
+        "label": "Patriotic",
+        "headline": "Champions! Sato lifts the cup in Orlesk",
+        "lede": "Mirela Sato and her team have done what no Ardescan side managed in 28 years, and they did it on our neighbours' own turf.",
+        "spin": 0.1,
+        "lean": {
+          "econ": 0,
+          "soc": 0.5
+        },
+        "gov": 0.2
+      },
+      {
+        "id": "equal",
+        "label": "For equal pay",
+        "headline": "Champions on part-time wages",
+        "lede": "The women who brought home Ardesca's first trophy in 28 years still earn a fraction of the men who did not. Will the FA pay them now?",
+        "spin": 0.25,
+        "lean": {
+          "econ": -0.5,
+          "soc": -0.4
+        },
+        "gov": 0
+      },
+      {
+        "id": "pro-gov",
+        "label": "For the government",
+        "headline": "{pm} to host the champions in Port Selden",
+        "lede": "Prime Minister {pm} congratulated the team and promised a homecoming reception, saying the win was proof of the country's new spirit.",
+        "spin": 0.5,
+        "lean": "gov",
+        "gov": 0.7
+      }
+    ]
+  },
+  {
+    "id": "spo-15",
+    "topic": "sport",
+    "importance": 2,
+    "facts": "League referees said they would refuse to officiate next month unless clubs act on abuse; 38 referees reported being threatened last season. The league proposes cameras at every ground and three-year stadium bans for offenders.",
+    "actors": [
+      "institution:the Referees' Association",
+      "institution:the Ardescan Football League"
+    ],
+    "groups": [
+      "dockworkers",
+      "officials",
+      "carers"
+    ],
+    "slants": [
+      {
+        "id": "straight",
+        "label": "Straight",
+        "headline": "Referees threaten to stop work over abuse",
+        "lede": "League referees will refuse to officiate next month unless abuse is tackled; 38 were threatened last season. The league proposes cameras and three-year bans.",
+        "spin": 0.05,
+        "lean": {
+          "econ": 0,
+          "soc": 0
+        },
+        "gov": 0
+      },
+      {
+        "id": "order",
+        "label": "Law and order",
+        "headline": "Cameras and bans to protect the men in black",
+        "lede": "No referee should fear for his family after a match. Cameras at every ground and three-year bans are the least the league can do.",
+        "spin": 0.2,
+        "lean": {
+          "econ": 0.1,
+          "soc": 0.7
+        },
+        "gov": 0
+      },
+      {
+        "id": "liberty",
+        "label": "For civil liberties",
+        "headline": "Every fan filmed to catch a few loudmouths",
+        "lede": "Thousands of law-abiding supporters will be filmed every week because a minority cannot hold their tongues.",
+        "spin": 0.3,
+        "lean": {
+          "econ": -0.1,
+          "soc": -0.6
+        },
+        "gov": 0
+      },
+      {
+        "id": "workers",
+        "label": "For the workers",
+        "headline": "Refs down whistles in fight for respect",
+        "lede": "Ardesca's referees are doing what any workforce under threat does: standing together and refusing to work unsafe.",
+        "spin": 0.25,
+        "lean": {
+          "econ": -0.6,
+          "soc": 0
+        },
+        "gov": 0
+      },
+      {
+        "id": "scornful",
+        "label": "Scornful",
+        "headline": "Pampered refs blow the whistle on themselves",
+        "lede": "Referees who cannot take a bit of terrace banter want the whole league to stop. Perhaps they could start by getting decisions right.",
+        "spin": 0.65,
+        "lean": {
+          "econ": 0.3,
+          "soc": 0.2
+        },
+        "gov": 0
+      }
+    ]
+  },
+  {
+    "id": "spo-16",
+    "topic": "sport",
+    "importance": 3,
+    "facts": "Of the 48,000 tickets for the Harbour Cup final, 21,000 went to sponsors, clubs' corporate guests and officials; 27,000 were sold to fans by ballot at 60-180 crowns. Supporters' groups say 90,000 applied.",
+    "actors": [
+      "institution:the Ardescan Football Association",
+      "group:dockworkers",
+      "group:brokers"
+    ],
+    "groups": [
+      "dockworkers",
+      "brokers",
+      "shopkeepers"
+    ],
+    "slants": [
+      {
+        "id": "straight",
+        "label": "Straight",
+        "headline": "Cup final: 21,000 of 48,000 tickets go to guests",
+        "lede": "Sponsors, corporate guests and officials hold 21,000 of the Harbour Cup final's 48,000 tickets. The other 27,000 went to fans by ballot; 90,000 applied.",
+        "spin": 0.05,
+        "lean": {
+          "econ": 0,
+          "soc": 0
+        },
+        "gov": 0
+      },
+      {
+        "id": "fans",
+        "label": "For the fans",
+        "headline": "Real fans locked out as suits fill the stands",
+        "lede": "Ninety thousand supporters wanted a ticket. Nearly half the seats went to people who will leave at half-time for the buffet.",
+        "spin": 0.25,
+        "lean": {
+          "econ": -0.6,
+          "soc": 0
+        },
+        "gov": 0
+      },
+      {
+        "id": "business",
+        "label": "For business",
+        "headline": "Sponsors pay for the Cup, so they get seats",
+        "lede": "Without the sponsors there would be no final worth watching. A share of seats for those who pay the bills is only fair.",
+        "spin": 0.25,
+        "lean": {
+          "econ": 0.6,
+          "soc": 0.1
+        },
+        "gov": 0
+      },
+      {
+        "id": "outrage",
+        "label": "Sensational",
+        "headline": "Cup final stolen from the people",
+        "lede": "The fat cats have taken the Harbour Cup. Ordinary fans have been shut out entirely while bosses and bureaucrats grab every seat.",
+        "spin": 0.75,
+        "lean": {
+          "econ": -0.4,
+          "soc": 0.2
+        },
+        "gov": -0.3
+      }
+    ],
+    "when": {
+      "flags": [
+        "cup"
+      ]
+    }
+  },
+  {
+    "id": "spo-17",
+    "topic": "sport",
+    "importance": 2,
+    "facts": "Port Selden will ban alcohol sales in the harbour district from 6am to midnight on Harbour Cup final day, and 2,000 police officers will be on duty. Bar owners say they will lose 2 million crowns in takings.",
+    "actors": [
+      "institution:the Selden Constabulary",
+      "institution:Port Selden city council",
+      "group:shopkeepers"
+    ],
+    "groups": [
+      "shopkeepers",
+      "dockworkers",
+      "pensioners"
+    ],
+    "slants": [
+      {
+        "id": "straight",
+        "label": "Straight",
+        "headline": "Alcohol ban and 2,000 police for Cup final day",
+        "lede": "Port Selden's harbour district will ban alcohol sales on Harbour Cup final day, with 2,000 officers on duty. Bar owners expect to lose 2 million crowns.",
+        "spin": 0.05,
+        "lean": {
+          "econ": 0,
+          "soc": 0
+        },
+        "gov": 0
+      },
+      {
+        "id": "order",
+        "label": "Law and order",
+        "headline": "A sober, safe final for families",
+        "lede": "With the bars closed and police on every corner, families can enjoy the Harbour Cup final without the drunken trouble of years past.",
+        "spin": 0.2,
+        "lean": {
+          "econ": 0.1,
+          "soc": 0.7
+        },
+        "gov": 0.2
+      },
+      {
+        "id": "traders",
+        "label": "For business",
+        "headline": "Bars lose 2m crowns on their busiest day",
+        "lede": "Publicans who wait all year for Cup final day will have to shut their taps and watch the crowds walk past.",
+        "spin": 0.2,
+        "lean": {
+          "econ": 0.6,
+          "soc": -0.2
+        },
+        "gov": -0.2
+      },
+      {
+        "id": "liberty",
+        "label": "For civil liberties",
+        "headline": "Grown men treated like children on Cup day",
+        "lede": "A pint before the match is a tradition older than the Cup itself. Now the city treats every fan as a suspect.",
+        "spin": 0.55,
+        "lean": {
+          "econ": -0.1,
+          "soc": -0.7
+        },
+        "gov": -0.3
+      }
+    ],
+    "when": {
+      "flags": [
+        "cup"
+      ]
+    }
+  },
+  {
+    "id": "spo-18",
+    "topic": "sport",
+    "importance": 4,
+    "facts": "Saltreach Town, a part-time club of fishermen and net-makers from the fourth division, reached the Harbour Cup final for the first time by beating Fennick Rovers on penalties. The town of 9,000 has chartered every bus and boat it can find.",
+    "actors": [
+      "company:Saltreach Town FC",
+      "company:Fennick Rovers",
+      "group:farmers"
+    ],
+    "groups": [
+      "farmers",
+      "dockworkers",
+      "shopkeepers",
+      "pensioners"
+    ],
+    "slants": [
+      {
+        "id": "straight",
+        "label": "Straight",
+        "headline": "Part-timers Saltreach Town reach Harbour Cup final",
+        "lede": "Fourth-division Saltreach Town beat Fennick Rovers on penalties to reach their first Harbour Cup final. The town of 9,000 is chartering every bus and boat.",
+        "spin": 0.05,
+        "lean": {
+          "econ": 0,
+          "soc": 0
+        },
+        "gov": 0
+      },
+      {
+        "id": "fairytale",
+        "label": "Sympathetic",
+        "headline": "Fishermen of Saltreach net a place in the final",
+        "lede": "They mend nets by day and train by floodlight. Now the men of Saltreach Town are going to Port Selden for the biggest day of their lives.",
+        "spin": 0.1,
+        "lean": {
+          "econ": 0,
+          "soc": 0.2
+        },
+        "gov": 0
+      },
+      {
+        "id": "neglect",
+        "label": "For the coast",
+        "headline": "A forgotten town finally gets its day",
+        "lede": "Saltreach lost its cannery and its rail link, and Port Selden stopped listening years ago. This Cup run is a reminder that the coast is still here.",
+        "spin": 0.25,
+        "lean": {
+          "econ": -0.4,
+          "soc": 0.3
+        },
+        "gov": -0.3
+      },
+      {
+        "id": "pro-gov",
+        "label": "For the government",
+        "headline": "{pm} promises to cheer on Saltreach at the final",
+        "lede": "Prime Minister {pm} will be in the stands, cheering on a team that shows the spirit of the whole country.",
+        "spin": 0.5,
+        "lean": "gov",
+        "gov": 0.7
+      }
+    ],
+    "when": {
+      "flags": [
+        "cup"
+      ]
+    }
+  },
+  {
+    "id": "spo-19",
+    "topic": "sport",
+    "importance": 3,
+    "facts": "The National Directorate ordered that every league match begin with the anthem and a salute to the flag. Kessick Athletic captain Joran Tesfay stood with his hands behind his back on Saturday; the league has suspended him for four matches.",
+    "actors": [
+      "institution:the National Directorate",
+      "company:Kessick Athletic",
+      "person:Joran Tesfay, team captain"
+    ],
+    "groups": [
+      "dockworkers",
+      "students",
+      "officials"
+    ],
+    "slants": [
+      {
+        "id": "straight",
+        "label": "Straight",
+        "headline": "Kessick captain suspended for refusing salute",
+        "lede": "Under a Directorate order every league match opens with the anthem and a salute. Kessick Athletic captain Joran Tesfay did not salute; he is suspended for four matches.",
+        "spin": 0.05,
+        "lean": {
+          "econ": 0,
+          "soc": 0
+        },
+        "gov": 0
+      },
+      {
+        "id": "regime",
+        "label": "For the Directorate",
+        "headline": "Captain who disrespected the flag is punished",
+        "lede": "Every other player stood to salute the nation. The one who would not has rightly been shown that the flag is not optional.",
+        "spin": 0.5,
+        "lean": {
+          "econ": 0.2,
+          "soc": 0.8
+        },
+        "gov": 0.9
+      },
+      {
+        "id": "liberty",
+        "label": "For civil liberties",
+        "headline": "Four matches for keeping his hands still",
+        "lede": "Joran Tesfay stood quietly for the anthem. His crime was not raising his arm, and the generals have taken his shirt for it.",
+        "spin": 0.2,
+        "lean": {
+          "econ": -0.2,
+          "soc": -0.7
+        },
+        "gov": -0.7
+      },
+      {
+        "id": "sport",
+        "label": "Wry",
+        "headline": "The league that cannot keep politics off the pitch",
+        "lede": "Kessick fans say they come for football. They now get anthems, salutes and suspensions before kick-off.",
+        "spin": 0.15,
+        "lean": {
+          "econ": 0,
+          "soc": -0.3
+        },
+        "gov": -0.3
+      }
+    ],
+    "when": {
+      "flags": [
+        "junta"
+      ]
+    }
+  },
+  {
+    "id": "spo-20",
+    "topic": "sport",
+    "importance": 2,
+    "facts": "{opp} pledged that, if elected, it would pass a law giving supporters' trusts first refusal when a football club is sold, and a seat on every league club's board. Three clubs' owners called the plan unworkable.",
+    "actors": [
+      "institution:the Ardescan Football League",
+      "group:dockworkers"
+    ],
+    "groups": [
+      "dockworkers",
+      "brokers",
+      "shopkeepers"
+    ],
+    "slants": [
+      {
+        "id": "straight",
+        "label": "Straight",
+        "headline": "{opp} promises fans first refusal on club sales",
+        "lede": "{opp} would give supporters' trusts first refusal on club sales and a board seat at every league club. Three owners called the plan unworkable.",
+        "spin": 0.05,
+        "lean": {
+          "econ": 0,
+          "soc": 0
+        },
+        "gov": 0
+      },
+      {
+        "id": "fans",
+        "label": "For the fans",
+        "headline": "Give clubs back to the people who love them",
+        "lede": "Fans pay the wages and fill the stands. {opp}'s plan would finally give them a say before their club is sold out from under them.",
+        "spin": 0.2,
+        "lean": {
+          "econ": -0.6,
+          "soc": -0.1
+        },
+        "gov": 0
+      },
+      {
+        "id": "market",
+        "label": "For the market",
+        "headline": "Election gimmick would scare off club investors",
+        "lede": "Who will put money into a club whose sale can be blocked by a supporters' trust? {opp}'s promise would leave clubs poorer.",
+        "spin": 0.25,
+        "lean": {
+          "econ": 0.7,
+          "soc": 0
+        },
+        "gov": 0
+      },
+      {
+        "id": "cynic",
+        "label": "Scornful",
+        "headline": "{opp} goes chasing votes on the terraces",
+        "lede": "With polling day close, {opp} has discovered a lifelong love of football, and a promise no owner thinks it can keep.",
+        "spin": 0.5,
+        "lean": {
+          "econ": 0.2,
+          "soc": 0.2
+        },
+        "gov": 0.3
+      }
+    ],
+    "when": {
+      "flags": [
+        "election"
+      ]
+    }
+  },
+  {
+    "id": "spo-21",
+    "topic": "sport",
+    "importance": 3,
+    "facts": "The government will sell the National Stadium in Port Selden to a private operator on a 50-year lease, expecting 380 million crowns. The operator would keep naming rights; national team matches would stay at the ground, with rent paid by the football association.",
+    "actors": [
+      "government",
+      "institution:the National Stadium",
+      "company:Corvane Leisure"
+    ],
+    "groups": [
+      "brokers",
+      "dockworkers",
+      "officials",
+      "shopkeepers"
+    ],
+    "slants": [
+      {
+        "id": "straight",
+        "label": "Straight",
+        "headline": "National Stadium to be leased for 50 years",
+        "lede": "The government will lease the National Stadium to a private operator for 50 years, expecting 380 million crowns. The operator gets naming rights; the national team stays as a tenant.",
+        "spin": 0.05,
+        "lean": {
+          "econ": 0,
+          "soc": 0
+        },
+        "gov": 0
+      },
+      {
+        "id": "pro-gov",
+        "label": "For the government",
+        "headline": "{pm} ends a drain on the public purse",
+        "lede": "Prime Minister {pm} said the stadium's upkeep had cost taxpayers millions a year, and a private operator would fill it more than twelve days a year.",
+        "spin": 0.2,
+        "lean": {
+          "econ": 0.6,
+          "soc": 0.1
+        },
+        "gov": 0.8
+      },
+      {
+        "id": "heritage",
+        "label": "Patriotic",
+        "headline": "National Stadium may wear a company name",
+        "lede": "Where Ardesca's heroes have played for seventy years, a corporate logo may soon hang over the gates.",
+        "spin": 0.25,
+        "lean": {
+          "econ": -0.3,
+          "soc": 0.5
+        },
+        "gov": -0.5
+      },
+      {
+        "id": "anti-gov",
+        "label": "Against the government",
+        "headline": "{gov} sells the people's stadium on the cheap",
+        "lede": "Built with public money, the National Stadium is being handed over for a fraction of its worth, and the national team must now pay rent to play at home.",
+        "spin": 0.5,
+        "lean": {
+          "econ": -0.6,
+          "soc": 0
+        },
+        "gov": -0.8
+      }
+    ],
+    "when": {
+      "govEcon": [
+        0.25,
+        1
+      ]
+    }
+  },
+  {
+    "id": "spo-22",
+    "topic": "sport",
+    "importance": 2,
+    "facts": "From next season, away fans will need a registered supporter card with photo to buy tickets, under a government order. Clubs must keep the data for two years; the police say it will help them ban violent fans.",
+    "actors": [
+      "government",
+      "institution:the Selden Constabulary",
+      "institution:the Ardescan Football League"
+    ],
+    "groups": [
+      "dockworkers",
+      "students",
+      "brokers"
+    ],
+    "slants": [
+      {
+        "id": "straight",
+        "label": "Straight",
+        "headline": "Away fans to need photo supporter cards",
+        "lede": "Under a government order, away fans will need a registered photo card to buy tickets from next season. Clubs keep the data for two years.",
+        "spin": 0.05,
+        "lean": {
+          "econ": 0,
+          "soc": 0
+        },
+        "gov": 0
+      },
+      {
+        "id": "pro-gov",
+        "label": "For the government",
+        "headline": "Supporter cards will keep troublemakers out",
+        "lede": "The police can now keep banned hooligans away from grounds, and the vast majority of decent fans have nothing to fear.",
+        "spin": 0.2,
+        "lean": {
+          "econ": 0.2,
+          "soc": 0.7
+        },
+        "gov": 0.8
+      },
+      {
+        "id": "liberty",
+        "label": "For civil liberties",
+        "headline": "Show your papers to watch a football match",
+        "lede": "Ordinary fans will have to register with the state just to follow their team away from home.",
+        "spin": 0.25,
+        "lean": {
+          "econ": -0.2,
+          "soc": -0.7
+        },
+        "gov": -0.6
+      },
+      {
+        "id": "sensational",
+        "label": "Sensational",
+        "headline": "Police will track every football fan in Ardesca",
+        "lede": "A new identity scheme will let the authorities follow every supporter in the country, wherever they go.",
+        "spin": 0.7,
+        "lean": {
+          "econ": -0.1,
+          "soc": -0.6
+        },
+        "gov": -0.7
+      }
+    ],
+    "when": {
+      "govSoc": [
+        0.3,
+        1
+      ]
+    }
+  }
+]

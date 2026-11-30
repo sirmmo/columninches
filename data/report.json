@@ -1,0 +1,98 @@
+{
+  "sales": {
+    "up": [
+      "The vans came back empty. \"{headline}\" sold out in {place} before seven.",
+      "Newsagents rang for a second delivery. Readers wanted \"{headline}\".",
+      "A good morning at the kiosks: the lead had people talking on the trams.",
+      "Sales are up. The circulation manager was seen smiling, which unsettled everyone."
+    ],
+    "flat": [
+      "Sales held steady. The kiosks sold what they always sell.",
+      "An ordinary morning: the paper sold, was read, and wrapped fish by noon.",
+      "Circulation barely moved. Readers read, shrugged, and went to work.",
+      "Nothing much changed at the kiosks. The weather got more attention than the front page."
+    ],
+    "down": [
+      "Bundles came back unopened from {place}. Readers went elsewhere this morning.",
+      "Sales fell. A newsagent in Fennick told our van driver the page was \"not worth the crowns\".",
+      "The returns pile is taller than the circulation manager. He is not pleased.",
+      "A poor morning at the kiosks: the rivals' front pages sold and ours did not."
+    ]
+  },
+  "nolead": [
+    "We went to print with an empty lead. Readers thought the printer had broken down.",
+    "No lead story. The masthead sat above a hole, and the city noticed."
+  ],
+  "dull": [
+    "Readers yawned. Too much of the same, and nothing that leapt off the page.",
+    "A grey page: the same topics as yesterday, in the same places. People notice.",
+    "The tram conductor's verdict on today's paper: \"Seen it.\""
+  ],
+  "missed": [
+    "Every rival led on \"{headline}\". We did not run it at all, and readers wondered why.",
+    "We left out the day's biggest story (\"{headline}\"). The rival papers did not."
+  ],
+  "cred": {
+    "rose": [
+      "Readers trust what they read in the paper a little more today.",
+      "Straight reporting pays slowly: the letters page is kinder this morning.",
+      "A professor at Lisle quoted our report in her lecture, as fact."
+    ],
+    "steady": [
+      "Trust in the paper holds, for now.",
+      "Nobody complained about the facts today. Nobody praised them either."
+    ],
+    "fell": [
+      "Readers noticed the gap between our headlines and what they saw with their own eyes.",
+      "The letters page is full of corrections we did not print. Trust is slipping.",
+      "A rival ran our lead next to the facts, side by side. It did not flatter us."
+    ],
+    "low": [
+      "People buy the paper to see what it will claim next, not to believe it.",
+      "In the cafés of Port Selden, \"I read it in the paper\" has become a joke."
+    ]
+  },
+  "owner": {
+    "pleased": [
+      "{owner} sent word: the paper is \"finally saying the right things\".",
+      "Upstairs is pleased. The owner's car was seen idling outside, its passenger reading our front page and nodding.",
+      "{owner} called to say they enjoyed this morning's paper. Twice."
+    ],
+    "content": [
+      "No word from {owner}. Silence from upstairs is a kind of approval.",
+      "{owner} read the paper over breakfast, and finished breakfast."
+    ],
+    "cool": [
+      "{owner}'s secretary asked, lightly, whether the lead was \"a choice\".",
+      "A frosty morning upstairs. {owner} did not say anything, which said plenty.",
+      "{owner} has asked to see tomorrow's page before it goes to bed. You said you would think about it."
+    ],
+    "angry": [
+      "{owner} threw this morning's paper across the boardroom. The board ducked.",
+      "A furious call from {owner}: \"Whose paper do you think this is?\"",
+      "{owner} wants to know why the paper they own is arguing against them."
+    ]
+  },
+  "ministry": {
+    "annoyed": [
+      "The ministry's press office has stopped returning our calls.",
+      "A minister mentioned {paper} in the Assembly, and not kindly.",
+      "Someone from the Ministry of Information bought every copy at the kiosk across the street. To read, presumably."
+    ],
+    "quiet": [
+      "The ministry is quiet. For a newspaper, that can be good news or bad.",
+      "No calls from the government today."
+    ]
+  },
+  "conscience": {
+    "uneasy": [
+      "You slept badly. The headlines kept rewriting themselves in the dark.",
+      "On the walk home you passed a man reading your lead aloud to his wife. She believed it. You knew better.",
+      "You caught your reflection in the press-room window and looked away first."
+    ],
+    "clear": [
+      "You slept well. The paper said what happened.",
+      "A good night's sleep: every word on the page was one you could stand behind."
+    ]
+  }
+}

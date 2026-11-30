@@ -1,0 +1,461 @@
+[
+  {
+    "id": "hea-01", "topic": "health", "importance": 4,
+    "facts": "The number of people waiting for planned hospital treatment reached 212,000, up 9% in a year, and the average wait for a hip replacement is now 19 months, the Health Board reports. Emergency departments saw patients within four hours 71% of the time.",
+    "actors": ["institution:the Health Board", "government", "group:pensioners"],
+    "groups": ["pensioners", "carers", "officials", "shopkeepers"],
+    "slants": [
+      { "id": "straight", "label": "Straight", "headline": "Hospital waiting list hits 212,000; hip waits 19 months",
+        "lede": "Some 212,000 people are now waiting for planned hospital treatment, 9% more than a year ago, and a new hip takes 19 months on average, the Health Board says.",
+        "spin": 0, "lean": { "econ": 0, "soc": 0 }, "gov": 0 },
+      { "id": "anti-gov", "label": "Against the government", "headline": "{gov} leaves 212,000 waiting in pain",
+        "lede": "The hospital queue grew by 9% in a year. Pensioners waiting 19 months for a hip will judge ministers by that number, not by their speeches.",
+        "spin": 0.25, "lean": { "econ": -0.3, "soc": 0.1 }, "gov": -0.8 },
+      { "id": "pro-gov", "label": "For the government", "headline": "Most emergency patients seen within four hours",
+        "lede": "Seven in ten emergency patients were seen within four hours, the Health Board says, as hospitals cope with record demand.",
+        "spin": 0.35, "lean": "gov", "gov": 0.7 },
+      { "id": "market", "label": "For the market", "headline": "Long waits make the case for private clinics",
+        "lede": "Nineteen months for a hip is the price of a system that will not let private surgeons help. Patients deserve the choice.",
+        "spin": 0.3, "lean": { "econ": 0.7, "soc": 0 }, "gov": -0.2 },
+      { "id": "workers", "label": "For the workers", "headline": "Underfunded wards stretched to breaking point",
+        "lede": "Hospitals starved of money for years are now close to collapse, and 212,000 patients are paying the price for every crown ministers held back.",
+        "spin": 0.5, "lean": { "econ": -0.6, "soc": -0.1 }, "gov": -0.4 }
+    ]
+  },
+  {
+    "id": "hea-02", "topic": "health", "importance": 2,
+    "facts": "A new health clinic opened in Saltreach with three doctors and a dental chair, the first on the fishing coast in 30 years. Until now patients travelled up to 60 kilometres to see a doctor.",
+    "actors": ["institution:the Health Board", "group:farmers"],
+    "groups": ["farmers", "pensioners", "carers"],
+    "slants": [
+      { "id": "straight", "label": "Straight", "headline": "Saltreach gets its first clinic in 30 years",
+        "lede": "A clinic with three doctors and a dental chair opened in Saltreach yesterday, the first on the fishing coast in 30 years. Patients had travelled up to 60 kilometres.",
+        "spin": 0, "lean": { "econ": 0, "soc": 0 }, "gov": 0 },
+      { "id": "pro-gov", "label": "For the government", "headline": "New Saltreach clinic brings care to the coast",
+        "lede": "Fishing families in Saltreach no longer face a 60-kilometre trip to see a doctor, thanks to the new clinic opened yesterday.",
+        "spin": 0.15, "lean": "gov", "gov": 0.6 },
+      { "id": "anti-gov", "label": "Against the government", "headline": "Thirty years late: Saltreach finally sees a doctor",
+        "lede": "For three decades the fishing coast was left to make do. Yesterday's opening is welcome, but it is a debt repaid, not a gift.",
+        "spin": 0.3, "lean": { "econ": -0.2, "soc": 0.2 }, "gov": -0.5 },
+      { "id": "scornful", "label": "Scornful", "headline": "Three doctors for a whole coast is no triumph",
+        "lede": "Ministers want applause for a clinic that will barely dent the queue along the fishing coast.",
+        "spin": 0.5, "lean": { "econ": -0.3, "soc": 0.1 }, "gov": -0.5 }
+    ]
+  },
+  {
+    "id": "hea-03", "topic": "health", "importance": 3,
+    "facts": "Pellam Pharmaceuticals raised the price of Cardivex, a heart drug taken by about 40,000 Ardescans, by 40% to 62 crowns a month. The company blamed higher costs at its Orlesk plant; the Health Board says the rise will cost the public purse 11 million crowns a year.",
+    "actors": ["company:Pellam Pharmaceuticals", "institution:the Health Board", "foreign:Orlesk"],
+    "groups": ["pensioners", "brokers", "carers", "officials"],
+    "slants": [
+      { "id": "straight", "label": "Straight", "headline": "Heart drug Cardivex rises 40% to 62 crowns",
+        "lede": "Pellam Pharmaceuticals has raised the price of Cardivex, taken by 40,000 Ardescans, by 40%, blaming costs at its Orlesk plant. The Health Board puts the extra bill at 11 million crowns a year.",
+        "spin": 0, "lean": { "econ": 0, "soc": 0 }, "gov": 0 },
+      { "id": "workers", "label": "For the workers", "headline": "Drug giant cashes in on 40,000 heart patients",
+        "lede": "Pellam has found a captive market: 40,000 people who cannot do without its pills. Taxpayers will now hand it another 11 million crowns a year.",
+        "spin": 0.3, "lean": { "econ": -0.7, "soc": 0 }, "gov": -0.1 },
+      { "id": "market", "label": "For business", "headline": "Costs, not greed, behind heart drug price rise",
+        "lede": "Making medicines in Orlesk has become far more expensive, and Pellam says it has simply passed that on rather than stop supplying Cardivex.",
+        "spin": 0.3, "lean": { "econ": 0.6, "soc": 0 }, "gov": 0 },
+      { "id": "sensational", "label": "Sensational", "headline": "Heart patients priced out of their pills",
+        "lede": "Thousands of Ardescans with weak hearts face a stark choice after the price of their medicine shot up by 40% overnight.",
+        "spin": 0.6, "lean": { "econ": -0.4, "soc": 0.1 }, "gov": -0.3 }
+    ]
+  },
+  {
+    "id": "hea-04", "topic": "health", "importance": 5,
+    "when": { "flags": ["fever"] },
+    "facts": "Port Selden General closed two wards to new admissions after 140 staff and patients caught the harbour fever in ten days. The Health Board says the fever is rarely serious for healthy adults but has asked visitors to stay away.",
+    "actors": ["institution:Port Selden General", "institution:the Health Board", "group:carers"],
+    "groups": ["pensioners", "carers", "dockworkers", "officials", "shopkeepers"],
+    "slants": [
+      { "id": "straight", "label": "Straight", "headline": "Fever closes two wards at Port Selden General",
+        "lede": "Port Selden General has closed two wards to new patients after 140 staff and patients caught the harbour fever in ten days. Visitors are asked to stay away.",
+        "spin": 0, "lean": { "econ": 0, "soc": 0 }, "gov": 0 },
+      { "id": "carers", "label": "For the nurses", "headline": "Nurses on the front line fall sick",
+        "lede": "Staff who kept working as the fever spread are now among its victims, and colleagues are covering double shifts at Port Selden General.",
+        "spin": 0.2, "lean": { "econ": -0.5, "soc": -0.1 }, "gov": -0.2 },
+      { "id": "pro-gov", "label": "For the government", "headline": "Health Board acts fast to contain fever",
+        "lede": "Quick action to close two wards and keep visitors away will stop the fever spreading, health officials say, adding that most healthy adults recover easily.",
+        "spin": 0.25, "lean": "gov", "gov": 0.7 },
+      { "id": "anti-gov", "label": "Against the government", "headline": "Hospital caught unprepared as fever spreads",
+        "lede": "It took ten days and 140 cases before Port Selden General shut its doors. Questions are being asked about why it was not ready.",
+        "spin": 0.35, "lean": { "econ": -0.2, "soc": 0.3 }, "gov": -0.6 },
+      { "id": "sensational", "label": "Sensational", "headline": "Fever grips the capital's biggest hospital",
+        "lede": "The harbour fever has broken into Port Selden General, and doctors are struggling to keep it from spreading through the city.",
+        "spin": 0.55, "lean": { "econ": 0, "soc": 0.3 }, "gov": -0.3 }
+    ]
+  },
+  {
+    "id": "hea-05", "topic": "health", "importance": 3,
+    "when": { "flags": ["fever"] },
+    "facts": "Kessick's 31 schools will close for a week after a third of pupils were off sick with the fever. The Health Board says closing schools slows its spread; parents' groups say working families have no childcare.",
+    "actors": ["institution:the Health Board", "group:carers"],
+    "groups": ["carers", "shopkeepers", "dockworkers"],
+    "slants": [
+      { "id": "straight", "label": "Straight", "headline": "Kessick schools close for a week as fever spreads",
+        "lede": "All 31 schools in Kessick will close for a week after a third of pupils fell ill. The Health Board says it will slow the fever; parents ask who will mind the children.",
+        "spin": 0, "lean": { "econ": 0, "soc": 0 }, "gov": 0 },
+      { "id": "pro-gov", "label": "For the government", "headline": "Closing schools will slow the fever, health chiefs say",
+        "lede": "A week's closure in Kessick will break the chain of infection, the Health Board says, protecting grandparents as well as pupils.",
+        "spin": 0.15, "lean": "gov", "gov": 0.6 },
+      { "id": "workers", "label": "For the workers", "headline": "Working parents left stranded by school closures",
+        "lede": "Mill families in Kessick have a week to find childcare that does not exist, or lose a week's pay.",
+        "spin": 0.25, "lean": { "econ": -0.6, "soc": 0 }, "gov": -0.4 },
+      { "id": "scornful", "label": "Scornful", "headline": "Fever panic shuts schools over a few sniffles",
+        "lede": "A bout of seasonal illness has been allowed to close every school in Kessick, as the Health Board once again reaches for the biggest hammer.",
+        "spin": 0.65, "lean": { "econ": 0.3, "soc": -0.4 }, "gov": -0.5 }
+    ]
+  },
+  {
+    "id": "hea-06", "topic": "health", "importance": 3,
+    "when": { "flags": ["fever"] },
+    "facts": "Pharmacies in Kessick and Fennick ran out of fever powders within two days, and the Health Board rationed them to one packet per customer. Manufacturers say fresh stock will arrive by the end of the week.",
+    "actors": ["institution:the Health Board", "group:shopkeepers"],
+    "groups": ["pensioners", "shopkeepers", "carers"],
+    "slants": [
+      { "id": "straight", "label": "Straight", "headline": "Fever powders rationed as pharmacies run dry",
+        "lede": "Pharmacies in Kessick and Fennick sold out of fever powders in two days, and the Health Board has limited sales to one packet a customer until new stock arrives this week.",
+        "spin": 0, "lean": { "econ": 0, "soc": 0 }, "gov": 0 },
+      { "id": "pro-gov", "label": "For the government", "headline": "Fair shares for all as fresh stock arrives",
+        "lede": "Rationing will make sure every family gets fever powders while new supplies arrive by the weekend, the Health Board says.",
+        "spin": 0.2, "lean": "gov", "gov": 0.6 },
+      { "id": "anti-gov", "label": "Against the government", "headline": "Empty shelves: {gov} caught short on fever powders",
+        "lede": "Two days into the outbreak, the shelves were bare. Nobody in government thought to order more fever powders before they were needed.",
+        "spin": 0.3, "lean": { "econ": -0.2, "soc": 0.2 }, "gov": -0.7 },
+      { "id": "sensational", "label": "Sensational", "headline": "Panic buying strips Kessick bare",
+        "lede": "Frightened shoppers have emptied pharmacies across Kessick and Fennick, leaving the sick with nothing as the fever spreads.",
+        "spin": 0.6, "lean": { "econ": 0, "soc": 0.3 }, "gov": -0.2 }
+    ]
+  },
+  {
+    "id": "hea-07", "topic": "health", "importance": 4,
+    "facts": "The Nurses' Guild opened a strike ballot after rejecting a 4% pay offer; it is seeking 12%. Nurses' pay has fallen 9% behind prices over three years, the Guild says, and 3,800 nursing posts are vacant.",
+    "actors": ["institution:the Nurses' Guild", "government", "group:carers"],
+    "groups": ["carers", "pensioners", "officials", "brokers"],
+    "slants": [
+      { "id": "straight", "label": "Straight", "headline": "Nurses ballot on strike after rejecting 4% offer",
+        "lede": "The Nurses' Guild is balloting members on a strike after turning down a 4% pay offer. It wants 12%, saying pay has fallen 9% behind prices in three years.",
+        "spin": 0, "lean": { "econ": 0, "soc": 0 }, "gov": 0 },
+      { "id": "workers", "label": "For the workers", "headline": "Nurses can't wait any longer for fair pay",
+        "lede": "Three years of shrinking pay and 3,800 empty posts have pushed Ardesca's nurses to the brink. A 4% offer will not keep them on the wards.",
+        "spin": 0.2, "lean": { "econ": -0.7, "soc": -0.1 }, "gov": -0.4 },
+      { "id": "pro-gov", "label": "For the government", "headline": "4% offer is fair and affordable, ministers insist",
+        "lede": "The government says its 4% offer is the most the health budget can bear, and urged nurses to think of their patients before voting.",
+        "spin": 0.3, "lean": "gov", "gov": 0.8 },
+      { "id": "market", "label": "For the taxpayer", "headline": "Nurses' 12% demand would break the health budget",
+        "lede": "Every crown spent meeting the Guild's 12% claim is a crown not spent on operations. Taxpayers cannot be asked to find it.",
+        "spin": 0.35, "lean": { "econ": 0.6, "soc": 0.1 }, "gov": 0.3 },
+      { "id": "sensational", "label": "Sensational", "headline": "Patients face chaos as nurses threaten walkout",
+        "lede": "Wards could be left empty within weeks as militant nurses prepare to down tools.",
+        "spin": 0.55, "lean": { "econ": 0.3, "soc": 0.5 }, "gov": 0 }
+    ]
+  },
+  {
+    "id": "hea-08", "topic": "health", "importance": 2,
+    "facts": "Eleven Ardescan hospitals have hired 260 nurses from the Merrow Isles this year to fill vacancies, offering relocation bonuses of 5,000 crowns. Health officials on the Merrow Isles say their own clinics are now short-staffed.",
+    "actors": ["institution:the Health Board", "foreign:the Merrow Isles", "group:carers"],
+    "groups": ["carers", "officials"],
+    "slants": [
+      { "id": "straight", "label": "Straight", "headline": "Hospitals hire 260 nurses from the Merrow Isles",
+        "lede": "Eleven hospitals have recruited 260 nurses from the Merrow Isles this year with bonuses of 5,000 crowns. Island health officials say their own clinics are now short.",
+        "spin": 0, "lean": { "econ": 0, "soc": 0 }, "gov": 0 },
+      { "id": "market", "label": "For the market", "headline": "Recruiting abroad keeps Ardesca's wards open",
+        "lede": "Without 260 nurses from the Merrow Isles, wards in eleven hospitals would be closing. Hiring where the talent is just makes sense.",
+        "spin": 0.2, "lean": { "econ": 0.5, "soc": -0.3 }, "gov": 0.2 },
+      { "id": "patriotic", "label": "Patriotic", "headline": "Train our own nurses instead of poaching theirs",
+        "lede": "Ardesca is emptying the clinics of a friendly neighbour because it never trained enough nurses of its own.",
+        "spin": 0.3, "lean": { "econ": -0.3, "soc": 0.5 }, "gov": -0.4 },
+      { "id": "workers", "label": "For the workers", "headline": "Bonuses for newcomers, nothing for our nurses",
+        "lede": "Ardescan nurses on frozen pay watch as newcomers collect 5,000-crown bonuses for doing the same job.",
+        "spin": 0.55, "lean": { "econ": -0.6, "soc": 0.3 }, "gov": -0.4 }
+    ]
+  },
+  {
+    "id": "hea-09", "topic": "health", "importance": 2,
+    "facts": "The Health Board launched 'Pinch Less', a 2-million-crown campaign urging Ardescans to cut salt, after finding adults eat nearly twice the recommended amount. Bakers will be asked to reduce salt in bread by a fifth over two years.",
+    "actors": ["institution:the Health Board", "group:shopkeepers"],
+    "groups": ["shopkeepers", "pensioners", "carers"],
+    "slants": [
+      { "id": "straight", "label": "Straight", "headline": "Health Board launches campaign to cut salt",
+        "lede": "Ardescans eat nearly twice the recommended salt, the Health Board says, launching a 2-million-crown campaign and asking bakers to cut salt in bread by a fifth.",
+        "spin": 0, "lean": { "econ": 0, "soc": 0 }, "gov": 0 },
+      { "id": "carers", "label": "For public health", "headline": "Small pinch, big gain for Ardesca's hearts",
+        "lede": "Cutting salt is one of the cheapest ways to prevent heart disease, and a campaign that costs less than a hospital ward could save thousands of lives.",
+        "spin": 0.2, "lean": { "econ": -0.4, "soc": 0.2 }, "gov": 0.3 },
+      { "id": "wry", "label": "Wry", "headline": "Two million crowns to hide the salt cellar",
+        "lede": "The Health Board has a new slogan, a new budget and a new enemy. Ardesca's bakers had better watch their loaves.",
+        "spin": 0.3, "lean": { "econ": 0.4, "soc": -0.2 }, "gov": -0.3 },
+      { "id": "market", "label": "For business", "headline": "Nanny board takes aim at the nation's bakers",
+        "lede": "Officials who have never kneaded a loaf now want to tell Ardesca's bakers how to make bread, and shoppers how to eat it.",
+        "spin": 0.5, "lean": { "econ": 0.6, "soc": -0.4 }, "gov": -0.3 }
+    ]
+  },
+  {
+    "id": "hea-10", "topic": "health", "importance": 4,
+    "when": { "govEcon": [0.3, 1] },
+    "facts": "The government signed a 12-year contract handing management of St Brannoc's Hospital in Kessick to Meridian Care, a private operator, which promises to cut waiting times by a third. Treatment remains free; the Nurses' Guild says 400 staff will move to new contracts.",
+    "actors": ["government", "company:Meridian Care", "institution:the Nurses' Guild"],
+    "groups": ["carers", "pensioners", "brokers", "officials"],
+    "slants": [
+      { "id": "straight", "label": "Straight", "headline": "Private firm to run St Brannoc's Hospital for 12 years",
+        "lede": "Meridian Care will manage St Brannoc's Hospital in Kessick for 12 years and promises to cut waits by a third. Treatment stays free; 400 staff move to new contracts.",
+        "spin": 0, "lean": { "econ": 0, "soc": 0 }, "gov": 0 },
+      { "id": "pro-gov", "label": "For the government", "headline": "Shorter waits as {pm} brings fresh hands to St Brannoc's",
+        "lede": "Prime Minister {pm} has brought in proven managers to run St Brannoc's, and Kessick patients will wait a third less for treatment that stays free.",
+        "spin": 0.25, "lean": { "econ": 0.6, "soc": 0.2 }, "gov": 0.8 },
+      { "id": "carers", "label": "For the nurses", "headline": "400 nurses face new contracts in hospital handover",
+        "lede": "Four hundred staff at St Brannoc's will be moved onto Meridian Care contracts, and the Nurses' Guild wants to know what that means for their pay.",
+        "spin": 0.15, "lean": { "econ": -0.5, "soc": -0.1 }, "gov": -0.4 },
+      { "id": "market", "label": "For the market", "headline": "Patients win as Meridian promises a third off waits",
+        "lede": "Fresh management and competition are what tired public hospitals need, and Kessick will be the first to feel the benefit.",
+        "spin": 0.3, "lean": { "econ": 0.7, "soc": 0 }, "gov": 0.5 },
+      { "id": "workers", "label": "For the workers", "headline": "Kessick hospital sold off to profit-makers",
+        "lede": "St Brannoc's has been handed to a company that answers to shareholders, not patients, and Kessick may never get it back.",
+        "spin": 0.5, "lean": { "econ": -0.7, "soc": 0 }, "gov": -0.7 }
+    ]
+  },
+  {
+    "id": "hea-11", "topic": "health", "importance": 3,
+    "facts": "A Health Board commission recommended free dental check-ups for all children under 16, at a cost of 35 million crowns a year. One child in four in Kessick has untreated tooth decay, it found.",
+    "actors": ["institution:the Health Board", "group:carers"],
+    "groups": ["carers", "shopkeepers", "brokers"],
+    "slants": [
+      { "id": "straight", "label": "Straight", "headline": "Commission urges free dental check-ups for children",
+        "lede": "Every child under 16 should get free dental check-ups, a Health Board commission says, at a cost of 35 million crowns a year. One Kessick child in four has untreated decay.",
+        "spin": 0, "lean": { "econ": 0, "soc": 0 }, "gov": 0 },
+      { "id": "workers", "label": "For families", "headline": "Every child deserves a healthy smile",
+        "lede": "A quarter of Kessick's children have decay nobody is treating. Free check-ups would end a scandal that shames a modern country.",
+        "spin": 0.15, "lean": { "econ": -0.6, "soc": 0 }, "gov": 0 },
+      { "id": "market", "label": "For the taxpayer", "headline": "Another 35 million crowns the treasury does not have",
+        "lede": "A worthy idea with a hefty bill. Taxpayers will want to know what gets cut to pay for it.",
+        "spin": 0.3, "lean": { "econ": 0.6, "soc": 0 }, "gov": 0 },
+      { "id": "sensational", "label": "Sensational", "headline": "Decay crisis grips Kessick's children",
+        "lede": "Children in Kessick are losing their teeth to a crisis that the health service has ignored for years.",
+        "spin": 0.5, "lean": { "econ": -0.3, "soc": 0.1 }, "gov": -0.4 }
+    ]
+  },
+  {
+    "id": "hea-12", "topic": "health", "importance": 3,
+    "facts": "Ambulances took an average of 47 minutes to reach emergencies in the Marrows last year, against a target of 20, while Port Selden's average was 11 minutes. The service has four crews for an area of 2,000 square kilometres.",
+    "actors": ["institution:the Ambulance Service", "group:farmers"],
+    "groups": ["farmers", "pensioners", "officials"],
+    "slants": [
+      { "id": "straight", "label": "Straight", "headline": "Marrows ambulances take 47 minutes, over twice the target",
+        "lede": "Ambulances took 47 minutes on average to reach emergencies in the Marrows last year, against a target of 20. In Port Selden the average was 11.",
+        "spin": 0, "lean": { "econ": 0, "soc": 0 }, "gov": 0 },
+      { "id": "rural", "label": "For the country", "headline": "Hill folk left waiting while the city gets fast help",
+        "lede": "Fall ill in Port Selden and help comes in 11 minutes. In the Marrows, with four crews for 2,000 square kilometres, you wait 47.",
+        "spin": 0.2, "lean": { "econ": -0.2, "soc": 0.5 }, "gov": -0.4 },
+      { "id": "anti-gov", "label": "Against the government", "headline": "Ambulance target missed by miles under {pm}",
+        "lede": "The government's own target is 20 minutes. In the Marrows it is not even close, and nobody seems to be counting the cost.",
+        "spin": 0.3, "lean": { "econ": -0.2, "soc": 0.2 }, "gov": -0.7 },
+      { "id": "market", "label": "For the market", "headline": "Let private crews cover the hills",
+        "lede": "A state service that cannot reach a farmhouse in under three quarters of an hour should let independent ambulance firms bid to do better.",
+        "spin": 0.5, "lean": { "econ": 0.7, "soc": 0 }, "gov": -0.3 }
+    ]
+  },
+  {
+    "id": "hea-13", "topic": "health", "importance": 2,
+    "facts": "The Health Board will stop paying for three-week spa cures at Oldwater, saving 6 million crowns a year, after a review found little evidence that the mineral baths help. About 9,000 pensioners took the cure last year.",
+    "actors": ["institution:the Health Board", "group:pensioners"],
+    "groups": ["pensioners", "shopkeepers"],
+    "slants": [
+      { "id": "straight", "label": "Straight", "headline": "Health Board ends free spa cures at Oldwater",
+        "lede": "The Health Board will stop funding three-week spa cures at Oldwater after a review found little evidence they work. The change saves 6 million crowns; 9,000 took the cure last year.",
+        "spin": 0, "lean": { "econ": 0, "soc": 0 }, "gov": 0 },
+      { "id": "market", "label": "For the taxpayer", "headline": "No more taxpayer bubble baths",
+        "lede": "Six million crowns a year on a cure that the evidence says does not work is a saving any household would make.",
+        "spin": 0.2, "lean": { "econ": 0.6, "soc": 0 }, "gov": 0.3 },
+      { "id": "pensioners", "label": "For pensioners", "headline": "Pensioners lose their healing waters",
+        "lede": "For 9,000 older Ardescans, three weeks in Oldwater's waters was the one thing that eased their aches. Now the Health Board has turned off the tap.",
+        "spin": 0.3, "lean": { "econ": -0.4, "soc": 0.4 }, "gov": -0.5 },
+      { "id": "sensational", "label": "Sensational", "headline": "Oldwater faces ruin as spa cures axed",
+        "lede": "Hotels and guest houses in Oldwater fear for their future after the Health Board pulled the plug on the town's lifeblood.",
+        "spin": 0.6, "lean": { "econ": -0.2, "soc": 0.2 }, "gov": -0.4 }
+    ]
+  },
+  {
+    "id": "hea-14", "topic": "health", "importance": 2,
+    "facts": "Students at Lisle University wait an average of nine weeks for a first counselling appointment, a student union survey of 2,300 students found. The university says it will hire four more counsellors.",
+    "actors": ["institution:Lisle University", "group:students"],
+    "groups": ["students", "carers"],
+    "slants": [
+      { "id": "straight", "label": "Straight", "headline": "Lisle students wait nine weeks for counselling",
+        "lede": "Students at Lisle wait nine weeks on average for a first counselling session, a union survey of 2,300 found. The university will hire four more counsellors.",
+        "spin": 0, "lean": { "econ": 0, "soc": 0 }, "gov": 0 },
+      { "id": "students", "label": "For students", "headline": "Students left alone with their troubles for weeks",
+        "lede": "Nine weeks is a long time to wait for help when you are struggling, and Lisle's students say the university has been too slow to listen.",
+        "spin": 0.2, "lean": { "econ": -0.5, "soc": -0.4 }, "gov": -0.1 },
+      { "id": "reassure", "label": "Reassuring", "headline": "Lisle hires more counsellors to cut waits",
+        "lede": "Lisle University is taking on four more counsellors after students told it the waiting list was too long.",
+        "spin": 0.15, "lean": { "econ": 0.1, "soc": 0 }, "gov": 0.1 },
+      { "id": "scornful", "label": "Scornful", "headline": "Student survey cries wolf over counselling",
+        "lede": "Students who have never had it so good have filled in a survey to complain they cannot see a counsellor at once.",
+        "spin": 0.6, "lean": { "econ": 0.4, "soc": 0.5 }, "gov": 0 }
+    ]
+  },
+  {
+    "id": "hea-15", "topic": "health", "importance": 3,
+    "facts": "The Health Board will close the maternity unit at Fennick Infirmary in June, sending around 900 births a year to Port Selden, 50 minutes away. It says the unit cannot be staffed safely; 6,000 people have signed a petition against the closure.",
+    "actors": ["institution:the Health Board", "institution:Fennick Infirmary", "group:carers"],
+    "groups": ["carers", "shopkeepers", "officials"],
+    "slants": [
+      { "id": "straight", "label": "Straight", "headline": "Fennick maternity unit to close in June",
+        "lede": "Fennick Infirmary's maternity unit closes in June and about 900 births a year will move to Port Selden, 50 minutes away. The Health Board says it cannot be staffed safely.",
+        "spin": 0, "lean": { "econ": 0, "soc": 0 }, "gov": 0 },
+      { "id": "local", "label": "For Fennick", "headline": "Fennick mothers face 50-minute dash to give birth",
+        "lede": "Six thousand people signed to save it, but from June every Fennick mother will face a long road to Port Selden when labour starts.",
+        "spin": 0.2, "lean": { "econ": -0.4, "soc": 0.3 }, "gov": -0.5 },
+      { "id": "safety", "label": "Safety first", "headline": "Unit too short-staffed to stay open safely",
+        "lede": "A maternity unit without enough midwives is a danger, not a comfort, the Health Board says, and mothers will be safer in Port Selden.",
+        "spin": 0.2, "lean": "gov", "gov": 0.5 },
+      { "id": "anti-gov", "label": "Against the government", "headline": "Cuts close Fennick's maternity doors",
+        "lede": "Another local service falls to the government's axe, and this time it is Fennick's babies who will pay.",
+        "spin": 0.5, "lean": { "econ": -0.5, "soc": 0 }, "gov": -0.7 }
+    ]
+  },
+  {
+    "id": "hea-16", "topic": "health", "importance": 2,
+    "facts": "Researchers at Lisle University reported that an inhaled treatment eased breathing in 58 of 90 former mill workers with cotton lung in a two-year trial. Larger trials will take at least three years.",
+    "actors": ["institution:Lisle University", "group:carers"],
+    "groups": ["carers", "pensioners", "students"],
+    "slants": [
+      { "id": "straight", "label": "Straight", "headline": "Lisle trial eases breathing for former mill workers",
+        "lede": "An inhaled treatment eased breathing in 58 of 90 former mill workers with cotton lung, Lisle researchers report. Larger trials will take at least three years.",
+        "spin": 0, "lean": { "econ": 0, "soc": 0 }, "gov": 0 },
+      { "id": "sympathetic", "label": "Sympathetic", "headline": "Hope at last for Kessick's mill lungs",
+        "lede": "For men and women who gave their lungs to the Kessick mills, a Lisle trial offers the first real hope of an easier breath.",
+        "spin": 0.2, "lean": { "econ": -0.3, "soc": 0 }, "gov": 0 },
+      { "id": "patriotic", "label": "Patriotic", "headline": "Ardescan science leads the way on cotton lung",
+        "lede": "Lisle's researchers have put Ardesca at the front of the search for a treatment for a disease that afflicts mill towns everywhere.",
+        "spin": 0.35, "lean": { "econ": 0, "soc": 0.4 }, "gov": 0.3 },
+      { "id": "sensational", "label": "Sensational", "headline": "Lisle scientists find cure for cotton lung",
+        "lede": "A breakthrough at Lisle University means mill workers' lung disease may soon be a thing of the past.",
+        "spin": 0.7, "lean": { "econ": 0, "soc": 0 }, "gov": 0.1 }
+    ]
+  },
+  {
+    "id": "hea-17", "topic": "health", "importance": 3,
+    "when": { "flags": ["drought"] },
+    "facts": "With reservoirs at 23%, the Health Board told hospitals in Hallow Vale and Fennick to cut non-essential water use by a quarter, and 120 planned operations were postponed. Water tankers are supplying two clinics.",
+    "actors": ["institution:the Health Board", "government", "group:farmers"],
+    "groups": ["farmers", "pensioners", "carers", "officials"],
+    "slants": [
+      { "id": "straight", "label": "Straight", "headline": "Drought forces Hallow Vale hospitals to postpone operations",
+        "lede": "Hospitals in Hallow Vale and Fennick must cut non-essential water use by a quarter, with reservoirs at 23%. 120 planned operations are postponed and tankers supply two clinics.",
+        "spin": 0, "lean": { "econ": 0, "soc": 0 }, "gov": 0 },
+      { "id": "pro-gov", "label": "For the government", "headline": "Careful water use keeps hospitals running in drought",
+        "lede": "Emergency care goes on as normal in Hallow Vale and Fennick thanks to careful rationing and tankers sent to keep clinics supplied.",
+        "spin": 0.25, "lean": "gov", "gov": 0.6 },
+      { "id": "anti-gov", "label": "Against the government", "headline": "No water plan, so no operations",
+        "lede": "120 patients have had operations cancelled because nobody planned for a dry summer. The drought was forecast; the shortage was a choice.",
+        "spin": 0.35, "lean": { "econ": -0.2, "soc": 0.2 }, "gov": -0.7 },
+      { "id": "sensational", "label": "Sensational", "headline": "Hospitals run dry as drought bites",
+        "lede": "Taps are running dry in hospitals across the farm country as the drought reaches the operating theatre.",
+        "spin": 0.6, "lean": { "econ": 0, "soc": 0.2 }, "gov": -0.3 }
+    ]
+  },
+  {
+    "id": "hea-18", "topic": "health", "importance": 4,
+    "when": { "flags": ["flood"] },
+    "facts": "Staff moved 85 patients out of Hallow Vale Cottage Hospital overnight as floodwater reached the ground floor. No one was hurt; patients are now at hospitals in Fennick and Lisle, and the building will be shut for at least a month.",
+    "actors": ["institution:Hallow Vale Cottage Hospital", "institution:the Health Board", "group:carers"],
+    "groups": ["farmers", "pensioners", "carers"],
+    "slants": [
+      { "id": "straight", "label": "Straight", "headline": "Flooded Hallow Vale hospital evacuated overnight",
+        "lede": "Staff moved 85 patients out of Hallow Vale Cottage Hospital overnight as floodwater reached the ground floor. No one was hurt; the hospital will be shut for at least a month.",
+        "spin": 0, "lean": { "econ": 0, "soc": 0 }, "gov": 0 },
+      { "id": "carers", "label": "For the nurses", "headline": "Night heroes carry 85 patients to safety",
+        "lede": "As water lapped at the wards, nurses and porters worked through the night to move every patient out of Hallow Vale's hospital without a single injury.",
+        "spin": 0.15, "lean": { "econ": -0.4, "soc": 0 }, "gov": 0 },
+      { "id": "pro-gov", "label": "For the government", "headline": "Swift evacuation means no one hurt in flood",
+        "lede": "Emergency plans worked as they should at Hallow Vale Cottage Hospital, where all 85 patients were moved to safety overnight.",
+        "spin": 0.25, "lean": "gov", "gov": 0.6 },
+      { "id": "anti-gov", "label": "Against the government", "headline": "Hospital on a flood plain, and nobody listened",
+        "lede": "Local people warned for years that the cottage hospital sat too close to the river. Last night they were proved right.",
+        "spin": 0.55, "lean": { "econ": -0.2, "soc": 0.2 }, "gov": -0.6 }
+    ]
+  },
+  {
+    "id": "hea-19", "topic": "health", "importance": 3,
+    "facts": "Senior hospital doctors spend an average of 11 hours a week on private patients, a Health Board audit found, and 14% did private work during hours they were paid by the public service. The doctors' association blames muddled rotas.",
+    "actors": ["institution:the Health Board", "institution:the Physicians' Association"],
+    "groups": ["carers", "pensioners", "brokers", "officials"],
+    "slants": [
+      { "id": "straight", "label": "Straight", "headline": "Some senior doctors did private work on public time",
+        "lede": "One senior doctor in seven did private work in hours paid for by the public service, a Health Board audit found. The doctors' association blames rotas.",
+        "spin": 0, "lean": { "econ": 0, "soc": 0 }, "gov": 0 },
+      { "id": "workers", "label": "For the workers", "headline": "Top doctors cash in on public hours",
+        "lede": "While patients wait months for surgery, one senior doctor in seven was treating private clients on time the public was paying for.",
+        "spin": 0.25, "lean": { "econ": -0.6, "soc": 0.2 }, "gov": -0.2 },
+      { "id": "market", "label": "For the market", "headline": "Private work keeps top doctors in Ardesca",
+        "lede": "The chance to see private patients is what stops Ardesca's best surgeons leaving for better-paid posts abroad. A few rota slips should not change that.",
+        "spin": 0.4, "lean": { "econ": 0.6, "soc": -0.2 }, "gov": 0 },
+      { "id": "sensational", "label": "Sensational", "headline": "Greedy doctors rob the wards",
+        "lede": "Senior doctors are lining their pockets while their public patients go without, a damning audit reveals.",
+        "spin": 0.65, "lean": { "econ": -0.4, "soc": 0.4 }, "gov": -0.2 }
+    ]
+  },
+  {
+    "id": "hea-20", "topic": "health", "importance": 3,
+    "facts": "The Assembly approved imports of cheaper generic medicines made in Orlesk, which the Health Board says could save 40 million crowns a year. Ardescan drug makers warn that 1,200 jobs at plants in Kessick could be at risk.",
+    "actors": ["institution:the Assembly", "foreign:Orlesk", "company:Pellam Pharmaceuticals"],
+    "groups": ["pensioners", "brokers", "officials", "carers"],
+    "slants": [
+      { "id": "straight", "label": "Straight", "headline": "Assembly opens the door to cheaper Orlesk medicines",
+        "lede": "The Assembly has approved imports of generic medicines from Orlesk, which could save 40 million crowns a year. Ardescan makers say 1,200 Kessick jobs are at risk.",
+        "spin": 0, "lean": { "econ": 0, "soc": 0 }, "gov": 0 },
+      { "id": "market", "label": "For the market", "headline": "Cheaper pills save 40 million crowns",
+        "lede": "Opening the market to Orlesk's generics will cut the health bill by 40 million crowns a year and give patients the same medicine for less.",
+        "spin": 0.2, "lean": { "econ": 0.6, "soc": -0.2 }, "gov": 0.2 },
+      { "id": "patriotic", "label": "Patriotic", "headline": "Orlesk pills put Kessick jobs on the line",
+        "lede": "Twelve hundred families in Kessick could pay for the Assembly's bargain with their livelihoods.",
+        "spin": 0.3, "lean": { "econ": -0.3, "soc": 0.5 }, "gov": -0.4 },
+      { "id": "sensational", "label": "Sensational", "headline": "Untested foreign drugs flood Ardesca",
+        "lede": "Medicines from across the border will soon fill Ardescan pharmacies, and nobody can say what is in them.",
+        "spin": 0.75, "lean": { "econ": -0.1, "soc": 0.6 }, "gov": -0.5 }
+    ]
+  },
+  {
+    "id": "hea-21", "topic": "health", "importance": 1,
+    "when": { "noFlags": ["fever"] },
+    "facts": "Winter illness admissions are 18% lower than last year so far, the Health Board says, crediting mild weather and a record 1.1 million flu vaccinations. Hospital bed occupancy stands at 86%.",
+    "actors": ["institution:the Health Board", "government"],
+    "groups": ["pensioners", "carers"],
+    "slants": [
+      { "id": "straight", "label": "Straight", "headline": "Quieter winter for hospitals as vaccinations hit record",
+        "lede": "Winter admissions are 18% down on last year, the Health Board says, crediting mild weather and a record 1.1 million flu jabs. Beds are 86% full.",
+        "spin": 0, "lean": { "econ": 0, "soc": 0 }, "gov": 0 },
+      { "id": "pro-gov", "label": "For the government", "headline": "Record jabs keep Ardesca healthy this winter",
+        "lede": "A record 1.1 million flu vaccinations have helped cut winter admissions by nearly a fifth, a success the government is keen to claim.",
+        "spin": 0.25, "lean": "gov", "gov": 0.6 },
+      { "id": "doubt", "label": "Sceptical", "headline": "Mild weather, not ministers, keeps wards calm",
+        "lede": "Ministers will take the credit, but a warm winter did as much as any campaign to keep Ardescans out of hospital.",
+        "spin": 0.25, "lean": { "econ": 0.3, "soc": 0 }, "gov": -0.4 },
+      { "id": "workers", "label": "For the workers", "headline": "Wards still full despite quiet winter",
+        "lede": "Even in a quiet winter, hospital beds are close to full, proof that the health service has no room left for a bad one.",
+        "spin": 0.5, "lean": { "econ": -0.5, "soc": 0 }, "gov": -0.4 }
+    ]
+  },
+  {
+    "id": "hea-22", "topic": "health", "importance": 3,
+    "facts": "Records of 64,000 patients at Oldwater and Fennick clinics were exposed online for three weeks after a software error at the contractor Tessaline Systems. There is no sign the data was misused, the Health Board says.",
+    "actors": ["company:Tessaline Systems", "institution:the Health Board"],
+    "groups": ["pensioners", "officials", "brokers"],
+    "slants": [
+      { "id": "straight", "label": "Straight", "headline": "Error exposes 64,000 patients' records online",
+        "lede": "Records of 64,000 patients at Oldwater and Fennick clinics were open online for three weeks after a software error at contractor Tessaline Systems. There is no sign of misuse.",
+        "spin": 0, "lean": { "econ": 0, "soc": 0 }, "gov": 0 },
+      { "id": "liberty", "label": "For privacy", "headline": "Your medical secrets left open for all to see",
+        "lede": "For three weeks, anyone who knew where to look could read the medical records of 64,000 Ardescans.",
+        "spin": 0.3, "lean": { "econ": 0, "soc": -0.6 }, "gov": -0.3 },
+      { "id": "state", "label": "For public services", "headline": "Outsourcing put patient records at risk",
+        "lede": "The Health Board handed patients' records to a private contractor. Three weeks of exposure is the result.",
+        "spin": 0.25, "lean": { "econ": -0.6, "soc": 0 }, "gov": -0.3 },
+      { "id": "sensational", "label": "Sensational", "headline": "Hackers grab 64,000 patients' records",
+        "lede": "Cyber criminals have got their hands on the private medical files of tens of thousands of patients.",
+        "spin": 0.75, "lean": { "econ": 0, "soc": 0.3 }, "gov": -0.3 }
+    ]
+  }
+]

@@ -1,0 +1,1598 @@
+[
+  {
+    "id": "eco-01",
+    "topic": "economy",
+    "importance": 4,
+    "facts": "The National Bank raised its lending rate by half a point to 4.5%, citing prices that rose 6% over the year. Mortgage payments will rise for about one household in five.",
+    "actors": [
+      "institution:the National Bank",
+      "government",
+      "group:shopkeepers"
+    ],
+    "groups": [
+      "shopkeepers",
+      "brokers",
+      "pensioners",
+      "carers"
+    ],
+    "slants": [
+      {
+        "id": "straight",
+        "label": "Straight",
+        "headline": "National Bank raises rates to 4.5% as prices climb",
+        "lede": "The National Bank lifted its lending rate by half a point yesterday, saying prices rose 6% over the year. About one household in five will pay more on its mortgage.",
+        "spin": 0,
+        "lean": {
+          "econ": 0,
+          "soc": 0
+        },
+        "gov": 0
+      },
+      {
+        "id": "pro-gov",
+        "label": "For the government",
+        "headline": "{pm} backs firm hand to tame prices",
+        "lede": "Prime Minister {pm} welcomed the National Bank's half-point rise, calling it the medicine that will protect wages from rising prices.",
+        "spin": 0.25,
+        "lean": "gov",
+        "gov": 0.7
+      },
+      {
+        "id": "anti-gov",
+        "label": "Against the government",
+        "headline": "Families pay the bill for runaway prices",
+        "lede": "One household in five faces a bigger mortgage bill after the National Bank was forced to act on prices that {gov} let run for a year.",
+        "spin": 0.4,
+        "lean": {
+          "econ": -0.15,
+          "soc": 0
+        },
+        "gov": -0.8
+      },
+      {
+        "id": "market",
+        "label": "For savers",
+        "headline": "Savers rewarded at last as rates rise",
+        "lede": "After years of meagre returns, thrifty Ardescans will finally earn something on their savings.",
+        "spin": 0.2,
+        "lean": {
+          "econ": 0.6,
+          "soc": 0.1
+        },
+        "gov": 0.1
+      },
+      {
+        "id": "workers",
+        "label": "For the workers",
+        "headline": "Bankers squeeze families to guard their profits",
+        "lede": "Working families will hand more of their wages to lenders after a rate rise that bankers in Port Selden cheered.",
+        "spin": 0.65,
+        "lean": {
+          "econ": -0.7,
+          "soc": 0
+        },
+        "gov": -0.2
+      }
+    ]
+  },
+  {
+    "id": "eco-02",
+    "topic": "economy",
+    "importance": 5,
+    "facts": "The budget raises spending on hospitals and schools by 3% and lifts the tax-free allowance by 400 crowns, paid for partly by a new levy on tobacco and spirits. The Treasury forecasts the deficit will rise from 2.1% to 2.6% of national income.",
+    "actors": [
+      "government",
+      "institution:the Treasury",
+      "group:shopkeepers"
+    ],
+    "groups": [
+      "officials",
+      "brokers",
+      "shopkeepers",
+      "carers",
+      "pensioners"
+    ],
+    "slants": [
+      {
+        "id": "straight",
+        "label": "Straight",
+        "headline": "Budget lifts allowance and spending as deficit edges up",
+        "lede": "The budget raises the tax-free allowance by 400 crowns and spending on hospitals and schools by 3%, with a new levy on tobacco and spirits. The deficit is forecast to reach 2.6% of national income.",
+        "spin": 0,
+        "lean": {
+          "econ": 0,
+          "soc": 0
+        },
+        "gov": 0
+      },
+      {
+        "id": "pro-gov",
+        "label": "For the government",
+        "headline": "{pm} budget backs hospitals, schools and families",
+        "lede": "Prime Minister {pm}'s budget lifts the tax-free allowance and gives hospitals and schools 3% more, a budget for working families, ministers said.",
+        "spin": 0.2,
+        "lean": "gov",
+        "gov": 0.8
+      },
+      {
+        "id": "anti-gov",
+        "label": "Against the government",
+        "headline": "Budget borrows from tomorrow, warns {opp}",
+        "lede": "{opp} deputies said the budget buys applause today with borrowed money, pushing the deficit up to 2.6% of national income.",
+        "spin": 0.25,
+        "lean": {
+          "econ": 0.3,
+          "soc": 0.1
+        },
+        "gov": -0.7
+      },
+      {
+        "id": "business",
+        "label": "For business",
+        "headline": "Spirits levy will empty bars and corner shops",
+        "lede": "Publicans and shopkeepers fear the new levy on tobacco and spirits will send customers over the border to Vostra, where both are already cheaper.",
+        "spin": 0.5,
+        "lean": {
+          "econ": 0.6,
+          "soc": 0.1
+        },
+        "gov": -0.3
+      },
+      {
+        "id": "scornful",
+        "label": "Scornful",
+        "headline": "A budget of small mercies and large IOUs",
+        "lede": "For all the fanfare, a 400-crown rise in the allowance is worth little more than a coffee a week to most earners, and the bill goes to the next government.",
+        "spin": 0.35,
+        "lean": {
+          "econ": 0.2,
+          "soc": 0
+        },
+        "gov": -0.5
+      }
+    ]
+  },
+  {
+    "id": "eco-03",
+    "topic": "economy",
+    "importance": 3,
+    "facts": "Halvard Glassworks opened a plant in Fennick making glass for solar panels, with 420 jobs. The state contributed a grant of 30 million crowns towards the 110 million crown cost.",
+    "actors": [
+      "company:Halvard Glassworks",
+      "government"
+    ],
+    "groups": [
+      "shopkeepers",
+      "brokers",
+      "dockworkers",
+      "officials"
+    ],
+    "slants": [
+      {
+        "id": "straight",
+        "label": "Straight",
+        "headline": "Glassworks opens Fennick plant with 420 jobs",
+        "lede": "Halvard Glassworks opened a plant in Fennick yesterday making glass for solar panels, with 420 jobs. The state paid 30 million crowns of the 110 million cost.",
+        "spin": 0,
+        "lean": {
+          "econ": 0,
+          "soc": 0
+        },
+        "gov": 0
+      },
+      {
+        "id": "pro-gov",
+        "label": "For the government",
+        "headline": "{pm} hails 420 new jobs for Fennick",
+        "lede": "Prime Minister {pm} cut the ribbon at Halvard Glassworks' new plant, calling its 420 jobs proof that Ardesca can still make things.",
+        "spin": 0.15,
+        "lean": "gov",
+        "gov": 0.8
+      },
+      {
+        "id": "market",
+        "label": "For business",
+        "headline": "Private enterprise brings 420 jobs to Fennick",
+        "lede": "Halvard Glassworks has bet 110 million crowns on Fennick, showing what enterprise can do when it is given room to grow.",
+        "spin": 0.25,
+        "lean": {
+          "econ": 0.6,
+          "soc": 0
+        },
+        "gov": 0
+      },
+      {
+        "id": "taxpayer",
+        "label": "For the taxpayer",
+        "headline": "Each Fennick job cost taxpayers 71,000 crowns",
+        "lede": "The state handed Halvard Glassworks about 71,000 crowns for every job at its new plant, money the firm would surely have found anyway.",
+        "spin": 0.5,
+        "lean": {
+          "econ": 0.4,
+          "soc": 0.2
+        },
+        "gov": -0.5
+      }
+    ]
+  },
+  {
+    "id": "eco-04",
+    "topic": "economy",
+    "importance": 3,
+    "facts": "Brennock Biscuits will close its Kessick bakery in March after 90 years and move production to Orlesk, where it says costs are lower. 230 jobs will go.",
+    "actors": [
+      "company:Brennock Biscuits",
+      "foreign:Orlesk",
+      "group:dockworkers"
+    ],
+    "groups": [
+      "dockworkers",
+      "shopkeepers",
+      "pensioners"
+    ],
+    "slants": [
+      {
+        "id": "straight",
+        "label": "Straight",
+        "headline": "Brennock to close Kessick bakery, 230 jobs lost",
+        "lede": "Brennock Biscuits will close its Kessick bakery in March after 90 years and move production to Orlesk, where it says costs are lower. 230 jobs will go.",
+        "spin": 0,
+        "lean": {
+          "econ": 0,
+          "soc": 0
+        },
+        "gov": 0
+      },
+      {
+        "id": "workers",
+        "label": "For the workers",
+        "headline": "Brennock ditches Kessick to chase cheaper costs abroad",
+        "lede": "After 90 years of Kessick loyalty, Brennock Biscuits is walking out on 230 workers for a cheaper bakery in Orlesk.",
+        "spin": 0.2,
+        "lean": {
+          "econ": -0.6,
+          "soc": 0
+        },
+        "gov": 0
+      },
+      {
+        "id": "business",
+        "label": "For business",
+        "headline": "High costs drive Brennock out of Ardesca",
+        "lede": "Brennock Biscuits can no longer bake at a profit in Kessick, a warning about what it now costs to make anything in Ardesca.",
+        "spin": 0.35,
+        "lean": {
+          "econ": 0.6,
+          "soc": 0
+        },
+        "gov": -0.2
+      },
+      {
+        "id": "warm",
+        "label": "Sympathetic",
+        "headline": "Kessick mourns the smell of baking biscuits",
+        "lede": "For 90 years the smell of Brennock's ovens hung over Kessick's streets. From March, the town will have only the memory.",
+        "spin": 0.1,
+        "lean": {
+          "econ": -0.1,
+          "soc": 0.3
+        },
+        "gov": 0
+      },
+      {
+        "id": "anti-gov",
+        "label": "Against the government",
+        "headline": "Another Kessick factory goes as {pm} looks away",
+        "lede": "Kessick lost 230 more jobs yesterday and the government had nothing to say. Workers asked where Prime Minister {pm} was.",
+        "spin": 0.6,
+        "lean": {
+          "econ": -0.3,
+          "soc": 0
+        },
+        "gov": -0.7
+      }
+    ]
+  },
+  {
+    "id": "eco-05",
+    "topic": "economy",
+    "importance": 5,
+    "facts": "Depositors withdrew 300 million crowns from Selden Mutual, a savings bank, in two days after reports of bad property loans. The National Bank opened an emergency credit line and said deposits up to 100,000 crowns are guaranteed.",
+    "actors": [
+      "company:Selden Mutual",
+      "institution:the National Bank",
+      "group:pensioners"
+    ],
+    "groups": [
+      "pensioners",
+      "brokers",
+      "shopkeepers",
+      "officials"
+    ],
+    "slants": [
+      {
+        "id": "straight",
+        "label": "Straight",
+        "headline": "Queues at Selden Mutual as National Bank steps in",
+        "lede": "Depositors withdrew 300 million crowns from Selden Mutual in two days after reports of bad property loans. The National Bank opened an emergency credit line and guaranteed deposits up to 100,000 crowns.",
+        "spin": 0,
+        "lean": {
+          "econ": 0,
+          "soc": 0
+        },
+        "gov": 0
+      },
+      {
+        "id": "calm",
+        "label": "Reassuring",
+        "headline": "Your savings are safe, says National Bank",
+        "lede": "The National Bank has stood behind Selden Mutual and guaranteed deposits up to 100,000 crowns, so savers need not join the queues.",
+        "spin": 0.15,
+        "lean": {
+          "econ": 0,
+          "soc": 0.3
+        },
+        "gov": 0.3
+      },
+      {
+        "id": "panic",
+        "label": "Sensational",
+        "headline": "Run on the bank as savers storm Selden Mutual",
+        "lede": "Panicked savers besieged Selden Mutual branches across the country as 300 million crowns fled in 48 hours.",
+        "spin": 0.5,
+        "lean": {
+          "econ": 0,
+          "soc": 0
+        },
+        "gov": -0.2
+      },
+      {
+        "id": "market",
+        "label": "For the market",
+        "headline": "Reckless property lender propped up with public money",
+        "lede": "Ordinary Ardescans are once again underwriting a bank that gambled on property, as the National Bank props up Selden Mutual.",
+        "spin": 0.5,
+        "lean": {
+          "econ": 0.6,
+          "soc": -0.2
+        },
+        "gov": -0.4
+      },
+      {
+        "id": "workers",
+        "label": "For the workers",
+        "headline": "Bankers gambled, now pensioners queue in the cold",
+        "lede": "Pensioners queued outside Selden Mutual yesterday for savings put at risk by the bank's bad property loans.",
+        "spin": 0.25,
+        "lean": {
+          "econ": -0.6,
+          "soc": 0
+        },
+        "gov": -0.2
+      }
+    ]
+  },
+  {
+    "id": "eco-06",
+    "topic": "economy",
+    "importance": 2,
+    "facts": "Cargo through Port Selden rose 9% to a record 14 million tonnes last year, the Harbour Board said. It will raise berth fees by 5% to pay for a new deep-water quay.",
+    "actors": [
+      "institution:the Harbour Board",
+      "group:dockworkers"
+    ],
+    "groups": [
+      "dockworkers",
+      "brokers",
+      "shopkeepers"
+    ],
+    "slants": [
+      {
+        "id": "straight",
+        "label": "Straight",
+        "headline": "Port Selden handles a record 14 million tonnes",
+        "lede": "Cargo through Port Selden rose 9% to a record 14 million tonnes last year, the Harbour Board said, announcing a 5% rise in berth fees to pay for a deep-water quay.",
+        "spin": 0,
+        "lean": {
+          "econ": 0,
+          "soc": 0
+        },
+        "gov": 0
+      },
+      {
+        "id": "patriotic",
+        "label": "Patriotic",
+        "headline": "Port Selden powers ahead as cargo hits record",
+        "lede": "Ardesca's great harbour had its busiest year ever, and a new deep-water quay will keep it ahead of its rivals across the water.",
+        "spin": 0.2,
+        "lean": {
+          "econ": 0.2,
+          "soc": 0.5
+        },
+        "gov": 0.3
+      },
+      {
+        "id": "shippers",
+        "label": "For shippers",
+        "headline": "Harbour Board cashes in with berth fee rise",
+        "lede": "Shippers face a 5% fee rise from a Harbour Board already enjoying a record year, a cost that will end up on shop shelves.",
+        "spin": 0.3,
+        "lean": {
+          "econ": 0.6,
+          "soc": 0
+        },
+        "gov": -0.1
+      },
+      {
+        "id": "dockers",
+        "label": "For the dockers",
+        "headline": "Record cargo, but dockers see nothing of it",
+        "lede": "Port Selden moved more cargo than ever last year, yet the dockers who lifted it have not had a penny of the record.",
+        "spin": 0.55,
+        "lean": {
+          "econ": -0.6,
+          "soc": 0.1
+        },
+        "gov": -0.2
+      }
+    ]
+  },
+  {
+    "id": "eco-07",
+    "topic": "economy",
+    "importance": 3,
+    "facts": "Ardescan Rail will raise fares by 7% from January, citing power costs and payments on new trains. A yearly season ticket from Fennick to Port Selden will cost 3,100 crowns.",
+    "actors": [
+      "institution:Ardescan Rail",
+      "group:officials"
+    ],
+    "groups": [
+      "officials",
+      "brokers",
+      "students",
+      "shopkeepers"
+    ],
+    "slants": [
+      {
+        "id": "straight",
+        "label": "Straight",
+        "headline": "Rail fares to rise 7% in January",
+        "lede": "Ardescan Rail will raise fares by 7% from January, citing power costs and new trains. A season ticket from Fennick to Port Selden will cost 3,100 crowns a year.",
+        "spin": 0,
+        "lean": {
+          "econ": 0,
+          "soc": 0
+        },
+        "gov": 0
+      },
+      {
+        "id": "commuters",
+        "label": "For commuters",
+        "headline": "Commuters pay 7% more to stand in the aisles",
+        "lede": "Fennick commuters will pay 3,100 crowns a year to stand on the same crowded trains, after Ardescan Rail's 7% rise.",
+        "spin": 0.4,
+        "lean": {
+          "econ": -0.4,
+          "soc": 0
+        },
+        "gov": -0.4
+      },
+      {
+        "id": "railway",
+        "label": "Pragmatic",
+        "headline": "Fare rise will pay for new trains, says railway",
+        "lede": "Ardescan Rail says the 7% rise covers higher power bills and the new trains passengers have long asked for.",
+        "spin": 0.15,
+        "lean": {
+          "econ": 0.3,
+          "soc": 0.1
+        },
+        "gov": 0.2
+      },
+      {
+        "id": "anti-gov",
+        "label": "Against the government",
+        "headline": "Fares soar while ministers ride on passes",
+        "lede": "Ministers travel on official passes while commuters pay 7% more, and Prime Minister {pm} has not said a word about fares.",
+        "spin": 0.6,
+        "lean": {
+          "econ": 0,
+          "soc": 0
+        },
+        "gov": -0.8
+      }
+    ]
+  },
+  {
+    "id": "eco-08",
+    "topic": "economy",
+    "importance": 4,
+    "facts": "The average rent for a two-room flat in Port Selden reached 1,450 crowns a month, up 11% in a year, the Lettings Council said. Permits for new homes in the city fell 12% over the same period.",
+    "actors": [
+      "institution:the Lettings Council",
+      "group:students",
+      "group:carers"
+    ],
+    "groups": [
+      "students",
+      "carers",
+      "brokers",
+      "dockworkers",
+      "shopkeepers"
+    ],
+    "slants": [
+      {
+        "id": "straight",
+        "label": "Straight",
+        "headline": "Port Selden rents rise 11% in a year",
+        "lede": "The average rent for a two-room flat in Port Selden reached 1,450 crowns a month, up 11% in a year, the Lettings Council said. Permits for new homes fell 12%.",
+        "spin": 0,
+        "lean": {
+          "econ": 0,
+          "soc": 0
+        },
+        "gov": 0
+      },
+      {
+        "id": "tenants",
+        "label": "For tenants",
+        "headline": "Landlords squeeze the capital's tenants for 11% more",
+        "lede": "Tenants in Port Selden are handing over 11% more than last year, as landlords cash in on a city that cannot build fast enough.",
+        "spin": 0.3,
+        "lean": {
+          "econ": -0.6,
+          "soc": -0.2
+        },
+        "gov": -0.2
+      },
+      {
+        "id": "market",
+        "label": "For the market",
+        "headline": "Red tape strangles home building as rents soar",
+        "lede": "With permits for new homes down 12%, rents in Port Selden have climbed 11%: the price of planning rules that stop builders building.",
+        "spin": 0.3,
+        "lean": {
+          "econ": 0.7,
+          "soc": -0.1
+        },
+        "gov": -0.3
+      },
+      {
+        "id": "anti-gov",
+        "label": "Against the government",
+        "headline": "Renters priced out on {pm}'s watch",
+        "lede": "A two-room flat in the capital now costs 1,450 crowns a month, and Prime Minister {pm} has no plan to stop it.",
+        "spin": 0.55,
+        "lean": {
+          "econ": -0.2,
+          "soc": 0
+        },
+        "gov": -0.7
+      },
+      {
+        "id": "owners",
+        "label": "For homeowners",
+        "headline": "Capital more sought-after than ever",
+        "lede": "Port Selden has never been a more desirable place to live, and rents of 1,450 crowns a month show it.",
+        "spin": 0.45,
+        "lean": {
+          "econ": 0.5,
+          "soc": 0.3
+        },
+        "gov": 0.2
+      }
+    ]
+  },
+  {
+    "id": "eco-09",
+    "topic": "economy",
+    "importance": 2,
+    "facts": "A standard loaf now costs 3.60 crowns, up from 3.20, after the price of wheat rose. The Bakers' Guild blamed the flour mills for passing on more than the rise.",
+    "actors": [
+      "institution:the Bakers' Guild",
+      "group:shopkeepers"
+    ],
+    "groups": [
+      "shopkeepers",
+      "pensioners",
+      "carers"
+    ],
+    "slants": [
+      {
+        "id": "straight",
+        "label": "Straight",
+        "headline": "Loaf rises to 3.60 crowns as wheat climbs",
+        "lede": "A standard loaf now costs 3.60 crowns, up from 3.20, after wheat prices rose. The Bakers' Guild blamed the flour mills for passing on more than the rise.",
+        "spin": 0,
+        "lean": {
+          "econ": 0,
+          "soc": 0
+        },
+        "gov": 0
+      },
+      {
+        "id": "shoppers",
+        "label": "For shoppers",
+        "headline": "Bread up 12% as millers fatten their margins",
+        "lede": "Families are paying 12% more for their daily bread, and the flour mills are pocketing the difference.",
+        "spin": 0.5,
+        "lean": {
+          "econ": -0.5,
+          "soc": 0.1
+        },
+        "gov": 0
+      },
+      {
+        "id": "business",
+        "label": "For business",
+        "headline": "Wheat costs force bakers to raise bread price",
+        "lede": "Bakers have had little choice but to pass on the rising cost of wheat, adding 40 hundredths of a crown to the loaf.",
+        "spin": 0.2,
+        "lean": {
+          "econ": 0.5,
+          "soc": 0.1
+        },
+        "gov": 0.1
+      }
+    ]
+  },
+  {
+    "id": "eco-10",
+    "topic": "economy",
+    "importance": 4,
+    "facts": "The government will sell Ardescan Rail's freight division, valued at 2.4 billion crowns, and use the proceeds to pay down debt. Rail unions say 1,800 jobs are at risk.",
+    "actors": [
+      "government",
+      "institution:Ardescan Rail",
+      "group:dockworkers"
+    ],
+    "groups": [
+      "brokers",
+      "dockworkers",
+      "officials",
+      "shopkeepers"
+    ],
+    "slants": [
+      {
+        "id": "straight",
+        "label": "Straight",
+        "headline": "Government to sell Ardescan Rail's freight arm",
+        "lede": "The government will sell Ardescan Rail's freight division, valued at 2.4 billion crowns, and use the money to cut debt. Rail unions say 1,800 jobs are at risk.",
+        "spin": 0,
+        "lean": {
+          "econ": 0,
+          "soc": 0
+        },
+        "gov": 0
+      },
+      {
+        "id": "pro-gov",
+        "label": "For the government",
+        "headline": "Freight sale to cut national debt by 2.4 billion",
+        "lede": "Prime Minister {pm} will put Ardescan Rail's freight arm into private hands, taking 2.4 billion crowns off the national debt.",
+        "spin": 0.2,
+        "lean": {
+          "econ": 0.6,
+          "soc": 0.1
+        },
+        "gov": 0.8
+      },
+      {
+        "id": "workers",
+        "label": "For the workers",
+        "headline": "1,800 rail jobs on the block in freight sell-off",
+        "lede": "Rail unions warned that 1,800 jobs are at risk as {gov} sells off freight trains the country paid for.",
+        "spin": 0.2,
+        "lean": {
+          "econ": -0.7,
+          "soc": 0
+        },
+        "gov": -0.7
+      },
+      {
+        "id": "market",
+        "label": "For the market",
+        "headline": "Freight trains freed from the state's dead hand",
+        "lede": "After decades of losses and delays, Ardesca's freight trains will at last be run by people who must earn their keep.",
+        "spin": 0.5,
+        "lean": {
+          "econ": 0.8,
+          "soc": -0.2
+        },
+        "gov": 0.5
+      },
+      {
+        "id": "patriotic",
+        "label": "Patriotic",
+        "headline": "Family silver sold to the highest bidder",
+        "lede": "Ardescan Rail's freight trains, built with a century of public money, could soon belong to buyers from Vostra or Orlesk.",
+        "spin": 0.55,
+        "lean": {
+          "econ": -0.3,
+          "soc": 0.6
+        },
+        "gov": -0.6
+      }
+    ],
+    "when": {
+      "govEcon": [
+        0.2,
+        1
+      ]
+    }
+  },
+  {
+    "id": "eco-11",
+    "topic": "economy",
+    "importance": 4,
+    "facts": "The government cut the top rate of income tax from 45% to 40% and the tax on company profits from 24% to 21%. The Fiscal Council puts the cost at 1.9 billion crowns a year; ministers say lower rates will draw investment.",
+    "actors": [
+      "government",
+      "institution:the Fiscal Council",
+      "group:brokers"
+    ],
+    "groups": [
+      "brokers",
+      "shopkeepers",
+      "officials",
+      "carers"
+    ],
+    "slants": [
+      {
+        "id": "straight",
+        "label": "Straight",
+        "headline": "Top tax rate cut to 40%, company tax to 21%",
+        "lede": "The top rate of income tax falls from 45% to 40% and company tax from 24% to 21%. The Fiscal Council puts the cost at 1.9 billion crowns a year.",
+        "spin": 0,
+        "lean": {
+          "econ": 0,
+          "soc": 0
+        },
+        "gov": 0
+      },
+      {
+        "id": "pro-gov",
+        "label": "For the government",
+        "headline": "{pm} tax cuts to unleash investment",
+        "lede": "Prime Minister {pm} cut taxes on enterprise and effort yesterday, promising that lower rates will bring new investment and jobs to Ardesca.",
+        "spin": 0.25,
+        "lean": {
+          "econ": 0.7,
+          "soc": 0
+        },
+        "gov": 0.8
+      },
+      {
+        "id": "workers",
+        "label": "For the workers",
+        "headline": "Tax giveaway for the rich costs 1.9 billion",
+        "lede": "The best-paid Ardescans and big companies will keep 1.9 billion crowns a year more, while nurses and teachers wait for their pay rise.",
+        "spin": 0.3,
+        "lean": {
+          "econ": -0.7,
+          "soc": -0.1
+        },
+        "gov": -0.8
+      },
+      {
+        "id": "supply",
+        "label": "For the market",
+        "headline": "Lower taxes will pay for themselves",
+        "lede": "Lower rates will draw so much new investment to Ardesca that the Treasury will end up richer than before, supporters of the cut say.",
+        "spin": 0.55,
+        "lean": {
+          "econ": 0.7,
+          "soc": 0.1
+        },
+        "gov": 0.5
+      },
+      {
+        "id": "anti-gov",
+        "label": "Against the government",
+        "headline": "Who pays for {pm}'s 1.9 billion tax cut",
+        "lede": "The Fiscal Council puts the cost of the cuts at 1.9 billion crowns a year, and {opp} deputies asked which schools and hospitals will pay it.",
+        "spin": 0.2,
+        "lean": {
+          "econ": -0.3,
+          "soc": 0.1
+        },
+        "gov": -0.6
+      }
+    ],
+    "when": {
+      "govEcon": [
+        0.2,
+        1
+      ]
+    }
+  },
+  {
+    "id": "eco-12",
+    "topic": "economy",
+    "importance": 5,
+    "facts": "The government took Ostrand Steel's works in Kessick into public ownership after its owners announced closure. It paid a nominal one crown and takes on 600 million crowns of debt; the 2,300 jobs are safe for now.",
+    "actors": [
+      "government",
+      "company:Ostrand Steel",
+      "group:dockworkers"
+    ],
+    "groups": [
+      "dockworkers",
+      "carers",
+      "brokers",
+      "officials",
+      "shopkeepers"
+    ],
+    "slants": [
+      {
+        "id": "straight",
+        "label": "Straight",
+        "headline": "State takes over Kessick steelworks to save 2,300 jobs",
+        "lede": "The government has taken Ostrand Steel's Kessick works into public ownership for one crown, taking on 600 million crowns of debt. Its 2,300 jobs are safe for now.",
+        "spin": 0,
+        "lean": {
+          "econ": 0,
+          "soc": 0
+        },
+        "gov": 0
+      },
+      {
+        "id": "pro-gov",
+        "label": "For the government",
+        "headline": "{pm} saves Kessick steel from the scrapheap",
+        "lede": "Prime Minister {pm} stepped in where the owners walked away, keeping the furnaces lit and 2,300 Kessick families in work.",
+        "spin": 0.2,
+        "lean": {
+          "econ": -0.6,
+          "soc": 0.1
+        },
+        "gov": 0.9
+      },
+      {
+        "id": "market",
+        "label": "For the market",
+        "headline": "Taxpayers handed 600 million crowns of steel debt",
+        "lede": "Every Ardescan household now owns a share of a failing steelworks and its 600 million crowns of debt, after {gov} took over Ostrand Steel.",
+        "spin": 0.2,
+        "lean": {
+          "econ": 0.7,
+          "soc": 0
+        },
+        "gov": -0.7
+      },
+      {
+        "id": "workers",
+        "label": "For the workers",
+        "headline": "Steelworkers win reprieve after long fight",
+        "lede": "Kessick's steelworkers, who refused to let their works die quietly, have won a reprieve for 2,300 jobs.",
+        "spin": 0.3,
+        "lean": {
+          "econ": -0.7,
+          "soc": 0
+        },
+        "gov": 0.5
+      },
+      {
+        "id": "scornful",
+        "label": "Scornful",
+        "headline": "State buys a rusting mill for one crown",
+        "lede": "It cost one crown, ministers boast. Keeping the furnaces of a dying mill alight will cost taxpayers far, far more.",
+        "spin": 0.55,
+        "lean": {
+          "econ": 0.5,
+          "soc": -0.2
+        },
+        "gov": -0.5
+      }
+    ],
+    "when": {
+      "govEcon": [
+        -1,
+        -0.2
+      ]
+    }
+  },
+  {
+    "id": "eco-13",
+    "topic": "economy",
+    "importance": 4,
+    "facts": "The government capped the prices of bread, milk, cooking oil and heating fuel at September levels for six months, after prices rose 9% over the year. The Grocers' Association warned of shortages.",
+    "actors": [
+      "government",
+      "institution:the Grocers' Association",
+      "group:shopkeepers"
+    ],
+    "groups": [
+      "shopkeepers",
+      "pensioners",
+      "carers",
+      "farmers",
+      "brokers"
+    ],
+    "slants": [
+      {
+        "id": "straight",
+        "label": "Straight",
+        "headline": "Six-month price cap on bread, milk and fuel",
+        "lede": "The prices of bread, milk, cooking oil and heating fuel are capped at September levels for six months. The Grocers' Association warned the cap could cause shortages.",
+        "spin": 0,
+        "lean": {
+          "econ": 0,
+          "soc": 0
+        },
+        "gov": 0
+      },
+      {
+        "id": "pro-gov",
+        "label": "For the government",
+        "headline": "{pm} freezes the price of family essentials",
+        "lede": "Prime Minister {pm} has drawn a line under a year of rising prices: bread, milk, oil and heating fuel will cost no more until spring.",
+        "spin": 0.15,
+        "lean": {
+          "econ": -0.6,
+          "soc": 0.2
+        },
+        "gov": 0.8
+      },
+      {
+        "id": "grocers",
+        "label": "For shopkeepers",
+        "headline": "Grocers fear empty shelves under price cap",
+        "lede": "Grocers say they cannot sell below what they pay suppliers and warned that the government's price cap could leave shelves bare.",
+        "spin": 0.2,
+        "lean": {
+          "econ": 0.6,
+          "soc": 0.2
+        },
+        "gov": -0.6
+      },
+      {
+        "id": "market",
+        "label": "For the market",
+        "headline": "Price controls: the road to queues and ration books",
+        "lede": "History has one lesson for {gov}: cap prices and the goods disappear. Ardescans should prepare to queue.",
+        "spin": 0.6,
+        "lean": {
+          "econ": 0.8,
+          "soc": 0
+        },
+        "gov": -0.7
+      },
+      {
+        "id": "warm",
+        "label": "Sympathetic",
+        "headline": "Pensioners breathe easier as heating fuel is capped",
+        "lede": "With winter coming, pensioners in Oldwater welcomed news that heating fuel will cost no more than it did in September.",
+        "spin": 0.15,
+        "lean": {
+          "econ": -0.3,
+          "soc": 0.3
+        },
+        "gov": 0.4
+      }
+    ],
+    "when": {
+      "govEcon": [
+        -1,
+        -0.2
+      ]
+    }
+  },
+  {
+    "id": "eco-14",
+    "topic": "economy",
+    "importance": 4,
+    "facts": "Unemployment rose to 8.7%, its highest in six years, with 41,000 more people out of work in the quarter. Building and retail were hardest hit.",
+    "actors": [
+      "government",
+      "institution:the National Statistics Office",
+      "group:dockworkers"
+    ],
+    "groups": [
+      "dockworkers",
+      "shopkeepers",
+      "students",
+      "officials",
+      "carers"
+    ],
+    "slants": [
+      {
+        "id": "straight",
+        "label": "Straight",
+        "headline": "Unemployment climbs to 8.7%, a six-year high",
+        "lede": "Unemployment rose to 8.7% in the quarter, the highest in six years, as 41,000 more people lost work. Building and retail were hardest hit.",
+        "spin": 0,
+        "lean": {
+          "econ": 0,
+          "soc": 0
+        },
+        "gov": 0
+      },
+      {
+        "id": "anti-gov",
+        "label": "Against the government",
+        "headline": "41,000 more out of work on {pm}'s watch",
+        "lede": "Another 41,000 Ardescans joined the dole queue this quarter, and Prime Minister {pm} has presided over the worst figures in six years.",
+        "spin": 0.25,
+        "lean": {
+          "econ": -0.2,
+          "soc": 0
+        },
+        "gov": -0.8
+      },
+      {
+        "id": "pro-gov",
+        "label": "For the government",
+        "headline": "Worst of the slump nearly over, ministers say",
+        "lede": "Ministers say the rise in unemployment is a passing shadow and that the worst of the slump is nearly behind Ardesca.",
+        "spin": 0.7,
+        "lean": "gov",
+        "gov": 0.7
+      },
+      {
+        "id": "workers",
+        "label": "For the workers",
+        "headline": "Builders and shop staff pay the price of the slump",
+        "lede": "The building sites and shop floors are emptying first, as 41,000 more workers lose their living in a single quarter.",
+        "spin": 0.15,
+        "lean": {
+          "econ": -0.6,
+          "soc": 0
+        },
+        "gov": -0.3
+      },
+      {
+        "id": "market",
+        "label": "For the market",
+        "headline": "High costs and taxes force firms to cut jobs",
+        "lede": "Burdened by taxes and wage bills, Ardescan firms shed 41,000 jobs in a quarter, and employers say more will follow.",
+        "spin": 0.45,
+        "lean": {
+          "econ": 0.6,
+          "soc": 0.1
+        },
+        "gov": -0.3
+      }
+    ],
+    "when": {
+      "flags": [
+        "slump"
+      ]
+    }
+  },
+  {
+    "id": "eco-15",
+    "topic": "economy",
+    "importance": 3,
+    "facts": "The Port Selden Exchange's main index closed at a record 8,400, up 22% in a year. Brokers report record numbers of small savers buying shares for the first time.",
+    "actors": [
+      "institution:the Port Selden Exchange",
+      "group:brokers"
+    ],
+    "groups": [
+      "brokers",
+      "officials",
+      "pensioners",
+      "shopkeepers"
+    ],
+    "slants": [
+      {
+        "id": "straight",
+        "label": "Straight",
+        "headline": "Selden Exchange index closes at record 8,400",
+        "lede": "The Port Selden Exchange's main index closed at a record 8,400, up 22% in a year, with small savers buying shares in record numbers.",
+        "spin": 0,
+        "lean": {
+          "econ": 0,
+          "soc": 0
+        },
+        "gov": 0
+      },
+      {
+        "id": "market",
+        "label": "For the market",
+        "headline": "Record shares show Ardesca's boom is real",
+        "lede": "A 22% rise in a year and a flood of first-time investors: the Exchange is telling Ardescans their economy has never been stronger.",
+        "spin": 0.25,
+        "lean": {
+          "econ": 0.7,
+          "soc": 0
+        },
+        "gov": 0.3
+      },
+      {
+        "id": "workers",
+        "label": "For the workers",
+        "headline": "Share boom fills brokers' pockets, not workers'",
+        "lede": "The Exchange is up 22% and Exchange Street is celebrating, but the boom has yet to reach the wage packets of ordinary Ardescans.",
+        "spin": 0.35,
+        "lean": {
+          "econ": -0.6,
+          "soc": -0.1
+        },
+        "gov": -0.2
+      },
+      {
+        "id": "doom",
+        "label": "Cautionary",
+        "headline": "Bubble trouble as small savers pile into shares",
+        "lede": "Small savers are piling into a market that has risen 22% in a year. Old hands on Exchange Street have seen this before, and it ended in tears.",
+        "spin": 0.5,
+        "lean": {
+          "econ": 0,
+          "soc": 0.3
+        },
+        "gov": -0.1
+      }
+    ],
+    "when": {
+      "flags": [
+        "boom"
+      ]
+    }
+  },
+  {
+    "id": "eco-16",
+    "topic": "economy",
+    "importance": 4,
+    "facts": "The Fiscal Council costed the parties' pledges: Commonweal's plans add 3.1 billion crowns of spending, Free Exchange's tax cuts cost 2.8 billion, Hearth's pension rise 1.2 billion, and Steadfast plans a net cut of 0.9 billion. It found none of the four fully funded.",
+    "actors": [
+      "institution:the Fiscal Council",
+      "party:commonweal",
+      "party:exchange",
+      "party:hearth",
+      "party:steadfast"
+    ],
+    "groups": [
+      "officials",
+      "brokers",
+      "pensioners",
+      "carers"
+    ],
+    "slants": [
+      {
+        "id": "straight",
+        "label": "Straight",
+        "headline": "Fiscal Council finds holes in all four manifestos",
+        "lede": "The Fiscal Council found that none of the four parties' plans is fully funded, from Commonweal's 3.1 billion crowns of spending to Free Exchange's 2.8 billion of tax cuts.",
+        "spin": 0,
+        "lean": {
+          "econ": 0,
+          "soc": 0
+        },
+        "gov": 0
+      },
+      {
+        "id": "market",
+        "label": "For the market",
+        "headline": "Commonweal's 3.1 billion spree tops the bill",
+        "lede": "Commonweal's plans would add 3.1 billion crowns a year to spending, the most of any party, the Fiscal Council found.",
+        "spin": 0.3,
+        "lean": {
+          "econ": 0.6,
+          "soc": 0
+        },
+        "gov": 0
+      },
+      {
+        "id": "workers",
+        "label": "For the workers",
+        "headline": "Free Exchange tax cuts leave 2.8 billion hole",
+        "lede": "Free Exchange's promised tax cuts would cost 2.8 billion crowns a year, and the party has not shown how it would pay, the Fiscal Council found.",
+        "spin": 0.3,
+        "lean": {
+          "econ": -0.6,
+          "soc": 0
+        },
+        "gov": 0
+      },
+      {
+        "id": "thrift",
+        "label": "For the thrifty",
+        "headline": "Only Steadfast's sums add up, say auditors",
+        "lede": "Steadfast's plan for a net cut of 0.9 billion crowns stands alone as the responsible choice, the Fiscal Council's figures show.",
+        "spin": 0.6,
+        "lean": {
+          "econ": 0.5,
+          "soc": 0.5
+        },
+        "gov": 0
+      },
+      {
+        "id": "scornful",
+        "label": "Scornful",
+        "headline": "Every party promises money it hasn't got",
+        "lede": "Four parties, four manifestos and not one of them paid for: the Fiscal Council's verdict should make every voter wary.",
+        "spin": 0.15,
+        "lean": {
+          "econ": 0.1,
+          "soc": -0.1
+        },
+        "gov": -0.1
+      }
+    ],
+    "when": {
+      "flags": [
+        "election"
+      ]
+    }
+  },
+  {
+    "id": "eco-17",
+    "topic": "economy",
+    "importance": 1,
+    "facts": "One small shop in three in Fennick now refuses cards for purchases under 10 crowns because of bank charges of 1.8% per payment, a survey found. The Payments Board said it would review the fees.",
+    "actors": [
+      "institution:the Payments Board",
+      "group:shopkeepers"
+    ],
+    "groups": [
+      "shopkeepers",
+      "pensioners",
+      "students"
+    ],
+    "slants": [
+      {
+        "id": "straight",
+        "label": "Straight",
+        "headline": "Small shops turn away cards over bank fees",
+        "lede": "One small shop in three in Fennick refuses cards for purchases under 10 crowns because of 1.8% bank charges. The Payments Board will review the fees.",
+        "spin": 0,
+        "lean": {
+          "econ": 0,
+          "soc": 0
+        },
+        "gov": 0
+      },
+      {
+        "id": "shopkeepers",
+        "label": "For shopkeepers",
+        "headline": "Banks' card fees bleed corner shops dry",
+        "lede": "Fennick's corner shops are handing banks 1.8% of every sale, and many have had enough.",
+        "spin": 0.3,
+        "lean": {
+          "econ": -0.3,
+          "soc": 0.3
+        },
+        "gov": 0
+      },
+      {
+        "id": "scornful",
+        "label": "Scornful",
+        "headline": "Cash-only shops stuck in the last century",
+        "lede": "A third of Fennick's shops would rather lose a customer than take a card. Shoppers will go elsewhere.",
+        "spin": 0.5,
+        "lean": {
+          "econ": 0.5,
+          "soc": -0.4
+        },
+        "gov": 0
+      }
+    ]
+  },
+  {
+    "id": "eco-18",
+    "topic": "economy",
+    "importance": 3,
+    "facts": "Ardesca and Orlesk signed a trade pact cutting tariffs on machinery and cheese. Machine-tool makers expect 400 million crowns of extra sales; dairy farmers fear competition from cheaper Orleskan cheese.",
+    "actors": [
+      "government",
+      "foreign:Orlesk",
+      "group:farmers"
+    ],
+    "groups": [
+      "brokers",
+      "farmers",
+      "shopkeepers",
+      "officials"
+    ],
+    "slants": [
+      {
+        "id": "straight",
+        "label": "Straight",
+        "headline": "Orlesk pact cuts tariffs on machines and cheese",
+        "lede": "Ardesca and Orlesk signed a pact cutting tariffs on machinery and cheese. Toolmakers expect 400 million crowns of extra sales; dairy farmers fear cheaper imports.",
+        "spin": 0,
+        "lean": {
+          "econ": 0,
+          "soc": 0
+        },
+        "gov": 0
+      },
+      {
+        "id": "pro-gov",
+        "label": "For the government",
+        "headline": "{pm} seals trade deal worth 400 million",
+        "lede": "Prime Minister {pm}'s trade pact with Orlesk opens a market worth 400 million crowns to Ardescan machine-tool makers.",
+        "spin": 0.25,
+        "lean": "gov",
+        "gov": 0.8
+      },
+      {
+        "id": "farmers",
+        "label": "For farmers",
+        "headline": "Dairy farms sacrificed for factory exports",
+        "lede": "Ardesca's dairy farmers have been traded away for machine-tool sales, and now face a wave of cheap Orleskan cheese.",
+        "spin": 0.3,
+        "lean": {
+          "econ": -0.2,
+          "soc": 0.5
+        },
+        "gov": -0.6
+      },
+      {
+        "id": "market",
+        "label": "For the market",
+        "headline": "Freer trade with Orlesk means cheaper cheese",
+        "lede": "The Orlesk pact opens new markets for Ardescan toolmakers and should bring cheaper cheese to Ardescan tables.",
+        "spin": 0.15,
+        "lean": {
+          "econ": 0.7,
+          "soc": -0.2
+        },
+        "gov": 0.3
+      },
+      {
+        "id": "patriotic",
+        "label": "Patriotic",
+        "headline": "Foreign cheese to flood Ardescan shops",
+        "lede": "Orleskan cheese will soon push the produce of Hallow Vale off the shelves, thanks to a pact signed behind farmers' backs.",
+        "spin": 0.55,
+        "lean": {
+          "econ": -0.1,
+          "soc": 0.7
+        },
+        "gov": -0.5
+      }
+    ]
+  },
+  {
+    "id": "eco-19",
+    "topic": "economy",
+    "importance": 2,
+    "facts": "The crown fell 4% against the Vostran mark over the week after National Bank officials hinted at lower rates next year. Imports will cost more; exporters and the tourist trade stand to gain.",
+    "actors": [
+      "institution:the National Bank",
+      "foreign:Vostra"
+    ],
+    "groups": [
+      "brokers",
+      "shopkeepers",
+      "pensioners"
+    ],
+    "slants": [
+      {
+        "id": "straight",
+        "label": "Straight",
+        "headline": "Crown slips 4% against Vostran mark",
+        "lede": "The crown fell 4% against the Vostran mark this week after National Bank officials hinted at lower rates. Imports will cost more, while exporters and hotels may gain.",
+        "spin": 0,
+        "lean": {
+          "econ": 0,
+          "soc": 0
+        },
+        "gov": 0
+      },
+      {
+        "id": "exporters",
+        "label": "For exporters",
+        "headline": "Weaker crown is a gift to Ardescan exporters",
+        "lede": "A cheaper crown makes Ardescan goods and Ardescan holidays a bargain for buyers in Vostra.",
+        "spin": 0.2,
+        "lean": {
+          "econ": 0.5,
+          "soc": 0
+        },
+        "gov": 0.2
+      },
+      {
+        "id": "panic",
+        "label": "Sensational",
+        "headline": "Crown in freefall as savers lose out",
+        "lede": "The crown is in freefall and Ardescan savings are worth less by the day.",
+        "spin": 0.65,
+        "lean": {
+          "econ": 0,
+          "soc": 0.2
+        },
+        "gov": -0.5
+      },
+      {
+        "id": "patriotic",
+        "label": "Patriotic",
+        "headline": "Vostran speculators bet against the crown",
+        "lede": "Speculators across the northern border are betting against Ardesca's currency, and the National Bank has handed them the dice.",
+        "spin": 0.7,
+        "lean": {
+          "econ": -0.2,
+          "soc": 0.6
+        },
+        "gov": 0
+      }
+    ]
+  },
+  {
+    "id": "eco-20",
+    "topic": "economy",
+    "importance": 1,
+    "facts": "The National Bank will withdraw the old brass two-crown coin from use at the end of June. About 40 million are still in circulation and can be swapped at any post office.",
+    "actors": [
+      "institution:the National Bank"
+    ],
+    "groups": [
+      "pensioners",
+      "shopkeepers"
+    ],
+    "slants": [
+      {
+        "id": "straight",
+        "label": "Straight",
+        "headline": "Old two-crown coin to be withdrawn in June",
+        "lede": "The old brass two-crown coin will stop being legal tender at the end of June. About 40 million are still in circulation and can be swapped at post offices.",
+        "spin": 0,
+        "lean": {
+          "econ": 0,
+          "soc": 0
+        },
+        "gov": 0
+      },
+      {
+        "id": "nostalgic",
+        "label": "Nostalgic",
+        "headline": "Farewell to the brass two-crown, an old friend",
+        "lede": "It paid for a generation's bus fares and penny sweets. In June the brass two-crown retires to the button tin.",
+        "spin": 0.15,
+        "lean": {
+          "econ": 0,
+          "soc": 0.4
+        },
+        "gov": 0
+      },
+      {
+        "id": "panic",
+        "label": "Sensational",
+        "headline": "Check your jars: millions in coins to go worthless",
+        "lede": "Ardescans could be sitting on millions of crowns in coins that will soon be worthless.",
+        "spin": 0.5,
+        "lean": {
+          "econ": 0,
+          "soc": 0
+        },
+        "gov": -0.2
+      }
+    ]
+  },
+  {
+    "id": "eco-21",
+    "topic": "economy",
+    "importance": 2,
+    "facts": "Oldwater's spa hotels recorded 1.2 million overnight stays this year, up 15%, mostly from Vostra and the Merrow Isles. Hoteliers say they are short of about 600 staff.",
+    "actors": [
+      "institution:the Oldwater Hoteliers' Association",
+      "foreign:Vostra",
+      "foreign:the Merrow Isles"
+    ],
+    "groups": [
+      "shopkeepers",
+      "pensioners",
+      "brokers"
+    ],
+    "slants": [
+      {
+        "id": "straight",
+        "label": "Straight",
+        "headline": "Oldwater spas welcome record 1.2 million guests",
+        "lede": "Oldwater's spa hotels recorded 1.2 million overnight stays this year, up 15%, mostly from Vostra and the Merrow Isles. Hoteliers say they are 600 staff short.",
+        "spin": 0,
+        "lean": {
+          "econ": 0,
+          "soc": 0
+        },
+        "gov": 0
+      },
+      {
+        "id": "warm",
+        "label": "Warm",
+        "headline": "Oldwater's waters work their magic again",
+        "lede": "The old spa town is back in fashion, as visitors from across the region come to take the waters in record numbers.",
+        "spin": 0.15,
+        "lean": {
+          "econ": 0.1,
+          "soc": 0.3
+        },
+        "gov": 0.1
+      },
+      {
+        "id": "business",
+        "label": "For business",
+        "headline": "Hotels can't find staff to meet record demand",
+        "lede": "Oldwater's hoteliers have the guests but not the hands, with 600 posts unfilled in a record season.",
+        "spin": 0.2,
+        "lean": {
+          "econ": 0.5,
+          "soc": 0
+        },
+        "gov": -0.2
+      },
+      {
+        "id": "grumble",
+        "label": "Grumbling",
+        "headline": "Tourists crowd locals out of Oldwater",
+        "lede": "Oldwater's pensioners can hardly find a bench in the park, as 1.2 million visitors swamp their quiet town.",
+        "spin": 0.55,
+        "lean": {
+          "econ": -0.2,
+          "soc": 0.5
+        },
+        "gov": -0.1
+      }
+    ]
+  },
+  {
+    "id": "eco-22",
+    "topic": "economy",
+    "importance": 3,
+    "facts": "The energy regulator approved an 8% rise in household electricity tariffs from February, taking the average bill to 1,640 crowns a year. Power companies cited higher gas prices.",
+    "actors": [
+      "institution:the Energy Regulator",
+      "company:Ardescan Power",
+      "company:Northline Energy"
+    ],
+    "groups": [
+      "pensioners",
+      "carers",
+      "shopkeepers",
+      "brokers"
+    ],
+    "slants": [
+      {
+        "id": "straight",
+        "label": "Straight",
+        "headline": "Household power bills to rise 8% in February",
+        "lede": "The energy regulator approved an 8% rise in household electricity tariffs from February, taking the average bill to 1,640 crowns a year. Power companies blamed gas prices.",
+        "spin": 0,
+        "lean": {
+          "econ": 0,
+          "soc": 0
+        },
+        "gov": 0
+      },
+      {
+        "id": "households",
+        "label": "For households",
+        "headline": "Power firms hike bills again as winter bites",
+        "lede": "Households will pay 1,640 crowns a year to keep the lights on, after power companies won another rise.",
+        "spin": 0.25,
+        "lean": {
+          "econ": -0.5,
+          "soc": 0.1
+        },
+        "gov": -0.2
+      },
+      {
+        "id": "business",
+        "label": "For business",
+        "headline": "Gas costs leave power firms no choice",
+        "lede": "Power companies say dearer gas leaves them no option but to pass on an 8% rise, and the regulator agreed.",
+        "spin": 0.2,
+        "lean": {
+          "econ": 0.6,
+          "soc": 0
+        },
+        "gov": 0.1
+      },
+      {
+        "id": "anti-gov",
+        "label": "Against the government",
+        "headline": "Bills rise 8% while {pm} stays silent",
+        "lede": "The regulator waved through another rise in power bills, and Prime Minister {pm} did nothing to stop it.",
+        "spin": 0.55,
+        "lean": {
+          "econ": -0.2,
+          "soc": 0
+        },
+        "gov": -0.7
+      }
+    ]
+  }
+]

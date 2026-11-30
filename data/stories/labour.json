@@ -1,0 +1,1602 @@
+[
+  {
+    "id": "lab-01",
+    "topic": "labour",
+    "importance": 5,
+    "facts": "Port Selden's dockworkers walked out over automated cranes and a 6% pay claim; the Harbour Board has offered 3.5%. About 40 ships are waiting offshore, and the labour ministry has offered to mediate.",
+    "actors": [
+      "group:dockworkers",
+      "institution:the Harbour Board",
+      "institution:the Harbour Workers' Union",
+      "government"
+    ],
+    "groups": [
+      "dockworkers",
+      "shopkeepers",
+      "brokers",
+      "farmers",
+      "officials"
+    ],
+    "slants": [
+      {
+        "id": "straight",
+        "label": "Straight",
+        "headline": "Dock strike leaves 40 ships waiting off Port Selden",
+        "lede": "Dockworkers walked out over automated cranes and a 6% pay claim, against the Harbour Board's offer of 3.5%. Some 40 ships are waiting and the labour ministry has offered to mediate.",
+        "spin": 0,
+        "lean": {
+          "econ": 0,
+          "soc": 0
+        },
+        "gov": 0
+      },
+      {
+        "id": "workers",
+        "label": "For the workers",
+        "headline": "Dockers stand firm for fair pay and their jobs",
+        "lede": "Port Selden's dockers have put down their hooks rather than watch machines take their jobs and prices eat their wages.",
+        "spin": 0.2,
+        "lean": {
+          "econ": -0.7,
+          "soc": 0.1
+        },
+        "gov": -0.2
+      },
+      {
+        "id": "business",
+        "label": "For business",
+        "headline": "Dock strike holds the nation's trade to ransom",
+        "lede": "Forty ships and their cargoes sit idle off Port Selden while the dockers' union holds out for twice what the Harbour Board can afford.",
+        "spin": 0.35,
+        "lean": {
+          "econ": 0.6,
+          "soc": 0.3
+        },
+        "gov": 0
+      },
+      {
+        "id": "panic",
+        "label": "Sensational",
+        "headline": "Shelves empty as ships rot off Port Selden",
+        "lede": "Shoppers face bare shelves as the dock strike strangles the country's supplies and cargoes spoil in the holds.",
+        "spin": 0.65,
+        "lean": {
+          "econ": 0.2,
+          "soc": 0.3
+        },
+        "gov": -0.2
+      },
+      {
+        "id": "pro-gov",
+        "label": "For the government",
+        "headline": "Ministry offers to bring dock dispute to an end",
+        "lede": "The labour ministry stepped in to offer mediation in the dock dispute, as Prime Minister {pm}'s government urged both sides back to the table.",
+        "spin": 0.15,
+        "lean": "gov",
+        "gov": 0.6
+      }
+    ],
+    "when": {
+      "flags": [
+        "strike"
+      ]
+    }
+  },
+  {
+    "id": "lab-02",
+    "topic": "labour",
+    "importance": 4,
+    "facts": "A 48-hour strike by Ardescan Rail's drivers cancelled about 80% of trains, leaving the Fennick junction idle. The drivers' union says new rosters leave drivers dangerously tired; Ardescan Rail says they meet all safety rules.",
+    "actors": [
+      "institution:Ardescan Rail",
+      "institution:the Drivers' Union",
+      "group:officials"
+    ],
+    "groups": [
+      "officials",
+      "students",
+      "shopkeepers",
+      "brokers",
+      "dockworkers"
+    ],
+    "slants": [
+      {
+        "id": "straight",
+        "label": "Straight",
+        "headline": "Rail drivers' strike halts 80% of trains",
+        "lede": "A 48-hour drivers' strike cancelled about 80% of Ardescan Rail's trains. The union says new rosters leave drivers dangerously tired; the railway says they meet safety rules.",
+        "spin": 0,
+        "lean": {
+          "econ": 0,
+          "soc": 0
+        },
+        "gov": 0
+      },
+      {
+        "id": "workers",
+        "label": "For the workers",
+        "headline": "Exhausted drivers say rosters put passengers at risk",
+        "lede": "Train drivers walked out to protest rosters they say leave them too tired to drive safely, a risk to every passenger.",
+        "spin": 0.25,
+        "lean": {
+          "econ": -0.6,
+          "soc": 0
+        },
+        "gov": -0.1
+      },
+      {
+        "id": "commuters",
+        "label": "For commuters",
+        "headline": "Commuters stranded again by the rail union",
+        "lede": "Thousands of commuters were left on cold platforms yesterday as the drivers' union shut down four trains in five.",
+        "spin": 0.3,
+        "lean": {
+          "econ": 0.5,
+          "soc": 0.3
+        },
+        "gov": 0
+      },
+      {
+        "id": "order",
+        "label": "Law and order",
+        "headline": "Time to ban strikes on vital railways",
+        "lede": "A selfish walkout over rosters that meet every safety rule has frozen the nation's railways. Essential services should not be held hostage.",
+        "spin": 0.5,
+        "lean": {
+          "econ": 0.6,
+          "soc": 0.7
+        },
+        "gov": 0.1
+      },
+      {
+        "id": "anti-gov",
+        "label": "Against the government",
+        "headline": "{pm} looks on as the railways grind to a halt",
+        "lede": "With four trains in five cancelled, Prime Minister {pm}'s government has offered neither drivers nor passengers any way out.",
+        "spin": 0.4,
+        "lean": {
+          "econ": 0,
+          "soc": 0
+        },
+        "gov": -0.7
+      }
+    ],
+    "when": {
+      "flags": [
+        "strike"
+      ]
+    }
+  },
+  {
+    "id": "lab-03",
+    "topic": "labour",
+    "importance": 4,
+    "facts": "Nurses at Kessick General and four other hospitals held a 24-hour strike, with emergency cover kept in place. They are seeking an 8% rise; the health ministry has offered 4%, which it calls fair and affordable.",
+    "actors": [
+      "group:carers",
+      "institution:Kessick General Hospital",
+      "government"
+    ],
+    "groups": [
+      "carers",
+      "pensioners",
+      "officials",
+      "students"
+    ],
+    "slants": [
+      {
+        "id": "straight",
+        "label": "Straight",
+        "headline": "Nurses walk out for 24 hours at five hospitals",
+        "lede": "Nurses at five hospitals held a 24-hour strike with emergency cover in place. They want 8%; the health ministry has offered 4%.",
+        "spin": 0,
+        "lean": {
+          "econ": 0,
+          "soc": 0
+        },
+        "gov": 0
+      },
+      {
+        "id": "nurses",
+        "label": "For the nurses",
+        "headline": "Nurses driven to the picket line by years of squeeze",
+        "lede": "Nurses who kept the wards running through every crisis have been driven onto picket lines by an offer that does not keep up with prices.",
+        "spin": 0.3,
+        "lean": {
+          "econ": -0.6,
+          "soc": -0.2
+        },
+        "gov": -0.6
+      },
+      {
+        "id": "patients",
+        "label": "For patients",
+        "headline": "Patients pay the price of nurses' walkout",
+        "lede": "Patients at five hospitals saw operations put off yesterday as nurses walked out over pay.",
+        "spin": 0.4,
+        "lean": {
+          "econ": 0.4,
+          "soc": 0.5
+        },
+        "gov": 0.2
+      },
+      {
+        "id": "pro-gov",
+        "label": "For the government",
+        "headline": "4% offer is fair and affordable, ministry says",
+        "lede": "The health ministry says its 4% offer is fair to nurses and affordable for taxpayers, and urged the union to return to talks.",
+        "spin": 0.15,
+        "lean": "gov",
+        "gov": 0.7
+      },
+      {
+        "id": "panic",
+        "label": "Sensational",
+        "headline": "Wards abandoned as nurses strike",
+        "lede": "Patients were left alone on wards across the country as nurses walked out.",
+        "spin": 0.8,
+        "lean": {
+          "econ": 0.3,
+          "soc": 0.4
+        },
+        "gov": 0.1
+      }
+    ],
+    "when": {
+      "flags": [
+        "strike"
+      ]
+    }
+  },
+  {
+    "id": "lab-04",
+    "topic": "labour",
+    "importance": 4,
+    "facts": "About 20,000 people marched through Port Selden against plans to raise the pension age from 65 to 67. Police made 11 arrests after scuffles near the Assembly; organisers say the march was peaceful. Ministers say the change is needed to keep pensions affordable.",
+    "actors": [
+      "group:pensioners",
+      "institution:the Selden Constabulary",
+      "government"
+    ],
+    "groups": [
+      "pensioners",
+      "dockworkers",
+      "carers",
+      "students",
+      "officials"
+    ],
+    "slants": [
+      {
+        "id": "straight",
+        "label": "Straight",
+        "headline": "20,000 march against higher pension age",
+        "lede": "About 20,000 people marched through Port Selden against raising the pension age to 67. Police made 11 arrests after scuffles near the Assembly.",
+        "spin": 0,
+        "lean": {
+          "econ": 0,
+          "soc": 0
+        },
+        "gov": 0
+      },
+      {
+        "id": "workers",
+        "label": "For the workers",
+        "headline": "Workers fill the capital to defend their pensions",
+        "lede": "Twenty thousand workers and pensioners marched through Port Selden to say two more years of work is too much to ask.",
+        "spin": 0.15,
+        "lean": {
+          "econ": -0.6,
+          "soc": -0.1
+        },
+        "gov": -0.5
+      },
+      {
+        "id": "order",
+        "label": "Law and order",
+        "headline": "Arrests as pension march turns rowdy",
+        "lede": "Police made 11 arrests yesterday as a pension march through the capital turned to scuffles outside the Assembly.",
+        "spin": 0.4,
+        "lean": {
+          "econ": 0.3,
+          "soc": 0.7
+        },
+        "gov": 0.4
+      },
+      {
+        "id": "liberty",
+        "label": "For civil liberties",
+        "headline": "Police heavy-handed with peaceful pension marchers",
+        "lede": "Organisers accused police of treating a peaceful march as a riot, after 11 people were arrested near the Assembly.",
+        "spin": 0.45,
+        "lean": {
+          "econ": -0.3,
+          "soc": -0.7
+        },
+        "gov": -0.4
+      },
+      {
+        "id": "pro-gov",
+        "label": "For the government",
+        "headline": "Later pensions will keep the system alive, ministers say",
+        "lede": "Ministers say raising the pension age to 67 is the only way to keep pensions affordable for the young people marching today.",
+        "spin": 0.15,
+        "lean": "gov",
+        "gov": 0.8
+      }
+    ],
+    "when": {
+      "flags": [
+        "protest"
+      ]
+    }
+  },
+  {
+    "id": "lab-05",
+    "topic": "labour",
+    "importance": 3,
+    "facts": "Some 600 delivery riders for the app firm Dashwell blocked roads in central Port Selden for three hours, demanding at least 6 crowns per delivery. Dashwell says its riders are self-employed and earn 14 crowns an hour on average.",
+    "actors": [
+      "company:Dashwell",
+      "group:students"
+    ],
+    "groups": [
+      "students",
+      "shopkeepers",
+      "brokers",
+      "dockworkers"
+    ],
+    "slants": [
+      {
+        "id": "straight",
+        "label": "Straight",
+        "headline": "Delivery riders block capital's streets over pay",
+        "lede": "About 600 Dashwell delivery riders blocked central Port Selden for three hours, demanding 6 crowns per delivery. Dashwell says riders earn 14 crowns an hour on average.",
+        "spin": 0,
+        "lean": {
+          "econ": 0,
+          "soc": 0
+        },
+        "gov": 0
+      },
+      {
+        "id": "workers",
+        "label": "For the workers",
+        "headline": "Riders rise up against the app that runs their lives",
+        "lede": "The riders who bring the capital its dinner took to the streets yesterday to demand a fair price for every delivery.",
+        "spin": 0.25,
+        "lean": {
+          "econ": -0.7,
+          "soc": -0.2
+        },
+        "gov": 0
+      },
+      {
+        "id": "business",
+        "label": "For business",
+        "headline": "Riders' blockade paralyses city centre",
+        "lede": "Shops and offices in central Port Selden were cut off for three hours as delivery riders blocked the roads.",
+        "spin": 0.35,
+        "lean": {
+          "econ": 0.5,
+          "soc": 0.4
+        },
+        "gov": 0.1
+      },
+      {
+        "id": "market",
+        "label": "For the market",
+        "headline": "Riders on 14 crowns an hour block the roads",
+        "lede": "Dashwell's riders are self-employed and earn well above the minimum wage, so why are they blocking the roads?",
+        "spin": 0.5,
+        "lean": {
+          "econ": 0.7,
+          "soc": -0.3
+        },
+        "gov": 0
+      }
+    ],
+    "when": {
+      "flags": [
+        "protest"
+      ]
+    }
+  },
+  {
+    "id": "lab-06",
+    "topic": "labour",
+    "importance": 4,
+    "facts": "Corvane Mills in Kessick is installing automated looms and will cut 340 of its 1,100 weaving jobs over two years. The company is offering retraining as machine technicians to 120 of them.",
+    "actors": [
+      "company:Corvane Mills",
+      "group:dockworkers"
+    ],
+    "groups": [
+      "dockworkers",
+      "shopkeepers",
+      "brokers",
+      "students"
+    ],
+    "slants": [
+      {
+        "id": "straight",
+        "label": "Straight",
+        "headline": "Corvane Mills to replace 340 weavers with machines",
+        "lede": "Corvane Mills will cut 340 of its 1,100 weaving jobs in Kessick over two years as it installs automated looms. It is offering 120 of them retraining as technicians.",
+        "spin": 0,
+        "lean": {
+          "econ": 0,
+          "soc": 0
+        },
+        "gov": 0
+      },
+      {
+        "id": "workers",
+        "label": "For the workers",
+        "headline": "Machines take the bread from 340 Kessick families",
+        "lede": "Kessick's weavers learned yesterday that 340 of them will be replaced by machines, with retraining for barely a third.",
+        "spin": 0.2,
+        "lean": {
+          "econ": -0.7,
+          "soc": 0.2
+        },
+        "gov": -0.2
+      },
+      {
+        "id": "business",
+        "label": "For business",
+        "headline": "Corvane modernises to stay in the game",
+        "lede": "Corvane Mills is investing in new looms to keep Kessick weaving competitive, and will train 120 staff to run them.",
+        "spin": 0.2,
+        "lean": {
+          "econ": 0.7,
+          "soc": -0.1
+        },
+        "gov": 0.1
+      },
+      {
+        "id": "hopeful",
+        "label": "Hopeful",
+        "headline": "Corvane weavers retrain for the jobs of tomorrow",
+        "lede": "Kessick's weavers are swapping shuttles for screens as Corvane Mills trains its workforce for the automated age.",
+        "spin": 0.5,
+        "lean": {
+          "econ": 0.4,
+          "soc": -0.2
+        },
+        "gov": 0.3
+      },
+      {
+        "id": "anti-gov",
+        "label": "Against the government",
+        "headline": "Kessick abandoned as the robots move in",
+        "lede": "{opp} deputies say Kessick has been left to fend for itself as Corvane's machines replace 340 weavers and the government shrugs.",
+        "spin": 0.4,
+        "lean": {
+          "econ": -0.3,
+          "soc": 0.3
+        },
+        "gov": -0.6
+      }
+    ]
+  },
+  {
+    "id": "lab-07",
+    "topic": "labour",
+    "importance": 4,
+    "facts": "The Low Pay Board recommended raising the minimum wage from 11.40 to 12.10 crowns an hour from April, a 6% rise covering about 280,000 workers. The Small Firms Council warned some employers would cut hours.",
+    "actors": [
+      "institution:the Low Pay Board",
+      "institution:the Small Firms Council",
+      "group:shopkeepers"
+    ],
+    "groups": [
+      "shopkeepers",
+      "dockworkers",
+      "carers",
+      "students",
+      "brokers"
+    ],
+    "slants": [
+      {
+        "id": "straight",
+        "label": "Straight",
+        "headline": "Minimum wage to rise 6% to 12.10 crowns",
+        "lede": "The Low Pay Board recommended a minimum wage of 12.10 crowns an hour from April, up from 11.40, covering about 280,000 workers. Small firms warned of cuts to hours.",
+        "spin": 0,
+        "lean": {
+          "econ": 0,
+          "soc": 0
+        },
+        "gov": 0
+      },
+      {
+        "id": "workers",
+        "label": "For the workers",
+        "headline": "Pay rise for 280,000 of the lowest paid",
+        "lede": "Cleaners, shop assistants and care workers will take home more from April, as the minimum wage rises 6%.",
+        "spin": 0.15,
+        "lean": {
+          "econ": -0.5,
+          "soc": 0
+        },
+        "gov": 0.3
+      },
+      {
+        "id": "business",
+        "label": "For business",
+        "headline": "Wage rise could cost hours, small firms warn",
+        "lede": "Small employers say a 6% rise in the minimum wage will force them to cut hours for the very workers it is meant to help.",
+        "spin": 0.2,
+        "lean": {
+          "econ": 0.6,
+          "soc": 0.1
+        },
+        "gov": -0.2
+      },
+      {
+        "id": "left",
+        "label": "For the low paid",
+        "headline": "A rise that still won't pay the rent",
+        "lede": "At 12.10 crowns an hour, a full-time worker in Port Selden will still struggle to cover a two-room flat.",
+        "spin": 0.4,
+        "lean": {
+          "econ": -0.7,
+          "soc": -0.1
+        },
+        "gov": -0.4
+      },
+      {
+        "id": "market",
+        "label": "For the market",
+        "headline": "Wage rule will shut the corner shop",
+        "lede": "Thousands of small shops will close their doors rather than pay the new minimum wage.",
+        "spin": 0.65,
+        "lean": {
+          "econ": 0.8,
+          "soc": 0.2
+        },
+        "gov": -0.3
+      }
+    ]
+  },
+  {
+    "id": "lab-08",
+    "topic": "labour",
+    "importance": 2,
+    "facts": "The number of apprenticeships rose 14% to 38,000 this year, most in building trades and engineering. Women make up one apprentice in six.",
+    "actors": [
+      "institution:the Skills Council",
+      "group:students"
+    ],
+    "groups": [
+      "students",
+      "shopkeepers",
+      "carers",
+      "dockworkers"
+    ],
+    "slants": [
+      {
+        "id": "straight",
+        "label": "Straight",
+        "headline": "Apprenticeships up 14% to 38,000",
+        "lede": "Apprenticeships rose 14% to 38,000 this year, mostly in building and engineering. One apprentice in six is a woman.",
+        "spin": 0,
+        "lean": {
+          "econ": 0,
+          "soc": 0
+        },
+        "gov": 0
+      },
+      {
+        "id": "traditional",
+        "label": "Traditional",
+        "headline": "Young Ardescans return to the trades",
+        "lede": "Bricklaying, welding and wiring are back in fashion, as 38,000 young Ardescans learn a trade on the job.",
+        "spin": 0.15,
+        "lean": {
+          "econ": 0.2,
+          "soc": 0.5
+        },
+        "gov": 0.1
+      },
+      {
+        "id": "equality",
+        "label": "For equality",
+        "headline": "Only one apprentice in six is a woman",
+        "lede": "The apprenticeship boom is leaving young women behind: they hold just one place in six.",
+        "spin": 0.2,
+        "lean": {
+          "econ": -0.3,
+          "soc": -0.6
+        },
+        "gov": -0.2
+      },
+      {
+        "id": "scornful",
+        "label": "Scornful",
+        "headline": "Apprentice boom built on cheap labour",
+        "lede": "Employers have found a new way to pay young people less than a full wage, and they call it an apprenticeship.",
+        "spin": 0.6,
+        "lean": {
+          "econ": -0.6,
+          "soc": 0
+        },
+        "gov": -0.3
+      }
+    ]
+  },
+  {
+    "id": "lab-09",
+    "topic": "labour",
+    "importance": 2,
+    "facts": "Workers at the bankrupt Tallis shoe factory in Fennick have bought it as a cooperative, pooling 2 million crowns of savings with a loan from the Kessick Cooperative Bank. All 85 jobs are kept.",
+    "actors": [
+      "company:Tallis Shoes",
+      "institution:the Kessick Cooperative Bank",
+      "group:shopkeepers"
+    ],
+    "groups": [
+      "shopkeepers",
+      "dockworkers",
+      "brokers"
+    ],
+    "slants": [
+      {
+        "id": "straight",
+        "label": "Straight",
+        "headline": "Fennick shoe workers buy their own factory",
+        "lede": "Workers at the bankrupt Tallis shoe factory in Fennick have bought it as a cooperative with 2 million crowns of savings and a bank loan, keeping all 85 jobs.",
+        "spin": 0,
+        "lean": {
+          "econ": 0,
+          "soc": 0
+        },
+        "gov": 0
+      },
+      {
+        "id": "workers",
+        "label": "For the workers",
+        "headline": "Workers rescue Tallis where the bosses failed",
+        "lede": "The owners ran Tallis into the ground; now the people who make the shoes will run it themselves.",
+        "spin": 0.25,
+        "lean": {
+          "econ": -0.6,
+          "soc": -0.2
+        },
+        "gov": 0
+      },
+      {
+        "id": "warm",
+        "label": "Sympathetic",
+        "headline": "Shoemakers stake their savings on their factory",
+        "lede": "Eighty-five Fennick shoemakers have put their savings on the line to keep the lights on at the factory where many have worked all their lives.",
+        "spin": 0.15,
+        "lean": {
+          "econ": -0.1,
+          "soc": 0.3
+        },
+        "gov": 0
+      },
+      {
+        "id": "market",
+        "label": "For the market",
+        "headline": "Co-op bet on failed shoe firm looks risky",
+        "lede": "Workers have poured their savings into a factory that has already gone bust once. Good luck to them; they will need it.",
+        "spin": 0.5,
+        "lean": {
+          "econ": 0.6,
+          "soc": 0
+        },
+        "gov": 0
+      }
+    ]
+  },
+  {
+    "id": "lab-10",
+    "topic": "labour",
+    "importance": 4,
+    "facts": "The government introduced a bill requiring a 50% turnout for strike ballots to be valid and a minimum service on railways and in hospitals during strikes. Unions say it would make most legal strikes impossible.",
+    "actors": [
+      "government",
+      "group:dockworkers",
+      "group:carers"
+    ],
+    "groups": [
+      "dockworkers",
+      "carers",
+      "officials",
+      "brokers",
+      "students"
+    ],
+    "slants": [
+      {
+        "id": "straight",
+        "label": "Straight",
+        "headline": "Bill sets 50% turnout rule for strike ballots",
+        "lede": "A government bill would require a 50% turnout for strike ballots and a minimum service on railways and in hospitals during strikes. Unions say it would make most strikes impossible.",
+        "spin": 0,
+        "lean": {
+          "econ": 0,
+          "soc": 0
+        },
+        "gov": 0
+      },
+      {
+        "id": "pro-gov",
+        "label": "For the government",
+        "headline": "{pm} moves to keep trains and hospitals running",
+        "lede": "Prime Minister {pm}'s bill will make sure no strike can again shut the railways or empty the hospital wards.",
+        "spin": 0.2,
+        "lean": {
+          "econ": 0.5,
+          "soc": 0.5
+        },
+        "gov": 0.8
+      },
+      {
+        "id": "workers",
+        "label": "For the workers",
+        "headline": "Strike bill would gut the right to strike, unions warn",
+        "lede": "Unions say {gov}'s bill would make most lawful strikes impossible and leave workers with no way to say no.",
+        "spin": 0.15,
+        "lean": {
+          "econ": -0.7,
+          "soc": -0.3
+        },
+        "gov": -0.8
+      },
+      {
+        "id": "liberty",
+        "label": "For civil liberties",
+        "headline": "Strike curbs are an attack on free assembly",
+        "lede": "The right to withdraw one's labour is among the oldest freedoms Ardescans have, and this bill takes a knife to it.",
+        "spin": 0.35,
+        "lean": {
+          "econ": -0.3,
+          "soc": -0.8
+        },
+        "gov": -0.6
+      },
+      {
+        "id": "business",
+        "label": "For business",
+        "headline": "The end of the wildcat strike is in sight",
+        "lede": "No more walkouts called by a noisy minority: the strike bill puts an end to the wildcat chaos firms have endured.",
+        "spin": 0.5,
+        "lean": {
+          "econ": 0.7,
+          "soc": 0.3
+        },
+        "gov": 0.6
+      }
+    ],
+    "when": {
+      "govEcon": [
+        0.2,
+        1
+      ]
+    }
+  },
+  {
+    "id": "lab-11",
+    "topic": "labour",
+    "importance": 4,
+    "facts": "The government launched a 1.4 billion crown public works programme to rebuild the Fennick viaduct, 30 schools and the Saltreach sea walls. It aims to create 18,000 jobs over three years.",
+    "actors": [
+      "government",
+      "group:dockworkers"
+    ],
+    "groups": [
+      "dockworkers",
+      "carers",
+      "brokers",
+      "officials",
+      "shopkeepers"
+    ],
+    "slants": [
+      {
+        "id": "straight",
+        "label": "Straight",
+        "headline": "1.4 billion public works plan aims at 18,000 jobs",
+        "lede": "A 1.4 billion crown public works programme will rebuild the Fennick viaduct, 30 schools and the Saltreach sea walls, aiming at 18,000 jobs over three years.",
+        "spin": 0,
+        "lean": {
+          "econ": 0,
+          "soc": 0
+        },
+        "gov": 0
+      },
+      {
+        "id": "pro-gov",
+        "label": "For the government",
+        "headline": "{pm} puts Ardesca back to work building",
+        "lede": "Prime Minister {pm} launched a plan to put 18,000 Ardescans to work rebuilding schools, bridges and sea walls.",
+        "spin": 0.2,
+        "lean": {
+          "econ": -0.6,
+          "soc": 0.1
+        },
+        "gov": 0.9
+      },
+      {
+        "id": "market",
+        "label": "For the market",
+        "headline": "Borrowed billions for jobs that won't last",
+        "lede": "The 1.4 billion crown programme will create jobs only as long as the money lasts, and taxpayers will be paying for it long after.",
+        "spin": 0.35,
+        "lean": {
+          "econ": 0.6,
+          "soc": 0
+        },
+        "gov": -0.6
+      },
+      {
+        "id": "local",
+        "label": "Local pride",
+        "headline": "Fennick viaduct and 30 schools to be rebuilt",
+        "lede": "The old Fennick viaduct, 30 crumbling schools and the Saltreach sea walls will finally get the repairs local people have demanded for years.",
+        "spin": 0.15,
+        "lean": {
+          "econ": -0.1,
+          "soc": 0.4
+        },
+        "gov": 0.4
+      },
+      {
+        "id": "scornful",
+        "label": "Scornful",
+        "headline": "{pm}'s make-work scheme: dig a hole, fill it in",
+        "lede": "The government's answer to every problem is to spend money, and its public works plan is the most expensive answer yet.",
+        "spin": 0.7,
+        "lean": {
+          "econ": 0.7,
+          "soc": 0.1
+        },
+        "gov": -0.8
+      }
+    ],
+    "when": {
+      "govEcon": [
+        -1,
+        -0.2
+      ]
+    }
+  },
+  {
+    "id": "lab-12",
+    "topic": "labour",
+    "importance": 3,
+    "facts": "Vellacott Motors put 2,600 workers at its Fennick plant on a three-day week for three months after orders fell 30%. The company says no jobs will be cut for now.",
+    "actors": [
+      "company:Vellacott Motors",
+      "group:dockworkers"
+    ],
+    "groups": [
+      "dockworkers",
+      "shopkeepers",
+      "brokers"
+    ],
+    "slants": [
+      {
+        "id": "straight",
+        "label": "Straight",
+        "headline": "Vellacott Motors moves 2,600 to a three-day week",
+        "lede": "Vellacott Motors put 2,600 Fennick workers on a three-day week for three months after orders fell 30%. It says no jobs will be cut for now.",
+        "spin": 0,
+        "lean": {
+          "econ": 0,
+          "soc": 0
+        },
+        "gov": 0
+      },
+      {
+        "id": "workers",
+        "label": "For the workers",
+        "headline": "Car workers pay for the slump with lost wages",
+        "lede": "Vellacott's car workers will lose two days' pay a week as the company passes the cost of the slump down the line.",
+        "spin": 0.2,
+        "lean": {
+          "econ": -0.6,
+          "soc": 0
+        },
+        "gov": -0.2
+      },
+      {
+        "id": "business",
+        "label": "For business",
+        "headline": "Short weeks save jobs at Vellacott",
+        "lede": "Vellacott is keeping all 2,600 workers on the books through the downturn, sharing out the work instead of the pink slips.",
+        "spin": 0.2,
+        "lean": {
+          "econ": 0.5,
+          "soc": 0.1
+        },
+        "gov": 0.1
+      },
+      {
+        "id": "panic",
+        "label": "Sensational",
+        "headline": "Vellacott on the brink as orders crash",
+        "lede": "Ardesca's biggest carmaker is fighting for survival after its orders collapsed.",
+        "spin": 0.6,
+        "lean": {
+          "econ": 0,
+          "soc": 0
+        },
+        "gov": -0.3
+      }
+    ],
+    "when": {
+      "flags": [
+        "slump"
+      ]
+    }
+  },
+  {
+    "id": "lab-13",
+    "topic": "labour",
+    "importance": 3,
+    "facts": "The High Bench ruled that Port Selden's school cleaners, mostly women, must be paid the same as its caretakers, mostly men. About 1,400 workers are owed up to 9,000 crowns each in back pay; the city puts the bill at 12 million crowns.",
+    "actors": [
+      "institution:the High Bench",
+      "institution:Port Selden City Council",
+      "group:carers"
+    ],
+    "groups": [
+      "carers",
+      "officials",
+      "students",
+      "pensioners"
+    ],
+    "slants": [
+      {
+        "id": "straight",
+        "label": "Straight",
+        "headline": "High Bench orders equal pay for school cleaners",
+        "lede": "The High Bench ruled that Port Selden's school cleaners must be paid the same as its caretakers. About 1,400 workers are owed back pay; the city puts the bill at 12 million crowns.",
+        "spin": 0,
+        "lean": {
+          "econ": 0,
+          "soc": 0
+        },
+        "gov": 0
+      },
+      {
+        "id": "equality",
+        "label": "For equality",
+        "headline": "Cleaners win their fight for fair pay at last",
+        "lede": "The women who clean Port Selden's schools have won the same pay as the men who mend them, and up to 9,000 crowns each in back pay.",
+        "spin": 0.15,
+        "lean": {
+          "econ": -0.5,
+          "soc": -0.5
+        },
+        "gov": 0
+      },
+      {
+        "id": "taxpayer",
+        "label": "For the taxpayer",
+        "headline": "Pay ruling leaves capital with 12 million crown bill",
+        "lede": "Port Selden's ratepayers face a 12 million crown bill after the High Bench ruled on cleaners' pay.",
+        "spin": 0.2,
+        "lean": {
+          "econ": 0.5,
+          "soc": 0.3
+        },
+        "gov": 0
+      },
+      {
+        "id": "scornful",
+        "label": "Scornful",
+        "headline": "Judges rewrite pay rules and send ratepayers the bill",
+        "lede": "Unelected judges have decided what a cleaner is worth, and left the city's ratepayers to find the money.",
+        "spin": 0.5,
+        "lean": {
+          "econ": 0.5,
+          "soc": 0.6
+        },
+        "gov": 0
+      }
+    ]
+  },
+  {
+    "id": "lab-14",
+    "topic": "labour",
+    "importance": 2,
+    "facts": "The civil service has ordered officials back to their desks four days a week from February; about 40% now work mostly from home. The ministry says teamwork has suffered; the officials' union objects.",
+    "actors": [
+      "government",
+      "group:officials",
+      "institution:the Civil Service Union"
+    ],
+    "groups": [
+      "officials",
+      "brokers",
+      "shopkeepers"
+    ],
+    "slants": [
+      {
+        "id": "straight",
+        "label": "Straight",
+        "headline": "Civil servants ordered back to desks four days a week",
+        "lede": "Officials must work from their offices four days a week from February. About 40% now work mostly from home; the union objects.",
+        "spin": 0,
+        "lean": {
+          "econ": 0,
+          "soc": 0
+        },
+        "gov": 0
+      },
+      {
+        "id": "pro-gov",
+        "label": "For the government",
+        "headline": "Officials back where the public can find them",
+        "lede": "The government wants officials back at their desks, saying teamwork and public service have suffered from empty offices.",
+        "spin": 0.2,
+        "lean": "gov",
+        "gov": 0.7
+      },
+      {
+        "id": "officials",
+        "label": "For the officials",
+        "headline": "Officials ordered back for no good reason, union says",
+        "lede": "The officials' union says the order ignores years of good work done from home and will cost staff hours on the road.",
+        "spin": 0.35,
+        "lean": {
+          "econ": -0.3,
+          "soc": -0.5
+        },
+        "gov": -0.6
+      },
+      {
+        "id": "shopkeepers",
+        "label": "For shopkeepers",
+        "headline": "City cafés cheer the return of the office crowd",
+        "lede": "Sandwich bars and cafés near the ministries are counting the days until February, when the office crowd returns.",
+        "spin": 0.2,
+        "lean": {
+          "econ": 0.5,
+          "soc": 0.1
+        },
+        "gov": 0.3
+      },
+      {
+        "id": "scornful",
+        "label": "Scornful",
+        "headline": "Slippers off: the long holiday ends for officials",
+        "lede": "The long working-from-home holiday is over for officials who have spent years drawing a salary from the sofa.",
+        "spin": 0.6,
+        "lean": {
+          "econ": 0.4,
+          "soc": 0.4
+        },
+        "gov": 0.2
+      }
+    ]
+  },
+  {
+    "id": "lab-15",
+    "topic": "labour",
+    "importance": 3,
+    "facts": "Harlow & Brede Construction was fined 180,000 crowns after a crane collapse at a Port Selden building site injured three workers. The Safety Inspectorate found the firm had skipped required inspections; it has since hired an outside inspector.",
+    "actors": [
+      "company:Harlow & Brede Construction",
+      "institution:the Safety Inspectorate",
+      "group:dockworkers"
+    ],
+    "groups": [
+      "dockworkers",
+      "shopkeepers",
+      "officials"
+    ],
+    "slants": [
+      {
+        "id": "straight",
+        "label": "Straight",
+        "headline": "Builder fined 180,000 crowns after crane collapse",
+        "lede": "Harlow & Brede Construction was fined 180,000 crowns after a crane collapse injured three workers. Inspectors found it had skipped required checks.",
+        "spin": 0,
+        "lean": {
+          "econ": 0,
+          "soc": 0
+        },
+        "gov": 0
+      },
+      {
+        "id": "workers",
+        "label": "For the workers",
+        "headline": "Cut corners left three builders in hospital",
+        "lede": "Three builders were hurt when a crane came down on a site where Harlow & Brede had skipped the safety checks the law requires.",
+        "spin": 0.2,
+        "lean": {
+          "econ": -0.6,
+          "soc": 0.1
+        },
+        "gov": 0
+      },
+      {
+        "id": "business",
+        "label": "For business",
+        "headline": "Harlow & Brede tightens checks after fine",
+        "lede": "Harlow & Brede has paid its fine and brought in an outside inspector to make sure such an accident cannot happen again.",
+        "spin": 0.2,
+        "lean": {
+          "econ": 0.5,
+          "soc": 0.2
+        },
+        "gov": 0
+      },
+      {
+        "id": "order",
+        "label": "Law and order",
+        "headline": "Inspectors show their teeth with heavy fine",
+        "lede": "The Safety Inspectorate sent a clear message to builders who cut corners: a 180,000 crown fine.",
+        "spin": 0.2,
+        "lean": {
+          "econ": -0.2,
+          "soc": 0.6
+        },
+        "gov": 0.3
+      },
+      {
+        "id": "panic",
+        "label": "Sensational",
+        "headline": "Death-trap sites all over the capital",
+        "lede": "A crane collapse that hurt three builders is only the latest sign that Port Selden's building sites are accidents waiting to happen.",
+        "spin": 0.7,
+        "lean": {
+          "econ": -0.3,
+          "soc": 0.2
+        },
+        "gov": -0.4
+      }
+    ]
+  },
+  {
+    "id": "lab-16",
+    "topic": "labour",
+    "importance": 3,
+    "facts": "Hauliers say about 4,000 lorry-driver posts are unfilled; the average driver is 54 and a licence costs 3,500 crowns to obtain. The drivers' union says pay has not kept up.",
+    "actors": [
+      "institution:the Road Hauliers' Association",
+      "institution:the Drivers' Union",
+      "group:shopkeepers"
+    ],
+    "groups": [
+      "shopkeepers",
+      "farmers",
+      "dockworkers",
+      "brokers"
+    ],
+    "slants": [
+      {
+        "id": "straight",
+        "label": "Straight",
+        "headline": "Hauliers short of 4,000 lorry drivers",
+        "lede": "About 4,000 lorry-driver posts are unfilled, hauliers say. The average driver is 54 and a licence costs 3,500 crowns; the union says pay has not kept up.",
+        "spin": 0,
+        "lean": {
+          "econ": 0,
+          "soc": 0
+        },
+        "gov": 0
+      },
+      {
+        "id": "workers",
+        "label": "For the workers",
+        "headline": "Pay drivers properly and they will come, union says",
+        "lede": "There is no shortage of drivers, the union says, only a shortage of firms willing to pay them what the job is worth.",
+        "spin": 0.2,
+        "lean": {
+          "econ": -0.6,
+          "soc": 0
+        },
+        "gov": 0
+      },
+      {
+        "id": "business",
+        "label": "For business",
+        "headline": "Licence costs keep young drivers off the road",
+        "lede": "A 3,500 crown licence is keeping young Ardescans out of a trade that badly needs them, hauliers say.",
+        "spin": 0.2,
+        "lean": {
+          "econ": 0.5,
+          "soc": 0
+        },
+        "gov": -0.2
+      },
+      {
+        "id": "panic",
+        "label": "Sensational",
+        "headline": "Empty shelves loom as lorries stand idle",
+        "lede": "Shops could run out of food within weeks, as thousands of lorries stand idle for want of drivers.",
+        "spin": 0.6,
+        "lean": {
+          "econ": 0.1,
+          "soc": 0.3
+        },
+        "gov": -0.3
+      }
+    ]
+  },
+  {
+    "id": "lab-17",
+    "topic": "labour",
+    "importance": 3,
+    "facts": "The main teachers' union voted to refuse unpaid after-hours duties from January in protest at class sizes, which average 31 pupils. Lessons will continue as normal; the education ministry has invited the union to talks.",
+    "actors": [
+      "institution:the Teachers' Union",
+      "group:carers",
+      "government"
+    ],
+    "groups": [
+      "carers",
+      "students",
+      "officials",
+      "pensioners"
+    ],
+    "slants": [
+      {
+        "id": "straight",
+        "label": "Straight",
+        "headline": "Teachers to work to rule over class sizes",
+        "lede": "Teachers will refuse unpaid after-hours duties from January over class sizes averaging 31. Lessons will continue; the ministry has invited the union to talks.",
+        "spin": 0,
+        "lean": {
+          "econ": 0,
+          "soc": 0
+        },
+        "gov": 0
+      },
+      {
+        "id": "teachers",
+        "label": "For the teachers",
+        "headline": "Teachers draw the line at 31 to a class",
+        "lede": "Teachers who have given their evenings for free for years say they can no longer stretch themselves across classes of 31.",
+        "spin": 0.15,
+        "lean": {
+          "econ": -0.5,
+          "soc": -0.3
+        },
+        "gov": -0.4
+      },
+      {
+        "id": "parents",
+        "label": "For parents",
+        "headline": "Families left in the lurch as teachers down tools",
+        "lede": "Parents face chaos from January as teachers walk away from their duties.",
+        "spin": 0.55,
+        "lean": {
+          "econ": 0.4,
+          "soc": 0.5
+        },
+        "gov": 0.2
+      },
+      {
+        "id": "pro-gov",
+        "label": "For the government",
+        "headline": "Ministry opens its door to teachers",
+        "lede": "The education ministry invited the teachers' union to talks, urging it to settle the class-size dispute without harming pupils.",
+        "spin": 0.2,
+        "lean": "gov",
+        "gov": 0.6
+      }
+    ]
+  },
+  {
+    "id": "lab-18",
+    "topic": "labour",
+    "importance": 2,
+    "facts": "Forty firms in Lisle tried a four-day week for six months on the same pay. Thirty-four kept their output steady and will continue; six dropped out early.",
+    "actors": [
+      "institution:Lisle University",
+      "group:students",
+      "group:brokers"
+    ],
+    "groups": [
+      "students",
+      "brokers",
+      "carers",
+      "shopkeepers"
+    ],
+    "slants": [
+      {
+        "id": "straight",
+        "label": "Straight",
+        "headline": "Four-day week: 34 of 40 Lisle firms keep output",
+        "lede": "Thirty-four of 40 Lisle firms that tried a four-day week on full pay kept output steady and will continue; six dropped out.",
+        "spin": 0,
+        "lean": {
+          "econ": 0,
+          "soc": 0
+        },
+        "gov": 0
+      },
+      {
+        "id": "workers",
+        "label": "For the workers",
+        "headline": "The four-day week works, Lisle trial shows",
+        "lede": "Shorter weeks, same pay, same output: the Lisle trial shows working less need not mean doing less.",
+        "spin": 0.3,
+        "lean": {
+          "econ": -0.5,
+          "soc": -0.4
+        },
+        "gov": 0
+      },
+      {
+        "id": "business",
+        "label": "For business",
+        "headline": "Six firms quit four-day week experiment",
+        "lede": "Six of the 40 firms in Lisle's four-day week trial gave it up before the six months were out.",
+        "spin": 0.35,
+        "lean": {
+          "econ": 0.6,
+          "soc": 0.2
+        },
+        "gov": 0
+      },
+      {
+        "id": "scornful",
+        "label": "Scornful",
+        "headline": "Lisle's long weekend is a fad for the comfortable",
+        "lede": "A few dozen offices in a university town take Fridays off, and their fans call it the future of work.",
+        "spin": 0.5,
+        "lean": {
+          "econ": 0.3,
+          "soc": 0.5
+        },
+        "gov": 0
+      }
+    ]
+  },
+  {
+    "id": "lab-19",
+    "topic": "labour",
+    "importance": 2,
+    "facts": "Port Selden's bus drivers accepted a 9% pay rise over two years after talks, without a strike. The city transport board has not said how it will pay for it.",
+    "actors": [
+      "institution:the Port Selden Transport Board",
+      "group:dockworkers"
+    ],
+    "groups": [
+      "dockworkers",
+      "officials",
+      "shopkeepers"
+    ],
+    "slants": [
+      {
+        "id": "straight",
+        "label": "Straight",
+        "headline": "Bus drivers win 9% over two years",
+        "lede": "Port Selden's bus drivers accepted a 9% rise over two years after talks, without a strike. The transport board has not said how it will pay.",
+        "spin": 0,
+        "lean": {
+          "econ": 0,
+          "soc": 0
+        },
+        "gov": 0
+      },
+      {
+        "id": "workers",
+        "label": "For the workers",
+        "headline": "Talks, not strikes, deliver for bus drivers",
+        "lede": "Bus drivers in the capital have won a fair rise across the table without losing a single day's service.",
+        "spin": 0.15,
+        "lean": {
+          "econ": -0.5,
+          "soc": 0
+        },
+        "gov": 0
+      },
+      {
+        "id": "taxpayer",
+        "label": "For the taxpayer",
+        "headline": "Will passengers pay for the drivers' deal?",
+        "lede": "The transport board has agreed a 9% rise without saying where the money will come from, and passengers fear the fare box.",
+        "spin": 0.3,
+        "lean": {
+          "econ": 0.5,
+          "soc": 0.1
+        },
+        "gov": 0
+      },
+      {
+        "id": "panic",
+        "label": "Sensational",
+        "headline": "Bus drivers pocket a bumper 9% rise",
+        "lede": "Bus drivers have walked off with a 9% pay rise while other workers make do with crumbs.",
+        "spin": 0.5,
+        "lean": {
+          "econ": 0.4,
+          "soc": 0.2
+        },
+        "gov": 0
+      }
+    ]
+  },
+  {
+    "id": "lab-20",
+    "topic": "labour",
+    "importance": 1,
+    "facts": "The Harbour Workers' Union elected Ines Kallaway, 44, a former crane operator whose father also worked the docks, as its first woman general secretary.",
+    "actors": [
+      "person:Ines Kallaway, union leader",
+      "institution:the Harbour Workers' Union"
+    ],
+    "groups": [
+      "dockworkers",
+      "carers"
+    ],
+    "slants": [
+      {
+        "id": "straight",
+        "label": "Straight",
+        "headline": "Dockers' union elects its first woman leader",
+        "lede": "The Harbour Workers' Union elected Ines Kallaway, 44, a former crane operator, as its first woman general secretary.",
+        "spin": 0,
+        "lean": {
+          "econ": 0,
+          "soc": 0
+        },
+        "gov": 0
+      },
+      {
+        "id": "warm",
+        "label": "Sympathetic",
+        "headline": "Crane driver's daughter takes the dockers' helm",
+        "lede": "Ines Kallaway grew up on the quays her father worked; now she leads the union that speaks for them.",
+        "spin": 0.15,
+        "lean": {
+          "econ": -0.3,
+          "soc": -0.3
+        },
+        "gov": 0
+      },
+      {
+        "id": "business",
+        "label": "For business",
+        "headline": "Firebrand takes over the docks union",
+        "lede": "Port Selden's employers are bracing for trouble as a hardliner takes charge of the dockers' union.",
+        "spin": 0.55,
+        "lean": {
+          "econ": 0.5,
+          "soc": 0.3
+        },
+        "gov": 0
+      }
+    ]
+  },
+  {
+    "id": "lab-21",
+    "topic": "labour",
+    "importance": 3,
+    "facts": "The Labour Inspectorate found that home-care firm Brightwell Care paid its carers only for time in clients' homes, not travel between them, pushing pay below the minimum wage. About 900 carers are owed 2.1 million crowns; Brightwell says council fees do not cover travel.",
+    "actors": [
+      "company:Brightwell Care",
+      "institution:the Labour Inspectorate",
+      "group:carers"
+    ],
+    "groups": [
+      "carers",
+      "pensioners",
+      "officials"
+    ],
+    "slants": [
+      {
+        "id": "straight",
+        "label": "Straight",
+        "headline": "Care firm owes 900 carers 2.1 million crowns",
+        "lede": "Brightwell Care did not pay carers for travel between clients, pushing pay below the minimum wage, inspectors found. About 900 carers are owed 2.1 million crowns.",
+        "spin": 0,
+        "lean": {
+          "econ": 0,
+          "soc": 0
+        },
+        "gov": 0
+      },
+      {
+        "id": "workers",
+        "label": "For the workers",
+        "headline": "Carers cheated of pay for time on the road",
+        "lede": "Carers who drive from one elderly client to the next were paid nothing for the journey, leaving them below the minimum wage.",
+        "spin": 0.15,
+        "lean": {
+          "econ": -0.6,
+          "soc": 0
+        },
+        "gov": 0
+      },
+      {
+        "id": "business",
+        "label": "For business",
+        "headline": "Council fees squeeze care firms, says Brightwell",
+        "lede": "Brightwell Care says the fees councils pay simply do not stretch to travel time, a problem every care firm faces.",
+        "spin": 0.25,
+        "lean": {
+          "econ": 0.5,
+          "soc": 0
+        },
+        "gov": -0.1
+      },
+      {
+        "id": "panic",
+        "label": "Sensational",
+        "headline": "Care bosses pocketed carers' wages",
+        "lede": "Brightwell Care's bosses lined their pockets with wages owed to the carers looking after Ardesca's elderly.",
+        "spin": 0.6,
+        "lean": {
+          "econ": -0.6,
+          "soc": 0.2
+        },
+        "gov": 0
+      }
+    ]
+  },
+  {
+    "id": "lab-22",
+    "topic": "labour",
+    "importance": 2,
+    "facts": "A report found 46% of teaching staff at Lisle University are on fixed-term contracts of a year or less. The university says flexible contracts let it cope with changing student numbers.",
+    "actors": [
+      "institution:Lisle University",
+      "group:students",
+      "group:carers"
+    ],
+    "groups": [
+      "students",
+      "carers",
+      "officials"
+    ],
+    "slants": [
+      {
+        "id": "straight",
+        "label": "Straight",
+        "headline": "Nearly half of Lisle lecturers on short contracts",
+        "lede": "Some 46% of Lisle University's teaching staff are on contracts of a year or less. The university says it needs flexibility as student numbers change.",
+        "spin": 0,
+        "lean": {
+          "econ": 0,
+          "soc": 0
+        },
+        "gov": 0
+      },
+      {
+        "id": "workers",
+        "label": "For the workers",
+        "headline": "Lisle's lecturers live from term to term",
+        "lede": "Nearly half of those teaching at Lisle do not know if they will have a job next year.",
+        "spin": 0.15,
+        "lean": {
+          "econ": -0.5,
+          "soc": -0.3
+        },
+        "gov": 0
+      },
+      {
+        "id": "university",
+        "label": "For the university",
+        "headline": "Flexible contracts keep Lisle's books balanced",
+        "lede": "Lisle University says short contracts let it match staff to student numbers rather than run up debts.",
+        "spin": 0.2,
+        "lean": {
+          "econ": 0.5,
+          "soc": 0
+        },
+        "gov": 0
+      },
+      {
+        "id": "scornful",
+        "label": "Scornful",
+        "headline": "Lisle degrees taught by temps",
+        "lede": "Students paying for a Lisle degree are being taught by a revolving door of temporary staff.",
+        "spin": 0.55,
+        "lean": {
+          "econ": 0.2,
+          "soc": 0.4
+        },
+        "gov": 0
+      }
+    ]
+  }
+]
