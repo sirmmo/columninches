@@ -1,0 +1,53 @@
+# The relay as a Docker Swarm stack behind Traefik (tools/deploy-relay.sh deploys it).
+# It needs the external secret `openrouter_key` (the OpenRouter API key):
+#   printf %s 'sk-or-v1-...' | docker secret create openrouter_key -
+# Answers are cached in the `cache` volume, so a redeploy does not pay for them again.
+version: "3.8"
+
+services:
+  relay:
+    image: ${RELAY_IMAGE:-columninches-relay:latest}
+    environment:
+      MODEL: anthropic/claude-haiku-5.5
+      OPENAI_BASE_URL: https://openrouter.ai/api/v1
+      # The game's site, local tests, and the platforms the game is published on: Wavedash serves
+      # each game from a subdomain of builds.wavedashcdn.com, itch.io from itch.zone.
+      ALLOWED_ORIGINS: https://ingmmo.com,https://*.builds.wavedashcdn.com,https://*.itch.zone,http://localhost,http://127.0.0.1
+      # Cost limits: requests per IP per window, and calls to the model per day (UTC) for everyone.
+      RATE_PER_IP: "40"
+      RATE_WINDOW_MS: "3600000"
+      DAILY_CAP: "400"
+      UPSTREAM_TIMEOUT_MS: "60000"
+      CACHE_DIR: /data/cache
+      CACHE_MAX: "500"
+    secrets:
+      - openrouter_key            # read from /run/secrets/openrouter_key
+    volumes:
+      - cache:/data
+    networks:
+      - traefik-public
+    deploy:
+      replicas: 1                 # the rate limits are kept in memory: do not scale it out
+      restart_policy:
+        condition: any
+      resources:
+        limits:
+          memory: 256M
+      labels:
+        - traefik.enable=true
+        - traefik.docker.network=traefik-public
+        - traefik.http.routers.columninches.rule=Host(`columninches.fantasymaps.org`)
+        - traefik.http.routers.columninches.entrypoints=websecure
+        - traefik.http.routers.columninches.tls.certresolver=basic
+        - traefik.http.services.columninches.loadbalancer.server.port=8080
+
+secrets:
+  openrouter_key:
+    external: true
+
+networks:
+  traefik-public:
+    external: true
+
+volumes:
+  cache:
