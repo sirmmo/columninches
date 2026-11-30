@@ -1,0 +1,12 @@
+{
+  "name": "columninches",
+  "private": true,
+  "type": "module",
+  "license": "GPL-3.0-or-later",
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "test:relay": "cd relay && npm test",
+    "bank": "node tools/check-bank.mjs",
+    "balance": "node tools/balance.mjs"
+  }
+}
