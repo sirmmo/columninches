@@ -1,0 +1,44 @@
+# Reporters (OpenColumns' [reporters]): each morning the editor may send one to a region. The trip
+# brings back that region's story (stories/local.json), an exclusive, and what the region looks
+# like now. Sometimes a source there offers more: a leak, for a price in crowns or in conscience,
+# and false three times in ten. A false leak printed is found out that night.
+
+event source-leak
+    on reporter
+    if noPending
+    chance $leak_chance
+    do leak source-leak $leak_false
+end
+
+decision pay-source
+    for leak
+    label Pay the source $leak_price crowns
+    do savings add -$leak_price
+    do take
+    weight 1
+    weight savings 0.004
+end
+
+decision owe-source
+    for leak
+    label Take it as a favour owed
+    do conscience add -$leak_favour_conscience
+    do take
+    weight 0.8
+    weight conscience 0.004
+end
+
+decision refuse-source
+    for leak
+    label Leave it
+    default
+    weight 1.25
+end
+
+event leak-exposed
+    on exposed
+    do cred add -$leak_false_cred
+    do conscience add -$leak_false_conscience
+    do raise leak-exposed
+    log LeaksExposed
+end

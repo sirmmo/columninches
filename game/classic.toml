@@ -6,3 +6,6 @@ mode = "national"
 
 [opinion]
 model = "groups"
+
+[wire]
+local = "reporter"        # local stories come only with a reporter (the released wire is unchanged)

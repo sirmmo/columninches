@@ -329,6 +329,7 @@ test('the regional model: the same world, its regions as markets, opinion spread
   for (let d = 0; d < 3; d++) { reg.print(st, {}); reg.nextDay(st); }
   const m = st.desks.lantern.report.metrics;
   assert.equal(Object.keys(m.sales.byRegion).length, 8);
-  assert.ok(Object.values(m.sales.byRegion).every((n) => n > 0), 'the Lantern is sold everywhere');
+  const sold = W.papers.lantern.regions;
+  for (const [r, n] of Object.entries(m.sales.byRegion)) assert.ok(sold.includes(r) ? n > 0 : n === 0, `the Lantern is sold where it is distributed: ${r} ${n}`);
   assert.deepEqual(reg.replay(st.seed, clone(st.log)), st);
 });

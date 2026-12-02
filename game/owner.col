@@ -34,6 +34,7 @@ event fired-hired                 # sacked, but believed enough for a rival to t
     if sinceWarning atLeast $owner_warn_gap
     if cred atLeast $rival_hire_cred
     if offers less $rival_max_hires
+    if rivals atLeast 1           # a paper nobody else edits (playing together)
     do hire $rival_hired_favour
     do raise fired-hired
 end
@@ -114,6 +115,7 @@ event rival-offer
     if offers less $offer_max
     if noPending
     if cred atLeast $offer_cred
+    if rivals atLeast 1
     chance $offer_chance
     do offer rival-offer
 end

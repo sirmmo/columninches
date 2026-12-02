@@ -28,3 +28,12 @@ event strike-watch
     if map Pop.dockworkers atLeast 3
     do map Interest.labour add 1.2 radius 1
 end
+
+# Reporters: where moods have soured (Unrest), people talk; a second chance of a source.
+event source-leak-unrest
+    on reporter
+    if noPending
+    if map Unrest greater 2
+    chance $leak_unrest
+    do leak source-leak $leak_false
+end

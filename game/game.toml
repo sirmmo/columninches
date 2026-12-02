@@ -8,7 +8,7 @@ id = "ardesca"
 name = "Column Inches"
 description = "Edit the front page of a morning paper in Ardesca for thirty days, between an owner with a line, a government with a temper, and readers who mostly want the truth."
 days = $days
-scripts = ["owner.col", "government.col", "world.col", "country.gbx"]
+scripts = ["owner.col", "government.col", "world.col", "reporters.col", "country.gbx"]
 include = ["$model.toml"]     # classic.toml: the game as released; regional.toml: regions of their own
 night = ["flags", "owner", "ministry", "politics", "market", "world", "drift", "glassbox", "ends", "end"]
 
@@ -23,7 +23,8 @@ max = $events_per_night       # world events a night, at most
 [content]
 stories = ["stories/politics.json", "stories/economy.json", "stories/labour.json", "stories/crime.json",
   "stories/health.json", "stories/culture.json", "stories/sport.json", "stories/weather.json",
-  "stories/foreign.json", "stories/scandal.json", "stories/human.json", "stories/land.json"]
+  "stories/foreign.json", "stories/scandal.json", "stories/human.json", "stories/land.json",
+  "stories/local.json"]     # local stories: a reporter's trip to their region brings one back
 events = "events.json"
 lines = "report.json"
 endings = "endings.json"
@@ -49,6 +50,7 @@ places = ["Port Selden", "Kessick", "Hallow Vale", "Lisle", "Saltreach", "the Ma
 neighbours = ["Vostra", "Orlesk", "the Merrow Isles"]
 institutions = ["the Assembly", "the High Bench", "the Ministry of Information", "the National Bank",
   "Ardescan Rail", "the Harbour Board", "the Selden Constabulary"]
+coast = [[14, 14], [30, 10], [44, 7], [60, 8], [76, 10], [88, 16], [94, 26], [96, 40], [95, 58], [90, 72], [80, 80], [70, 86], [60, 90], [52, 87], [48, 79], [50, 71], [49, 64], [45, 61.5], [40, 64], [36, 70], [30, 72.5], [22, 72], [16, 63], [12, 49], [10, 32]]   # the map of Ardesca's coastline (0-100, as the regions)
 
 # Politics sits on two axes, each from -1 to 1.
 [[axis]]
@@ -150,9 +152,10 @@ size = 14
 interests = ["health", "labour", "human", "culture"]
 place = "Kessick"
 
-# The regions: GlassBox places, on a map 0-100 (x east, y south), with their neighbours and who
-# lives there. In classic.toml the country is one market and these only say where readers live;
-# in regional.toml each is a market, and opinion spreads between neighbours.
+# The regions: GlassBox places, on a map 0-100 (x east, y south), with their neighbours, who
+# lives there and their outline on the map of Ardesca (its coast and borders). In classic.toml
+# the country is one market and these only say where readers live; in regional.toml each is a
+# market, and opinion spreads between neighbours.
 [[region]]
 id = "port-selden"
 name = "Port Selden"
@@ -160,6 +163,7 @@ at = [50, 55]
 neighbours = ["saltreach", "fennick", "kessick", "oldwater"]
 population = { dockworkers = 8, students = 2, shopkeepers = 3, pensioners = 3, officials = 6, brokers = 7, carers = 3 }
 places = ["the Harbour", "Assembly Square", "the Narrows"]
+outline = [[49.6, 68.1], [49, 64], [45, 61.5], [40.2, 63.9], [35.3, 47.9], [40.8, 40.2], [47.5, 39.6], [64, 52.2], [58.2, 66.4]]
 
 [[region]]
 id = "saltreach"
@@ -168,6 +172,7 @@ at = [27, 62]
 neighbours = ["port-selden", "hallow-vale"]
 population = { dockworkers = 4, shopkeepers = 1, farmers = 3, pensioners = 1, carers = 1 }
 places = ["the fish quays", "Saltreach lighthouse"]
+outline = [[35.3, 47.9], [40.2, 63.9], [40, 64], [36, 70], [30, 72.5], [22, 72], [16, 63], [12.4, 50.5]]
 
 [[region]]
 id = "fennick"
@@ -176,6 +181,7 @@ at = [63, 38]
 neighbours = ["port-selden", "lisle", "the-marrows"]
 population = { students = 1, shopkeepers = 5, farmers = 1, pensioners = 2, officials = 1, brokers = 2, carers = 1 }
 places = ["the Exchange", "Fennick market"]
+outline = [[73.6, 9.7], [76, 10], [77, 10.5], [73.6, 48.9], [64, 52.2], [47.5, 39.6]]
 
 [[region]]
 id = "kessick"
@@ -184,6 +190,7 @@ at = [72, 64]
 neighbours = ["port-selden", "oldwater", "the-marrows"]
 population = { dockworkers = 3, students = 1, shopkeepers = 1, pensioners = 2, officials = 1, carers = 4 }
 places = ["the Kessick mills", "St Ebba's hospital"]
+outline = [[94, 60.8], [90, 72], [80, 80], [74.3, 83.4], [58.2, 66.4], [64, 52.2], [73.6, 48.9]]
 
 [[region]]
 id = "lisle"
@@ -192,6 +199,7 @@ at = [47, 24]
 neighbours = ["fennick", "hallow-vale"]
 population = { students = 6, shopkeepers = 1, pensioners = 1, officials = 1, brokers = 1, carers = 2 }
 places = ["the University", "the festival grounds"]
+outline = [[25.6, 11.1], [30, 10], [44, 7], [60, 8], [73.6, 9.7], [47.5, 39.6], [40.8, 40.2]]
 
 [[region]]
 id = "hallow-vale"
@@ -200,6 +208,7 @@ at = [24, 36]
 neighbours = ["lisle", "saltreach"]
 population = { shopkeepers = 1, farmers = 5, pensioners = 2, carers = 1 }
 places = ["the Vale co-operative", "Hallow weir"]
+outline = [[14, 14], [25.6, 11.1], [40.8, 40.2], [35.3, 47.9], [12.4, 50.5], [12, 49], [10, 32]]
 
 [[region]]
 id = "the-marrows"
@@ -208,6 +217,7 @@ at = [86, 40]
 neighbours = ["fennick", "kessick"]
 population = { farmers = 3, pensioners = 2, carers = 1 }
 places = ["Brask Hall", "the moor road"]
+outline = [[77, 10.5], [88, 16], [94, 26], [96, 40], [95, 58], [94, 60.8], [73.6, 48.9]]
 
 [[region]]
 id = "oldwater"
@@ -216,6 +226,7 @@ at = [55, 80]
 neighbours = ["port-selden", "kessick"]
 population = { students = 1, shopkeepers = 1, pensioners = 3, carers = 1 }
 places = ["the Pump Room", "Oldwater promenade"]
+outline = [[74.3, 83.4], [70, 86], [60, 90], [52, 87], [48, 79], [50, 71], [49.6, 68.1], [41.9, 69.6], [58.2, 66.4]]
 
 # The parties, one in each corner of the map; `pm` is the surname their prime minister goes by.
 [[party]]
@@ -331,14 +342,15 @@ line = { econ = 0.65, soc = -0.2 }
 interest = { econ = 0.75, soc = -0.2 }
 
 # The papers: you start at the Lantern; the others may hire you, or offer you a job. Each is
-# printed in its home region and sold where `regions` says (in the regional model).
+# printed in its home region and sold where `regions` says (in the regional model, which playing
+# together uses: the classic model has one country-wide market, where every paper sells).
 [[paper]]
 id = "lantern"
 name = "The Lantern"
 owner = "pell"
 motto = "A light on Port Selden since 1871"
 home = "port-selden"
-regions = ["*"]
+regions = ["port-selden", "saltreach", "hallow-vale", "oldwater", "the-marrows"]
 
 [[paper]]
 id = "courier"
@@ -346,7 +358,7 @@ name = "The Courier"
 owner = "dunmore"
 motto = "News without fear, most days"
 home = "lisle"
-regions = ["lisle", "fennick", "port-selden", "hallow-vale"]
+regions = ["lisle", "fennick", "port-selden", "oldwater"]
 
 [[paper]]
 id = "tidings"
@@ -362,7 +374,7 @@ name = "The Clarion"
 owner = "clarion"
 motto = "Rung every morning in Kessick"
 home = "kessick"
-regions = ["kessick", "port-selden", "oldwater", "saltreach"]
+regions = ["kessick", "port-selden", "oldwater", "saltreach", "the-marrows"]
 
 [[paper]]
 id = "ledger"
@@ -376,6 +388,8 @@ buyers = ["varden", "brask", "coop", "halberd", "pressfund"]   # who may buy a p
 
 [start]
 papers = ["lantern"]
+playable = ["lantern", "clarion", "courier", "ledger"]   # the papers people play together (the Tidings
+most = 4                                                 # stays free, for offers and hires)
 
 # The front page: a lead, two columns, four briefs. `w` is how much each slot weighs.
 [[slot]]
@@ -508,6 +522,17 @@ praise = $pressure_praise
 decay = $pressure_decay
 stages = [$stage_call, $stage_warning, $stage_fine, $stage_censor, $stage_closed]
 censor_blocks = $censor_blocks
+
+[reporters]
+per_day = $reporters_per_day
+exclusive = $exclusive
+local = $exclusive_local
+shared = $exclusive_shared
+fresh = $knowledge_fresh
+
+[scoring]
+mix = [$score_readers, $score_cred, $score_line]
+line_range = $score_line_range
 
 [you]
 savings = $start_savings

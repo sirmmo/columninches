@@ -10,7 +10,11 @@ import { storyTools } from '../vendor/opencolumns/src/story.js';
 
 const { checkStory, WIRE_SCHEMA, badPlaceholders, realName } = storyTools(game.world);
 const TOPIC_IDS = game.world.topicIds;
-const bank = { stories: game.content.stories };
+// The national archive (the daily wire), and the local stories a reporter brings back.
+const isLocal = (s) => !!(s.when && s.when.regions);
+const all = game.content.stories;
+const bank = { stories: all.filter((s) => !isLocal(s)) };
+const local = all.filter(isLocal);
 const { events, lines, endings } = game.content;
 const storyFiles = () => game.world.content.stories.map((f) => [f.replace(/^stories\/|\.json$/g, ''), `${GAME}${f}`]);
 
@@ -39,21 +43,21 @@ function validate(schema, v, path = '$') {
 test('the bank holds at least 200 stories, at least 15 in every topic, with unique ids', () => {
   assert.ok(bank.stories.length >= 200, `${bank.stories.length}`);
   for (const t of TOPIC_IDS) assert.ok(bank.stories.filter((s) => s.topic === t).length >= 15, t);
-  assert.equal(new Set(bank.stories.map((s) => s.id)).size, bank.stories.length);
-  for (const [topic, f] of storyFiles()) {
+  assert.equal(new Set(all.map((s) => s.id)).size, all.length);
+  for (const [topic, f] of storyFiles().filter(([t]) => t !== 'local')) {
     for (const s of JSON.parse(readFileSync(f, 'utf8'))) assert.equal(s.topic, topic, s.id);
   }
 });
 
 test('every story is valid: shape, 3-5 slants with headlines and ledes, spin, lean, conditions', () => {
-  const problems = bank.stories.flatMap(checkStory);
+  const problems = all.flatMap(checkStory);
   assert.deepEqual(problems, []);
 });
 
 test('every story passes the JSON schema the relay gives the model (less its id and conditions)', () => {
   const item = WIRE_SCHEMA.properties.stories.items;
   const problems = [];
-  for (const s of bank.stories) {
+  for (const s of all) {
     const { id, when, ...rest } = s;
     // The model always writes a point; the bank may say "gov" (sits with the government).
     const copy = JSON.parse(JSON.stringify(rest));
@@ -75,6 +79,29 @@ test('stories are honest about their slants: a straight one, a mild one, a spun 
   const leans = bank.stories.flatMap((s) => s.slants).map((k) => k.lean).filter((l) => l !== 'gov');
   for (const [axis, sign] of [['econ', 1], ['econ', -1], ['soc', 1], ['soc', -1]]) {
     assert.ok(leans.filter((l) => sign * l[axis] >= 0.4).length > 60, `${axis} ${sign}`);
+  }
+});
+
+test('local stories: at least four from every region, each set there, honest about its slants', () => {
+  const W = game.world;
+  for (const r of W.regions) {
+    const mine = local.filter((s) => s.when.regions.includes(r.id));
+    assert.ok(mine.length >= 4, `${r.id}: ${mine.length}`);
+    for (const s of mine) {
+      assert.deepEqual(Object.keys(s.when), ['regions'], `${s.id}: only its region, so it fits any day`);
+      const names = [r.name.replace(/^the /, ''), ...r.places.map((p) => p.replace(/^the /, ''))];
+      assert.ok(names.some((n) => s.facts.includes(n)), `${s.id}: the facts say where`);
+      assert.ok(s.slants.some((k) => k.spin <= 0.1), `${s.id}: straight`);
+      assert.ok(s.slants.some((k) => k.spin >= 0.3), `${s.id}: something slanted`);
+    }
+  }
+  // Even-handed: as many slants for the government as against it, and every side of the map.
+  const sl = local.flatMap((s) => s.slants);
+  const pro = sl.filter((k) => k.gov >= 0.3).length;
+  const anti = sl.filter((k) => k.gov <= -0.3).length;
+  assert.ok(Math.abs(pro - anti) <= 8, `${pro} for, ${anti} against`);
+  for (const [axis, sign] of [['econ', 1], ['econ', -1], ['soc', 1], ['soc', -1]]) {
+    assert.ok(sl.filter((k) => k.lean !== 'gov' && sign * k.lean[axis] >= 0.3).length >= 10, `${axis} ${sign}`);
   }
 });
 

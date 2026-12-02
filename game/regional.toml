@@ -8,6 +8,9 @@ scripts = ["regional.gbx", "regional.col"]
 [market]
 mode = "regional"
 
+[wire]
+local = "home"            # a paper's wire has its home region's local stories too
+
 [opinion]
 model = "maps"
 map_decay = 0.01          # back home, a night (the classic model's home pull)

@@ -1,0 +1,2287 @@
+[
+ {
+  "id": "ps-crane-collapse",
+  "topic": "labour",
+  "importance": 4,
+  "facts": "A dockside crane at the Harbour's east berth buckled during a lift; nobody was hurt, but the berth is closed while the Harbour Board inspects every crane of the same make.",
+  "actors": [
+   "institution:the Harbour Board",
+   "group:dockworkers"
+  ],
+  "groups": [
+   "dockworkers",
+   "brokers"
+  ],
+  "slants": [
+   {
+    "id": "straight",
+    "label": "Straight",
+    "headline": "Crane buckles at Harbour east berth, nobody hurt",
+    "lede": "The Harbour Board has closed the berth and is checking every crane of the same make.",
+    "spin": 0.0,
+    "lean": {
+     "econ": 0,
+     "soc": 0
+    },
+    "gov": 0
+   },
+   {
+    "id": "workers",
+    "label": "For the workers",
+    "headline": "Dockers saved by luck, not by the Harbour Board",
+    "lede": "Crews warned about the old cranes for a year; this week they were nearly proved right.",
+    "spin": 0.3,
+    "lean": {
+     "econ": -0.5,
+     "soc": 0.0
+    },
+    "gov": -0.3
+   },
+   {
+    "id": "business",
+    "label": "For business",
+    "headline": "Closed berth costs Port Selden shippers a fortune",
+    "lede": "Every day the east berth stays shut, cargo waits and contracts sail elsewhere.",
+    "spin": 0.35,
+    "lean": {
+     "econ": 0.5,
+     "soc": 0.1
+    },
+    "gov": 0.0
+   },
+   {
+    "id": "order",
+    "label": "Law and order",
+    "headline": "Board acts fast to make the Harbour safe",
+    "lede": "Inspectors were on the quay within the hour, and no crane lifts until it passes.",
+    "spin": 0.25,
+    "lean": "gov",
+    "gov": 0.4
+   }
+  ],
+  "when": {
+   "regions": [
+    "port-selden"
+   ]
+  }
+ },
+ {
+  "id": "ps-narrows-rents",
+  "topic": "economy",
+  "importance": 3,
+  "facts": "Rents in the Narrows rose by a fifth this year, the tenants' association says; landlords say repairs after last winter's storms had to be paid for.",
+  "actors": [
+   "institution:the Narrows Tenants Association",
+   "company:Selden Lettings"
+  ],
+  "groups": [
+   "dockworkers",
+   "carers",
+   "students"
+  ],
+  "slants": [
+   {
+    "id": "straight",
+    "label": "Straight",
+    "headline": "Narrows rents up a fifth in a year, tenants say",
+    "lede": "Landlords blame the cost of repairs after last winter's storms.",
+    "spin": 0.0,
+    "lean": {
+     "econ": 0,
+     "soc": 0
+    },
+    "gov": 0
+   },
+   {
+    "id": "workers",
+    "label": "For the tenants",
+    "headline": "Narrows families priced out of their own streets",
+    "lede": "Dockers who grew up in the Narrows now cannot afford a room there.",
+    "spin": 0.35,
+    "lean": {
+     "econ": -0.6,
+     "soc": -0.1
+    },
+    "gov": -0.3
+   },
+   {
+    "id": "market",
+    "label": "For the market",
+    "headline": "Landlords mend the Narrows, and the rent follows",
+    "lede": "Roofs do not fix themselves: the rise pays for a winter of repairs.",
+    "spin": 0.3,
+    "lean": {
+     "econ": 0.6,
+     "soc": 0.0
+    },
+    "gov": 0.1
+   }
+  ],
+  "when": {
+   "regions": [
+    "port-selden"
+   ]
+  }
+ },
+ {
+  "id": "ps-assembly-square",
+  "topic": "politics",
+  "importance": 3,
+  "facts": "Assembly Square will be closed to traffic on market days from next month, after a vote of the city council; shopkeepers on the square are split.",
+  "actors": [
+   "institution:the Port Selden city council",
+   "group:shopkeepers"
+  ],
+  "groups": [
+   "shopkeepers",
+   "officials"
+  ],
+  "slants": [
+   {
+    "id": "straight",
+    "label": "Straight",
+    "headline": "Assembly Square to close to traffic on market days",
+    "lede": "The city council voted for it; the shops on the square are split.",
+    "spin": 0.0,
+    "lean": {
+     "econ": 0,
+     "soc": 0
+    },
+    "gov": 0
+   },
+   {
+    "id": "liberty",
+    "label": "For the walkers",
+    "headline": "Assembly Square given back to the people at last",
+    "lede": "Stalls, benches and children where the carts used to queue.",
+    "spin": 0.3,
+    "lean": {
+     "econ": -0.2,
+     "soc": -0.4
+    },
+    "gov": 0.0
+   },
+   {
+    "id": "shops",
+    "label": "For the shopkeepers",
+    "headline": "Council shuts the square, and the tills fall silent",
+    "lede": "No carts means no customers from out of town, say the oldest shops.",
+    "spin": 0.4,
+    "lean": {
+     "econ": 0.4,
+     "soc": 0.2
+    },
+    "gov": -0.2
+   }
+  ],
+  "when": {
+   "regions": [
+    "port-selden"
+   ]
+  }
+ },
+ {
+  "id": "ps-harbour-thefts",
+  "topic": "crime",
+  "importance": 3,
+  "facts": "Cargo thefts at the Harbour have doubled since spring, the Selden Constabulary says; it has asked for twenty more officers on the quays at night.",
+  "actors": [
+   "institution:the Selden Constabulary"
+  ],
+  "groups": [
+   "dockworkers",
+   "brokers",
+   "officials"
+  ],
+  "slants": [
+   {
+    "id": "straight",
+    "label": "Straight",
+    "headline": "Harbour cargo thefts double since spring",
+    "lede": "The Constabulary wants twenty more officers on the quays at night.",
+    "spin": 0.0,
+    "lean": {
+     "econ": 0,
+     "soc": 0
+    },
+    "gov": 0
+   },
+   {
+    "id": "order",
+    "label": "Law and order",
+    "headline": "Thieves rule the quays after dark",
+    "lede": "Twenty officers is the least Port Selden should ask for, and soon.",
+    "spin": 0.4,
+    "lean": {
+     "econ": 0.2,
+     "soc": 0.6
+    },
+    "gov": 0.1
+   },
+   {
+    "id": "liberty",
+    "label": "For civil liberties",
+    "headline": "More police on the quays will not stop the thefts",
+    "lede": "Dockers fear searches and suspicion; the cargo goes missing higher up.",
+    "spin": 0.35,
+    "lean": {
+     "econ": -0.3,
+     "soc": -0.5
+    },
+    "gov": -0.1
+   }
+  ],
+  "when": {
+   "regions": [
+    "port-selden"
+   ]
+  }
+ },
+ {
+  "id": "ps-ferry-fares",
+  "topic": "human",
+  "importance": 2,
+  "facts": "Port Selden's harbour ferry, the Marigold, made her last crossing after sixty years; hundreds lined the quay to wave her off.",
+  "actors": [
+   "company:the Selden Ferry Company"
+  ],
+  "groups": [
+   "pensioners",
+   "dockworkers"
+  ],
+  "slants": [
+   {
+    "id": "straight",
+    "label": "Straight",
+    "headline": "Sixty years on, the ferry Marigold makes her last crossing",
+    "lede": "Hundreds lined the quay to see the old boat off.",
+    "spin": 0.0,
+    "lean": {
+     "econ": 0,
+     "soc": 0
+    },
+    "gov": 0
+   },
+   {
+    "id": "warm",
+    "label": "Warm-hearted",
+    "headline": "Port Selden waves goodbye to its favourite old lady",
+    "lede": "Hats were raised, a band played, and more than one docker wiped an eye.",
+    "spin": 0.15,
+    "lean": {
+     "econ": 0,
+     "soc": 0.2
+    },
+    "gov": 0.0
+   },
+   {
+    "id": "cost",
+    "label": "Hard-headed",
+    "headline": "Marigold retired as ferry fares climb again",
+    "lede": "A new boat is coming, and so, the company admits, is a dearer ticket.",
+    "spin": 0.3,
+    "lean": {
+     "econ": -0.3,
+     "soc": 0.0
+    },
+    "gov": -0.1
+   }
+  ],
+  "when": {
+   "regions": [
+    "port-selden"
+   ]
+  }
+ },
+ {
+  "id": "sr-herring-quota",
+  "topic": "land",
+  "importance": 4,
+  "facts": "Saltreach's boats have caught their herring allowance for the season six weeks early; the fishers' guild asks the ministry for more, scientists advise against.",
+  "actors": [
+   "institution:the Saltreach Fishers Guild",
+   "government"
+  ],
+  "groups": [
+   "farmers",
+   "dockworkers"
+  ],
+  "slants": [
+   {
+    "id": "straight",
+    "label": "Straight",
+    "headline": "Saltreach fleet hits herring limit six weeks early",
+    "lede": "The fishers ask for more; the scientists say the shoals need the rest.",
+    "spin": 0.0,
+    "lean": {
+     "econ": 0,
+     "soc": 0
+    },
+    "gov": 0
+   },
+   {
+    "id": "fishers",
+    "label": "For the fishers",
+    "headline": "Saltreach boats tied up while the herring swim free",
+    "lede": "Six weeks without a catch, and crews with families to feed.",
+    "spin": 0.35,
+    "lean": {
+     "econ": -0.3,
+     "soc": 0.3
+    },
+    "gov": -0.3
+   },
+   {
+    "id": "science",
+    "label": "For the shoals",
+    "headline": "Scientists: more herring now means none next year",
+    "lede": "The limit is what keeps Saltreach fishing at all, they warn.",
+    "spin": 0.2,
+    "lean": {
+     "econ": -0.1,
+     "soc": -0.2
+    },
+    "gov": 0.1
+   },
+   {
+    "id": "gov",
+    "label": "For the government",
+    "headline": "Ministry stands firm to save the herring",
+    "lede": "{gov} will not trade next year for this one, the ministry says.",
+    "spin": 0.3,
+    "lean": "gov",
+    "gov": 0.6
+   }
+  ],
+  "when": {
+   "regions": [
+    "saltreach"
+   ]
+  }
+ },
+ {
+  "id": "sr-lighthouse-keeper",
+  "topic": "human",
+  "importance": 2,
+  "facts": "The keeper of Saltreach lighthouse, Edda Morrow, retires after forty-one years; the light will be run by a clockwork lamp and checked twice a week.",
+  "actors": [
+   "person:Edda Morrow, lighthouse keeper"
+  ],
+  "groups": [
+   "pensioners",
+   "farmers"
+  ],
+  "slants": [
+   {
+    "id": "straight",
+    "label": "Straight",
+    "headline": "Saltreach lighthouse keeper retires after 41 years",
+    "lede": "A clockwork lamp will take over, checked twice a week.",
+    "spin": 0.0,
+    "lean": {
+     "econ": 0,
+     "soc": 0
+    },
+    "gov": 0
+   },
+   {
+    "id": "warm",
+    "label": "Warm-hearted",
+    "headline": "Forty-one years of nights: Edda Morrow hands over the light",
+    "lede": "She never missed a lamp-lighting, and the boats never forgot it.",
+    "spin": 0.15,
+    "lean": {
+     "econ": 0,
+     "soc": 0.2
+    },
+    "gov": 0.0
+   },
+   {
+    "id": "worried",
+    "label": "Worried",
+    "headline": "A machine where a keeper stood: fishers fear the dark",
+    "lede": "Clockwork does not row out to a boat in trouble, the crews say.",
+    "spin": 0.4,
+    "lean": {
+     "econ": -0.3,
+     "soc": 0.3
+    },
+    "gov": -0.2
+   }
+  ],
+  "when": {
+   "regions": [
+    "saltreach"
+   ]
+  }
+ },
+ {
+  "id": "sr-cannery",
+  "topic": "economy",
+  "importance": 3,
+  "facts": "A cannery on the fish quays will reopen under new owners, with eighty jobs, after two years closed; the owners want the harbour dues halved for five years.",
+  "actors": [
+   "company:Morrow Bay Canning",
+   "group:dockworkers"
+  ],
+  "groups": [
+   "dockworkers",
+   "shopkeepers"
+  ],
+  "slants": [
+   {
+    "id": "straight",
+    "label": "Straight",
+    "headline": "Saltreach cannery to reopen with eighty jobs",
+    "lede": "Its new owners ask for the harbour dues to be halved for five years.",
+    "spin": 0.0,
+    "lean": {
+     "econ": 0,
+     "soc": 0
+    },
+    "gov": 0
+   },
+   {
+    "id": "jobs",
+    "label": "For the jobs",
+    "headline": "Eighty jobs come home to the fish quays",
+    "lede": "After two years of silence, the cannery whistle will blow again.",
+    "spin": 0.2,
+    "lean": {
+     "econ": 0.0,
+     "soc": 0.1
+    },
+    "gov": 0.1
+   },
+   {
+    "id": "wary",
+    "label": "For the public purse",
+    "headline": "New cannery owners want the town to pay their way",
+    "lede": "Half the harbour dues for five years is a gift, not a deal.",
+    "spin": 0.35,
+    "lean": {
+     "econ": -0.5,
+     "soc": 0.0
+    },
+    "gov": -0.1
+   }
+  ],
+  "when": {
+   "regions": [
+    "saltreach"
+   ]
+  }
+ },
+ {
+  "id": "sr-storm-wall",
+  "topic": "weather",
+  "importance": 3,
+  "facts": "Part of Saltreach's sea wall collapsed in last night's high tide; three cottages were flooded and the coastguard moved eleven people to the chapel hall.",
+  "actors": [
+   "institution:the coastguard"
+  ],
+  "groups": [
+   "farmers",
+   "pensioners",
+   "dockworkers"
+  ],
+  "slants": [
+   {
+    "id": "straight",
+    "label": "Straight",
+    "headline": "Saltreach sea wall gives way, three cottages flooded",
+    "lede": "The coastguard moved eleven people to the chapel hall overnight.",
+    "spin": 0.0,
+    "lean": {
+     "econ": 0,
+     "soc": 0
+    },
+    "gov": 0
+   },
+   {
+    "id": "neglect",
+    "label": "Against the government",
+    "headline": "A sea wall left to crumble finally falls",
+    "lede": "Saltreach asked for repairs for years; the tide answered first.",
+    "spin": 0.4,
+    "lean": {
+     "econ": -0.4,
+     "soc": 0.1
+    },
+    "gov": -0.6
+   },
+   {
+    "id": "rescue",
+    "label": "For the government",
+    "headline": "Coastguard brings eleven to safety in the night",
+    "lede": "Quick work in high water: not one life was lost.",
+    "spin": 0.25,
+    "lean": "gov",
+    "gov": 0.5
+   }
+  ],
+  "when": {
+   "regions": [
+    "saltreach"
+   ]
+  }
+ },
+ {
+  "id": "sr-school-boat",
+  "topic": "health",
+  "importance": 2,
+  "facts": "Children on the islands off Saltreach will be ferried to school by a new council boat, ending years of crossings in fishing smacks.",
+  "actors": [
+   "institution:the Saltreach council"
+  ],
+  "groups": [
+   "carers",
+   "farmers"
+  ],
+  "slants": [
+   {
+    "id": "straight",
+    "label": "Straight",
+    "headline": "New council boat to take island children to school",
+    "lede": "It ends years of crossings in borrowed fishing smacks.",
+    "spin": 0.0,
+    "lean": {
+     "econ": 0,
+     "soc": 0
+    },
+    "gov": 0
+   },
+   {
+    "id": "praise",
+    "label": "For the council",
+    "headline": "Safe passage at last for Saltreach island children",
+    "lede": "No more wet crossings in borrowed boats: the council has delivered.",
+    "spin": 0.25,
+    "lean": {
+     "econ": -0.2,
+     "soc": 0.1
+    },
+    "gov": 0.3
+   },
+   {
+    "id": "cost",
+    "label": "For the taxpayer",
+    "headline": "A boat for a dozen pupils: who pays?",
+    "lede": "The council will not say what the ferry costs a year.",
+    "spin": 0.35,
+    "lean": {
+     "econ": 0.4,
+     "soc": 0.1
+    },
+    "gov": -0.2
+   }
+  ],
+  "when": {
+   "regions": [
+    "saltreach"
+   ]
+  }
+ },
+ {
+  "id": "fn-exchange-glitch",
+  "topic": "economy",
+  "importance": 4,
+  "facts": "Trading on the Fennick Exchange stopped for three hours after its new price board failed; brokers say some clients lost money on orders that could not be filled.",
+  "actors": [
+   "institution:the Fennick Exchange",
+   "group:brokers"
+  ],
+  "groups": [
+   "brokers",
+   "shopkeepers"
+  ],
+  "slants": [
+   {
+    "id": "straight",
+    "label": "Straight",
+    "headline": "Fennick Exchange stops for three hours as board fails",
+    "lede": "Some clients lost money on orders that could not be filled, brokers say.",
+    "spin": 0.0,
+    "lean": {
+     "econ": 0,
+     "soc": 0
+    },
+    "gov": 0
+   },
+   {
+    "id": "market",
+    "label": "For the market",
+    "headline": "Exchange back on its feet after a short stumble",
+    "lede": "Three hours, a new board, and the market shrugged it off.",
+    "spin": 0.3,
+    "lean": {
+     "econ": 0.6,
+     "soc": -0.1
+    },
+    "gov": 0.1
+   },
+   {
+    "id": "reform",
+    "label": "For reform",
+    "headline": "Exchange blackout shows the market needs a referee",
+    "lede": "Who pays when the board goes dark? Not the Exchange, it seems.",
+    "spin": 0.35,
+    "lean": {
+     "econ": -0.5,
+     "soc": 0.0
+    },
+    "gov": -0.2
+   }
+  ],
+  "when": {
+   "regions": [
+    "fennick"
+   ]
+  }
+ },
+ {
+  "id": "fn-market-hall",
+  "topic": "culture",
+  "importance": 2,
+  "facts": "Fennick's covered market hall, closed for two years, reopens on Saturday with forty stalls; a third of the old stallholders have not come back.",
+  "actors": [
+   "institution:Fennick market trust",
+   "group:shopkeepers"
+  ],
+  "groups": [
+   "shopkeepers",
+   "pensioners"
+  ],
+  "slants": [
+   {
+    "id": "straight",
+    "label": "Straight",
+    "headline": "Fennick market hall reopens with forty stalls",
+    "lede": "A third of the old stallholders have not come back.",
+    "spin": 0.0,
+    "lean": {
+     "econ": 0,
+     "soc": 0
+    },
+    "gov": 0
+   },
+   {
+    "id": "proud",
+    "label": "Proud",
+    "headline": "Fennick market is back, and busier than ever",
+    "lede": "Forty stalls under the old iron roof: the town has its heart again.",
+    "spin": 0.2,
+    "lean": {
+     "econ": 0.2,
+     "soc": 0.1
+    },
+    "gov": 0.1
+   },
+   {
+    "id": "lost",
+    "label": "For the old stallholders",
+    "headline": "New market hall, but where are the old faces?",
+    "lede": "Higher pitch fees kept a third of the old stallholders away.",
+    "spin": 0.35,
+    "lean": {
+     "econ": -0.4,
+     "soc": 0.0
+    },
+    "gov": -0.1
+   }
+  ],
+  "when": {
+   "regions": [
+    "fennick"
+   ]
+  }
+ },
+ {
+  "id": "fn-bank-branch",
+  "topic": "economy",
+  "importance": 3,
+  "facts": "The National Bank will close two of its three Fennick branches by the summer, moving staff to the Exchange quarter; pensioners have started a petition.",
+  "actors": [
+   "institution:the National Bank",
+   "group:pensioners"
+  ],
+  "groups": [
+   "pensioners",
+   "shopkeepers",
+   "brokers"
+  ],
+  "slants": [
+   {
+    "id": "straight",
+    "label": "Straight",
+    "headline": "National Bank to shut two of three Fennick branches",
+    "lede": "Pensioners have started a petition to keep them open.",
+    "spin": 0.0,
+    "lean": {
+     "econ": 0,
+     "soc": 0
+    },
+    "gov": 0
+   },
+   {
+    "id": "pensioners",
+    "label": "For the pensioners",
+    "headline": "Fennick pensioners left to queue across town",
+    "lede": "The nearest counter will be a tram ride away for half the town.",
+    "spin": 0.35,
+    "lean": {
+     "econ": -0.4,
+     "soc": 0.2
+    },
+    "gov": -0.2
+   },
+   {
+    "id": "modern",
+    "label": "For the bank",
+    "headline": "Fennick banking moves to where the business is",
+    "lede": "Fewer, better branches, the bank says, and longer hours.",
+    "spin": 0.3,
+    "lean": {
+     "econ": 0.5,
+     "soc": -0.1
+    },
+    "gov": 0.0
+   }
+  ],
+  "when": {
+   "regions": [
+    "fennick"
+   ]
+  }
+ },
+ {
+  "id": "fn-tram-strike",
+  "topic": "labour",
+  "importance": 3,
+  "facts": "Fennick's tram drivers will stop work for a day on Thursday over a new timetable that adds an hour to their shifts; the tram company says the change is needed to keep fares down.",
+  "actors": [
+   "company:Fennick Tramways",
+   "group:dockworkers"
+  ],
+  "groups": [
+   "shopkeepers",
+   "carers",
+   "brokers"
+  ],
+  "slants": [
+   {
+    "id": "straight",
+    "label": "Straight",
+    "headline": "Fennick tram drivers to stop work on Thursday",
+    "lede": "They object to a timetable that adds an hour to each shift.",
+    "spin": 0.0,
+    "lean": {
+     "econ": 0,
+     "soc": 0
+    },
+    "gov": 0
+   },
+   {
+    "id": "workers",
+    "label": "For the workers",
+    "headline": "Tram drivers asked to give an hour for nothing",
+    "lede": "Longer shifts, the same pay: the drivers have had enough.",
+    "spin": 0.35,
+    "lean": {
+     "econ": -0.6,
+     "soc": -0.3
+    },
+    "gov": -0.2
+   },
+   {
+    "id": "commuters",
+    "label": "For the commuters",
+    "headline": "Fennick left stranded by a one-day tram walkout",
+    "lede": "Shops and offices brace for empty mornings on Thursday.",
+    "spin": 0.35,
+    "lean": {
+     "econ": 0.5,
+     "soc": 0.2
+    },
+    "gov": 0.0
+   }
+  ],
+  "when": {
+   "regions": [
+    "fennick"
+   ]
+  }
+ },
+ {
+  "id": "fn-counterfeit",
+  "topic": "crime",
+  "importance": 3,
+  "facts": "Constables seized a press printing false five-crown notes in a cellar behind Fennick market; two men were arrested and shopkeepers are told to check their tills.",
+  "actors": [
+   "institution:the Selden Constabulary"
+  ],
+  "groups": [
+   "shopkeepers",
+   "brokers"
+  ],
+  "slants": [
+   {
+    "id": "straight",
+    "label": "Straight",
+    "headline": "False five-crown press found under Fennick market",
+    "lede": "Two men were arrested; shopkeepers are told to check their tills.",
+    "spin": 0.0,
+    "lean": {
+     "econ": 0,
+     "soc": 0
+    },
+    "gov": 0
+   },
+   {
+    "id": "order",
+    "label": "Law and order",
+    "headline": "Constables smash counterfeit ring beneath the market",
+    "lede": "A clean raid, two arrests, and a warning to anyone else.",
+    "spin": 0.25,
+    "lean": {
+     "econ": 0.2,
+     "soc": 0.5
+    },
+    "gov": 0.3
+   },
+   {
+    "id": "shops",
+    "label": "For the shopkeepers",
+    "headline": "How many false fivers are already in Fennick tills?",
+    "lede": "Stallholders fear the notes have been passing for months.",
+    "spin": 0.35,
+    "lean": {
+     "econ": 0.3,
+     "soc": 0.1
+    },
+    "gov": -0.1
+   }
+  ],
+  "when": {
+   "regions": [
+    "fennick"
+   ]
+  }
+ },
+ {
+  "id": "ks-mill-orders",
+  "topic": "labour",
+  "importance": 4,
+  "facts": "The largest of the Kessick mills will cut a shift after losing an order from Orlesk; three hundred workers face short time from next month.",
+  "actors": [
+   "company:Ansell Mills",
+   "foreign:Orlesk",
+   "group:dockworkers"
+  ],
+  "groups": [
+   "dockworkers",
+   "carers",
+   "shopkeepers"
+  ],
+  "slants": [
+   {
+    "id": "straight",
+    "label": "Straight",
+    "headline": "Kessick mill cuts a shift after losing Orlesk order",
+    "lede": "Three hundred workers face short time from next month.",
+    "spin": 0.0,
+    "lean": {
+     "econ": 0,
+     "soc": 0
+    },
+    "gov": 0
+   },
+   {
+    "id": "workers",
+    "label": "For the workers",
+    "headline": "Kessick mill families pay for a lost contract",
+    "lede": "Three hundred wage packets will be thinner by the end of the month.",
+    "spin": 0.3,
+    "lean": {
+     "econ": -0.6,
+     "soc": 0.1
+    },
+    "gov": -0.3
+   },
+   {
+    "id": "market",
+    "label": "For business",
+    "headline": "Kessick mills must compete or close, owners warn",
+    "lede": "Orlesk buys cheaper elsewhere; the mill says it had no choice.",
+    "spin": 0.35,
+    "lean": {
+     "econ": 0.6,
+     "soc": 0.0
+    },
+    "gov": 0.0
+   },
+   {
+    "id": "gov",
+    "label": "For the government",
+    "headline": "Ministry promises help for Kessick mill hands",
+    "lede": "{gov} will look at short-time pay, a minister said.",
+    "spin": 0.35,
+    "lean": "gov",
+    "gov": 0.6
+   }
+  ],
+  "when": {
+   "regions": [
+    "kessick"
+   ]
+  }
+ },
+ {
+  "id": "ks-st-ebbas",
+  "topic": "health",
+  "importance": 4,
+  "facts": "St Ebba's hospital in Kessick has closed its night clinic for a fortnight because it cannot find enough nurses; the nearest one is in Port Selden.",
+  "actors": [
+   "institution:St Ebba's hospital",
+   "group:carers"
+  ],
+  "groups": [
+   "carers",
+   "pensioners",
+   "dockworkers"
+  ],
+  "slants": [
+   {
+    "id": "straight",
+    "label": "Straight",
+    "headline": "St Ebba's night clinic shut for a fortnight",
+    "lede": "Too few nurses, the hospital says; the nearest is in Port Selden.",
+    "spin": 0.0,
+    "lean": {
+     "econ": 0,
+     "soc": 0
+    },
+    "gov": 0
+   },
+   {
+    "id": "carers",
+    "label": "For the nurses",
+    "headline": "St Ebba's nurses stretched until the clinic snapped",
+    "lede": "Nurses warned for months that the night rota could not hold.",
+    "spin": 0.3,
+    "lean": {
+     "econ": -0.5,
+     "soc": -0.3
+    },
+    "gov": -0.4
+   },
+   {
+    "id": "gov",
+    "label": "For the government",
+    "headline": "Help on its way to Kessick, ministry says",
+    "lede": "{gov} is sending nurses from the capital within days.",
+    "spin": 0.4,
+    "lean": "gov",
+    "gov": 0.6
+   }
+  ],
+  "when": {
+   "regions": [
+    "kessick"
+   ]
+  }
+ },
+ {
+  "id": "ks-river-dye",
+  "topic": "land",
+  "importance": 3,
+  "facts": "The river below the Kessick mills ran blue for a morning; the mill blamed a burst dye tank and says it has been fixed, but anglers report dead fish downstream.",
+  "actors": [
+   "company:Ansell Mills",
+   "group:farmers"
+  ],
+  "groups": [
+   "farmers",
+   "dockworkers"
+  ],
+  "slants": [
+   {
+    "id": "straight",
+    "label": "Straight",
+    "headline": "Kessick river runs blue after mill dye tank bursts",
+    "lede": "The mill says it is fixed; anglers report dead fish downstream.",
+    "spin": 0.0,
+    "lean": {
+     "econ": 0,
+     "soc": 0
+    },
+    "gov": 0
+   },
+   {
+    "id": "green",
+    "label": "For the river",
+    "headline": "Mill turns the Kessick river blue, and fish die",
+    "lede": "Anglers counted dead fish for a mile below the weir.",
+    "spin": 0.35,
+    "lean": {
+     "econ": -0.4,
+     "soc": -0.3
+    },
+    "gov": -0.2
+   },
+   {
+    "id": "mill",
+    "label": "For the mill",
+    "headline": "Burst tank fixed within hours, mill says",
+    "lede": "An accident, quickly mended; the river is clear again.",
+    "spin": 0.35,
+    "lean": {
+     "econ": 0.5,
+     "soc": 0.1
+    },
+    "gov": 0.0
+   }
+  ],
+  "when": {
+   "regions": [
+    "kessick"
+   ]
+  }
+ },
+ {
+  "id": "ks-cup-tie",
+  "topic": "sport",
+  "importance": 2,
+  "facts": "Kessick Rovers, a mill team, knocked the Port Selden champions out of the Harbour Cup on a muddy pitch; the town celebrated until late.",
+  "actors": [
+   "institution:Kessick Rovers"
+  ],
+  "groups": [
+   "dockworkers",
+   "carers"
+  ],
+  "slants": [
+   {
+    "id": "straight",
+    "label": "Straight",
+    "headline": "Kessick Rovers knock champions out of the Harbour Cup",
+    "lede": "A muddy pitch, a late goal, and a long night in town.",
+    "spin": 0.0,
+    "lean": {
+     "econ": 0,
+     "soc": 0
+    },
+    "gov": 0
+   },
+   {
+    "id": "local",
+    "label": "Proud",
+    "headline": "Mill hands humble the champions in the mud",
+    "lede": "The town that makes the cloth made history on Saturday.",
+    "spin": 0.2,
+    "lean": {
+     "econ": -0.2,
+     "soc": 0.1
+    },
+    "gov": 0.0
+   },
+   {
+    "id": "capital",
+    "label": "Sour",
+    "headline": "Selden champions sink in Kessick quagmire",
+    "lede": "A pitch fit for ducks decided the tie, the visitors grumbled.",
+    "spin": 0.35,
+    "lean": {
+     "econ": 0.2,
+     "soc": 0.0
+    },
+    "gov": 0.0
+   }
+  ],
+  "when": {
+   "regions": [
+    "kessick"
+   ]
+  }
+ },
+ {
+  "id": "ks-mutual-meeting",
+  "topic": "politics",
+  "importance": 2,
+  "facts": "The Clarion Mutual's readers voted at a crowded meeting in Kessick to keep its morning paper's price unchanged for another year, despite the dearer newsprint.",
+  "actors": [
+   "institution:the Clarion Mutual"
+  ],
+  "groups": [
+   "carers",
+   "dockworkers",
+   "pensioners"
+  ],
+  "slants": [
+   {
+    "id": "straight",
+    "label": "Straight",
+    "headline": "Clarion Mutual votes to hold its paper price",
+    "lede": "Members kept the price for a year despite dearer newsprint.",
+    "spin": 0.0,
+    "lean": {
+     "econ": 0,
+     "soc": 0
+    },
+    "gov": 0
+   },
+   {
+    "id": "mutual",
+    "label": "For the mutual",
+    "headline": "Kessick's readers keep their paper cheap",
+    "lede": "A packed hall voted for a paper its town can afford.",
+    "spin": 0.25,
+    "lean": {
+     "econ": -0.4,
+     "soc": 0.1
+    },
+    "gov": 0.0
+   },
+   {
+    "id": "sceptic",
+    "label": "Sceptical",
+    "headline": "Clarion holds its price, but for how long?",
+    "lede": "Dearer paper and a frozen price: the sums do not add up.",
+    "spin": 0.3,
+    "lean": {
+     "econ": 0.4,
+     "soc": 0.0
+    },
+    "gov": 0.0
+   }
+  ],
+  "when": {
+   "regions": [
+    "kessick"
+   ]
+  }
+ },
+ {
+  "id": "ls-university-fees",
+  "topic": "politics",
+  "importance": 4,
+  "facts": "The University at Lisle will raise its fees by a tenth next year, its council decided; students have called a meeting on the festival grounds for Friday.",
+  "actors": [
+   "institution:the University of Lisle",
+   "group:students"
+  ],
+  "groups": [
+   "students",
+   "carers"
+  ],
+  "slants": [
+   {
+    "id": "straight",
+    "label": "Straight",
+    "headline": "Lisle university to raise fees by a tenth",
+    "lede": "Students have called a meeting on the festival grounds for Friday.",
+    "spin": 0.0,
+    "lean": {
+     "econ": 0,
+     "soc": 0
+    },
+    "gov": 0
+   },
+   {
+    "id": "students",
+    "label": "For the students",
+    "headline": "Lisle students told to pay more for less",
+    "lede": "A tenth more for crowded halls and a library that closes at six.",
+    "spin": 0.35,
+    "lean": {
+     "econ": -0.5,
+     "soc": -0.4
+    },
+    "gov": -0.3
+   },
+   {
+    "id": "market",
+    "label": "For the university",
+    "headline": "University says fees keep Lisle among the best",
+    "lede": "Without the rise, courses close and teachers leave, the council warns.",
+    "spin": 0.3,
+    "lean": {
+     "econ": 0.5,
+     "soc": 0.0
+    },
+    "gov": 0.1
+   }
+  ],
+  "when": {
+   "regions": [
+    "lisle"
+   ]
+  }
+ },
+ {
+  "id": "ls-festival-noise",
+  "topic": "culture",
+  "importance": 2,
+  "facts": "Residents near the Lisle festival grounds have asked the town council to end concerts at ten; the organisers say an earlier end would cost them a third of their takings.",
+  "actors": [
+   "institution:the Lisle festival",
+   "group:pensioners"
+  ],
+  "groups": [
+   "students",
+   "pensioners"
+  ],
+  "slants": [
+   {
+    "id": "straight",
+    "label": "Straight",
+    "headline": "Lisle residents want festival concerts to end at ten",
+    "lede": "Organisers say it would cost them a third of their takings.",
+    "spin": 0.0,
+    "lean": {
+     "econ": 0,
+     "soc": 0
+    },
+    "gov": 0
+   },
+   {
+    "id": "young",
+    "label": "For the festival",
+    "headline": "Lisle neighbours want the young to turn it down",
+    "lede": "The festival paid for half the town's summer; now it is too loud.",
+    "spin": 0.35,
+    "lean": {
+     "econ": -0.1,
+     "soc": -0.5
+    },
+    "gov": 0.0
+   },
+   {
+    "id": "quiet",
+    "label": "For the neighbours",
+    "headline": "Sleepless Lisle asks for one quiet night",
+    "lede": "Drums until two, every night of the summer, and nobody listening.",
+    "spin": 0.35,
+    "lean": {
+     "econ": 0.1,
+     "soc": 0.5
+    },
+    "gov": 0.0
+   }
+  ],
+  "when": {
+   "regions": [
+    "lisle"
+   ]
+  }
+ },
+ {
+  "id": "ls-library-gift",
+  "topic": "human",
+  "importance": 2,
+  "facts": "A retired printer has left his collection of nine thousand old pamphlets to the Lisle public library, the largest gift in its history.",
+  "actors": [
+   "person:Tomas Wrey, retired printer",
+   "institution:Lisle public library"
+  ],
+  "groups": [
+   "students",
+   "pensioners"
+  ],
+  "slants": [
+   {
+    "id": "straight",
+    "label": "Straight",
+    "headline": "Retired printer leaves nine thousand pamphlets to Lisle library",
+    "lede": "It is the largest gift in the library's history.",
+    "spin": 0.0,
+    "lean": {
+     "econ": 0,
+     "soc": 0
+    },
+    "gov": 0
+   },
+   {
+    "id": "warm",
+    "label": "Warm-hearted",
+    "headline": "A printer's life's work comes home to Lisle",
+    "lede": "Nine thousand pamphlets, each one, his niece says, read twice.",
+    "spin": 0.15,
+    "lean": {
+     "econ": 0,
+     "soc": -0.3
+    },
+    "gov": 0.0
+   },
+   {
+    "id": "wry",
+    "label": "Wry",
+    "headline": "Lisle library gets nine thousand pamphlets and no shelves",
+    "lede": "The gift is generous; the storeroom is already full.",
+    "spin": 0.3,
+    "lean": {
+     "econ": 0.2,
+     "soc": 0.0
+    },
+    "gov": -0.1
+   }
+  ],
+  "when": {
+   "regions": [
+    "lisle"
+   ]
+  }
+ },
+ {
+  "id": "ls-bike-lanes",
+  "topic": "politics",
+  "importance": 2,
+  "facts": "Lisle's council will paint bicycle lanes on the three main roads to the University; carters and some shopkeepers say the roads are too narrow.",
+  "actors": [
+   "institution:the Lisle council",
+   "group:students",
+   "group:shopkeepers"
+  ],
+  "groups": [
+   "students",
+   "shopkeepers"
+  ],
+  "slants": [
+   {
+    "id": "straight",
+    "label": "Straight",
+    "headline": "Lisle to paint bicycle lanes on three main roads",
+    "lede": "Carters and some shopkeepers say the roads are too narrow.",
+    "spin": 0.0,
+    "lean": {
+     "econ": 0,
+     "soc": 0
+    },
+    "gov": 0
+   },
+   {
+    "id": "liberty",
+    "label": "For the cyclists",
+    "headline": "Lisle makes room for the bicycle at last",
+    "lede": "Safer roads for the town that rides more than any other.",
+    "spin": 0.25,
+    "lean": {
+     "econ": -0.3,
+     "soc": -0.4
+    },
+    "gov": 0.1
+   },
+   {
+    "id": "shops",
+    "label": "For the shopkeepers",
+    "headline": "Paint and politics squeeze Lisle carters off the road",
+    "lede": "Deliveries will crawl, the shops warn, and customers will follow.",
+    "spin": 0.4,
+    "lean": {
+     "econ": 0.4,
+     "soc": 0.2
+    },
+    "gov": -0.1
+   }
+  ],
+  "when": {
+   "regions": [
+    "lisle"
+   ]
+  }
+ },
+ {
+  "id": "ls-student-arrests",
+  "topic": "crime",
+  "importance": 3,
+  "facts": "Six students were arrested after a night protest over hall rents ended with a broken window at the University offices; they were released by morning without charge.",
+  "actors": [
+   "institution:the Selden Constabulary",
+   "group:students"
+  ],
+  "groups": [
+   "students",
+   "officials",
+   "pensioners"
+  ],
+  "slants": [
+   {
+    "id": "straight",
+    "label": "Straight",
+    "headline": "Six Lisle students held after hall rent protest",
+    "lede": "A window was broken; all six were released by morning without charge.",
+    "spin": 0.0,
+    "lean": {
+     "econ": 0,
+     "soc": 0
+    },
+    "gov": 0
+   },
+   {
+    "id": "liberty",
+    "label": "For civil liberties",
+    "headline": "Constables round up students over one broken window",
+    "lede": "Six arrests and no charges: the protest, not the glass, was the target.",
+    "spin": 0.4,
+    "lean": {
+     "econ": -0.3,
+     "soc": -0.6
+    },
+    "gov": -0.4
+   },
+   {
+    "id": "order",
+    "label": "Law and order",
+    "headline": "Night of damage at Lisle university",
+    "lede": "Protest is one thing, smashing windows another, the University says.",
+    "spin": 0.4,
+    "lean": {
+     "econ": 0.2,
+     "soc": 0.6
+    },
+    "gov": 0.2
+   }
+  ],
+  "when": {
+   "regions": [
+    "lisle"
+   ]
+  }
+ },
+ {
+  "id": "hv-coop-prices",
+  "topic": "land",
+  "importance": 4,
+  "facts": "The Vale co-operative will pay its farmers a tenth less for milk from next month, blaming lower prices in the capital; farmers will meet at Hallow weir on Sunday.",
+  "actors": [
+   "institution:the Vale co-operative",
+   "group:farmers"
+  ],
+  "groups": [
+   "farmers",
+   "shopkeepers"
+  ],
+  "slants": [
+   {
+    "id": "straight",
+    "label": "Straight",
+    "headline": "Vale co-operative cuts milk price to farmers",
+    "lede": "Farmers will meet at Hallow weir on Sunday.",
+    "spin": 0.0,
+    "lean": {
+     "econ": 0,
+     "soc": 0
+    },
+    "gov": 0
+   },
+   {
+    "id": "farmers",
+    "label": "For the farmers",
+    "headline": "Vale farmers squeezed between the city and the co-op",
+    "lede": "A tenth less for the same milk, and the feed bills still rising.",
+    "spin": 0.3,
+    "lean": {
+     "econ": -0.3,
+     "soc": 0.4
+    },
+    "gov": -0.2
+   },
+   {
+    "id": "market",
+    "label": "For the market",
+    "headline": "Milk follows the market, even in Hallow Vale",
+    "lede": "City prices fell; the co-operative cannot pay what it does not earn.",
+    "spin": 0.3,
+    "lean": {
+     "econ": 0.5,
+     "soc": 0.1
+    },
+    "gov": 0.0
+   }
+  ],
+  "when": {
+   "regions": [
+    "hallow-vale"
+   ]
+  }
+ },
+ {
+  "id": "hv-weir-repair",
+  "topic": "weather",
+  "importance": 3,
+  "facts": "Engineers say Hallow weir needs repairs before the autumn rains or the low meadows could flood; the work would close the valley road for six weeks.",
+  "actors": [
+   "institution:the Rivers Board",
+   "group:farmers"
+  ],
+  "groups": [
+   "farmers",
+   "pensioners"
+  ],
+  "slants": [
+   {
+    "id": "straight",
+    "label": "Straight",
+    "headline": "Hallow weir needs repairs before the autumn rains",
+    "lede": "The work would close the valley road for six weeks.",
+    "spin": 0.0,
+    "lean": {
+     "econ": 0,
+     "soc": 0
+    },
+    "gov": 0
+   },
+   {
+    "id": "alarm",
+    "label": "Alarmed",
+    "headline": "Hallow weir could give way this autumn, engineers warn",
+    "lede": "The low meadows, and the farms on them, are at risk.",
+    "spin": 0.4,
+    "lean": {
+     "econ": -0.2,
+     "soc": 0.3
+    },
+    "gov": -0.3
+   },
+   {
+    "id": "gov",
+    "label": "For the government",
+    "headline": "Weir to be mended in good time, Rivers Board says",
+    "lede": "{gov} has set aside the money; the meadows will be safe.",
+    "spin": 0.35,
+    "lean": "gov",
+    "gov": 0.6
+   }
+  ],
+  "when": {
+   "regions": [
+    "hallow-vale"
+   ]
+  }
+ },
+ {
+  "id": "hv-school-closure",
+  "topic": "health",
+  "importance": 3,
+  "facts": "The last school in the upper Hallow Vale will close in the summer, with its eleven pupils sent by bus to the valley town; parents say the ride takes an hour each way.",
+  "actors": [
+   "institution:the Vale school board",
+   "group:carers"
+  ],
+  "groups": [
+   "carers",
+   "farmers"
+  ],
+  "slants": [
+   {
+    "id": "straight",
+    "label": "Straight",
+    "headline": "Upper vale loses its last school this summer",
+    "lede": "Eleven pupils will ride an hour each way to the valley town.",
+    "spin": 0.0,
+    "lean": {
+     "econ": 0,
+     "soc": 0
+    },
+    "gov": 0
+   },
+   {
+    "id": "families",
+    "label": "For the families",
+    "headline": "An hour on a bus for the Vale's youngest",
+    "lede": "Parents say the upper vale is being emptied one service at a time.",
+    "spin": 0.35,
+    "lean": {
+     "econ": -0.4,
+     "soc": 0.2
+    },
+    "gov": -0.3
+   },
+   {
+    "id": "budget",
+    "label": "For the budget",
+    "headline": "Eleven pupils cannot keep a school open, board says",
+    "lede": "The money will buy better teaching in the valley.",
+    "spin": 0.3,
+    "lean": {
+     "econ": 0.4,
+     "soc": 0.0
+    },
+    "gov": 0.1
+   }
+  ],
+  "when": {
+   "regions": [
+    "hallow-vale"
+   ]
+  }
+ },
+ {
+  "id": "hv-fair-ram",
+  "topic": "human",
+  "importance": 1,
+  "facts": "A ram called Brigadier won the Hallow Vale show for the fourth year running, a record; his owner says he will now retire to a quieter field.",
+  "actors": [
+   "person:Ida Fenn, farmer"
+  ],
+  "groups": [
+   "farmers",
+   "pensioners"
+  ],
+  "slants": [
+   {
+    "id": "straight",
+    "label": "Straight",
+    "headline": "Brigadier the ram wins Hallow Vale show again",
+    "lede": "It is his fourth win in a row; he now retires, his owner says.",
+    "spin": 0.0,
+    "lean": {
+     "econ": 0,
+     "soc": 0
+    },
+    "gov": 0
+   },
+   {
+    "id": "warm",
+    "label": "Warm-hearted",
+    "headline": "Four in a row: Brigadier bows out a champion",
+    "lede": "The Vale's most famous ram leaves the ring to a standing ovation.",
+    "spin": 0.15,
+    "lean": {
+     "econ": 0,
+     "soc": 0.2
+    },
+    "gov": 0.0
+   },
+   {
+    "id": "wry",
+    "label": "Wry",
+    "headline": "Even Hallow Vale's ram gets a better pension",
+    "lede": "A quiet field for life: the farmers want to know where to apply.",
+    "spin": 0.3,
+    "lean": {
+     "econ": -0.3,
+     "soc": 0.0
+    },
+    "gov": -0.1
+   }
+  ],
+  "when": {
+   "regions": [
+    "hallow-vale"
+   ]
+  }
+ },
+ {
+  "id": "hv-sheep-theft",
+  "topic": "crime",
+  "importance": 2,
+  "facts": "Forty sheep have been taken from farms in the upper Hallow Vale in a month; farmers say the Constabulary has one officer for the whole valley.",
+  "actors": [
+   "institution:the Selden Constabulary",
+   "group:farmers"
+  ],
+  "groups": [
+   "farmers"
+  ],
+  "slants": [
+   {
+    "id": "straight",
+    "label": "Straight",
+    "headline": "Forty sheep stolen from upper vale farms in a month",
+    "lede": "Farmers say one officer covers the whole valley.",
+    "spin": 0.0,
+    "lean": {
+     "econ": 0,
+     "soc": 0
+    },
+    "gov": 0
+   },
+   {
+    "id": "order",
+    "label": "Law and order",
+    "headline": "Rustlers roam the Vale while the law looks away",
+    "lede": "One constable for a whole valley is an open gate for thieves.",
+    "spin": 0.4,
+    "lean": {
+     "econ": 0.1,
+     "soc": 0.6
+    },
+    "gov": -0.3
+   },
+   {
+    "id": "calm",
+    "label": "Calm",
+    "headline": "Vale farmers band together to guard their flocks",
+    "lede": "Night watches and shared dogs: the upper vale looks after itself.",
+    "spin": 0.2,
+    "lean": {
+     "econ": -0.1,
+     "soc": -0.3
+    },
+    "gov": 0.0
+   }
+  ],
+  "when": {
+   "regions": [
+    "hallow-vale"
+   ]
+  }
+ },
+ {
+  "id": "mr-moor-road",
+  "topic": "land",
+  "importance": 3,
+  "facts": "The moor road through the Marrows has been closed by a landslip; farms on the far side are cut off from the market town except by a two-hour track.",
+  "actors": [
+   "institution:the Roads Board",
+   "group:farmers"
+  ],
+  "groups": [
+   "farmers",
+   "pensioners"
+  ],
+  "slants": [
+   {
+    "id": "straight",
+    "label": "Straight",
+    "headline": "Landslip closes the moor road through the Marrows",
+    "lede": "Farms on the far side face a two-hour track to market.",
+    "spin": 0.0,
+    "lean": {
+     "econ": 0,
+     "soc": 0
+    },
+    "gov": 0
+   },
+   {
+    "id": "rural",
+    "label": "For the farmers",
+    "headline": "The Marrows cut off, and the capital barely notices",
+    "lede": "Two hours by track to sell a cart of potatoes.",
+    "spin": 0.35,
+    "lean": {
+     "econ": -0.2,
+     "soc": 0.4
+    },
+    "gov": -0.3
+   },
+   {
+    "id": "gov",
+    "label": "For the government",
+    "headline": "Road crews on their way to clear the moor road",
+    "lede": "{gov} promises the road open within the fortnight.",
+    "spin": 0.3,
+    "lean": "gov",
+    "gov": 0.6
+   }
+  ],
+  "when": {
+   "regions": [
+    "the-marrows"
+   ]
+  }
+ },
+ {
+  "id": "mr-brask-hall",
+  "topic": "culture",
+  "importance": 3,
+  "facts": "Dame Ottilie Brask will open the grounds of Brask Hall to the public on Sundays, for the first time in a century; the village is split between pride and worry about crowds.",
+  "actors": [
+   "person:Dame Ottilie Brask",
+   "group:pensioners"
+  ],
+  "groups": [
+   "pensioners",
+   "farmers",
+   "officials"
+  ],
+  "slants": [
+   {
+    "id": "straight",
+    "label": "Straight",
+    "headline": "Brask Hall grounds to open to the public on Sundays",
+    "lede": "It is the first time in a century; the village is split.",
+    "spin": 0.0,
+    "lean": {
+     "econ": 0,
+     "soc": 0
+    },
+    "gov": 0
+   },
+   {
+    "id": "gentry",
+    "label": "For the Hall",
+    "headline": "Generous Dame Brask opens her gates to all",
+    "lede": "A century of privacy ends with a gift to the people of the Marrows.",
+    "spin": 0.3,
+    "lean": {
+     "econ": 0.3,
+     "soc": 0.5
+    },
+    "gov": 0.0
+   },
+   {
+    "id": "village",
+    "label": "For the village",
+    "headline": "Sunday crowds will swamp the Marrows, villagers fear",
+    "lede": "One lane, no car park, and a thousand visitors expected.",
+    "spin": 0.35,
+    "lean": {
+     "econ": -0.2,
+     "soc": 0.2
+    },
+    "gov": 0.0
+   }
+  ],
+  "when": {
+   "regions": [
+    "the-marrows"
+   ]
+  }
+ },
+ {
+  "id": "mr-wind-farm",
+  "topic": "economy",
+  "importance": 4,
+  "facts": "Halberd Energy wants to build twelve wind towers on the high moor of the Marrows; it promises a hundred building jobs, walkers and some farmers object to the view.",
+  "actors": [
+   "company:Halberd Energy",
+   "group:farmers"
+  ],
+  "groups": [
+   "farmers",
+   "pensioners",
+   "brokers"
+  ],
+  "slants": [
+   {
+    "id": "straight",
+    "label": "Straight",
+    "headline": "Halberd Energy plans twelve wind towers on the Marrows moor",
+    "lede": "It promises a hundred building jobs; walkers and some farmers object.",
+    "spin": 0.0,
+    "lean": {
+     "econ": 0,
+     "soc": 0
+    },
+    "gov": 0
+   },
+   {
+    "id": "jobs",
+    "label": "For the jobs",
+    "headline": "Wind towers could bring the Marrows a hundred jobs",
+    "lede": "Steady work on the moor for the first time in a generation.",
+    "spin": 0.3,
+    "lean": {
+     "econ": 0.4,
+     "soc": 0.0
+    },
+    "gov": 0.1
+   },
+   {
+    "id": "moor",
+    "label": "For the moor",
+    "headline": "Steel giants to march across the Marrows",
+    "lede": "The last wild moor in Ardesca, sold for a company's profits.",
+    "spin": 0.4,
+    "lean": {
+     "econ": -0.4,
+     "soc": 0.3
+    },
+    "gov": -0.1
+   }
+  ],
+  "when": {
+   "regions": [
+    "the-marrows"
+   ]
+  }
+ },
+ {
+  "id": "mr-doctor",
+  "topic": "health",
+  "importance": 3,
+  "facts": "The Marrows will be without a resident doctor from next week when Dr Ansel Pike retires; the nearest surgery is forty minutes away by road, when the road is open.",
+  "actors": [
+   "person:Dr Ansel Pike",
+   "group:pensioners"
+  ],
+  "groups": [
+   "pensioners",
+   "farmers",
+   "carers"
+  ],
+  "slants": [
+   {
+    "id": "straight",
+    "label": "Straight",
+    "headline": "The Marrows lose their only resident doctor",
+    "lede": "The nearest surgery is forty minutes away by road.",
+    "spin": 0.0,
+    "lean": {
+     "econ": 0,
+     "soc": 0
+    },
+    "gov": 0
+   },
+   {
+    "id": "rural",
+    "label": "For the villages",
+    "headline": "Who will care for the Marrows now?",
+    "lede": "Forty minutes to a doctor, longer in winter, and nobody to replace him.",
+    "spin": 0.35,
+    "lean": {
+     "econ": -0.4,
+     "soc": 0.2
+    },
+    "gov": -0.3
+   },
+   {
+    "id": "gov",
+    "label": "For the government",
+    "headline": "Ministry vows a new doctor for the Marrows by spring",
+    "lede": "{gov} says a travelling clinic will fill the gap until then.",
+    "spin": 0.35,
+    "lean": "gov",
+    "gov": 0.5
+   }
+  ],
+  "when": {
+   "regions": [
+    "the-marrows"
+   ]
+  }
+ },
+ {
+  "id": "mr-sheepdog",
+  "topic": "sport",
+  "importance": 1,
+  "facts": "A sheepdog from the Marrows, Tam, won the national trials in record time, guiding five ewes through the gate in under three minutes.",
+  "actors": [
+   "person:Arno Brisk, shepherd"
+  ],
+  "groups": [
+   "farmers"
+  ],
+  "slants": [
+   {
+    "id": "straight",
+    "label": "Straight",
+    "headline": "Marrows sheepdog Tam wins national trials in record time",
+    "lede": "Five ewes through the gate in under three minutes.",
+    "spin": 0.0,
+    "lean": {
+     "econ": 0,
+     "soc": 0
+    },
+    "gov": 0
+   },
+   {
+    "id": "proud",
+    "label": "Proud",
+    "headline": "The fastest dog in Ardesca comes from the Marrows",
+    "lede": "Tam did in three minutes what most dogs manage in five.",
+    "spin": 0.15,
+    "lean": {
+     "econ": 0,
+     "soc": 0.2
+    },
+    "gov": 0.0
+   },
+   {
+    "id": "wry",
+    "label": "Wry",
+    "headline": "Marrows dog herds sheep faster than the Assembly herds votes",
+    "lede": "Three minutes, five ewes, no amendments.",
+    "spin": 0.3,
+    "lean": {
+     "econ": 0,
+     "soc": -0.3
+    },
+    "gov": -0.2
+   }
+  ],
+  "when": {
+   "regions": [
+    "the-marrows"
+   ]
+  }
+ },
+ {
+  "id": "ow-pump-room",
+  "topic": "health",
+  "importance": 3,
+  "facts": "The Pump Room in Oldwater has stopped serving its spring water after a test found too much iron in it; the town's spa guesthouses fear a quiet season.",
+  "actors": [
+   "institution:the Oldwater Pump Room",
+   "group:shopkeepers"
+  ],
+  "groups": [
+   "pensioners",
+   "shopkeepers"
+  ],
+  "slants": [
+   {
+    "id": "straight",
+    "label": "Straight",
+    "headline": "Oldwater Pump Room stops serving its spring water",
+    "lede": "A test found too much iron; guesthouses fear a quiet season.",
+    "spin": 0.0,
+    "lean": {
+     "econ": 0,
+     "soc": 0
+    },
+    "gov": 0
+   },
+   {
+    "id": "safety",
+    "label": "Cautious",
+    "headline": "Better safe than sorry at the Pump Room",
+    "lede": "One test, and the taps were shut the same morning.",
+    "spin": 0.2,
+    "lean": {
+     "econ": 0,
+     "soc": 0.3
+    },
+    "gov": 0.2
+   },
+   {
+    "id": "trade",
+    "label": "For the guesthouses",
+    "headline": "Iron scare could sink Oldwater's season",
+    "lede": "The water has been drunk for two hundred years; now the visitors may stay away.",
+    "spin": 0.4,
+    "lean": {
+     "econ": 0.4,
+     "soc": 0.1
+    },
+    "gov": -0.1
+   }
+  ],
+  "when": {
+   "regions": [
+    "oldwater"
+   ]
+  }
+ },
+ {
+  "id": "ow-promenade-benches",
+  "topic": "human",
+  "importance": 1,
+  "facts": "Oldwater's council will replace the forty old benches on the promenade; families may pay to have a name plate on one, which some find touching and others vulgar.",
+  "actors": [
+   "institution:the Oldwater council"
+  ],
+  "groups": [
+   "pensioners"
+  ],
+  "slants": [
+   {
+    "id": "straight",
+    "label": "Straight",
+    "headline": "New benches for Oldwater promenade, with names for sale",
+    "lede": "Families may pay for a plate; the town is divided.",
+    "spin": 0.0,
+    "lean": {
+     "econ": 0,
+     "soc": 0
+    },
+    "gov": 0
+   },
+   {
+    "id": "warm",
+    "label": "Warm-hearted",
+    "headline": "A seat by the sea to remember them by",
+    "lede": "Forty benches, and forty Oldwater stories to tell on them.",
+    "spin": 0.2,
+    "lean": {
+     "econ": 0,
+     "soc": 0.2
+    },
+    "gov": 0.0
+   },
+   {
+    "id": "sour",
+    "label": "Sour",
+    "headline": "Oldwater puts a price on a seat by the sea",
+    "lede": "Pay for a plate, or sit on someone else's grandmother.",
+    "spin": 0.35,
+    "lean": {
+     "econ": -0.3,
+     "soc": -0.3
+    },
+    "gov": -0.1
+   }
+  ],
+  "when": {
+   "regions": [
+    "oldwater"
+   ]
+  }
+ },
+ {
+  "id": "ow-pension-office",
+  "topic": "economy",
+  "importance": 4,
+  "facts": "Pension payments in Oldwater arrived three days late this month after a fault at the ministry's office; some pensioners could not pay their rent on time.",
+  "actors": [
+   "government",
+   "group:pensioners"
+  ],
+  "groups": [
+   "pensioners",
+   "officials",
+   "carers"
+  ],
+  "slants": [
+   {
+    "id": "straight",
+    "label": "Straight",
+    "headline": "Oldwater pensions three days late after office fault",
+    "lede": "Some pensioners could not pay their rent on time.",
+    "spin": 0.0,
+    "lean": {
+     "econ": 0,
+     "soc": 0
+    },
+    "gov": 0
+   },
+   {
+    "id": "anger",
+    "label": "Against the government",
+    "headline": "Oldwater pensioners left short by a careless ministry",
+    "lede": "Three days without money, and no apology from {gov}.",
+    "spin": 0.4,
+    "lean": {
+     "econ": -0.3,
+     "soc": 0.2
+    },
+    "gov": -0.6
+   },
+   {
+    "id": "gov",
+    "label": "For the government",
+    "headline": "Pension fault fixed; payments back on time",
+    "lede": "The ministry found the fault and paid every pension within days.",
+    "spin": 0.3,
+    "lean": "gov",
+    "gov": 0.5
+   }
+  ],
+  "when": {
+   "regions": [
+    "oldwater"
+   ]
+  }
+ },
+ {
+  "id": "ow-sea-swim",
+  "topic": "sport",
+  "importance": 1,
+  "facts": "Two hundred swimmers, the oldest ninety-one, took part in Oldwater's winter sea swim from the promenade steps, raising money for the lifeboat.",
+  "actors": [
+   "institution:the Oldwater lifeboat"
+  ],
+  "groups": [
+   "pensioners",
+   "carers"
+  ],
+  "slants": [
+   {
+    "id": "straight",
+    "label": "Straight",
+    "headline": "Two hundred brave Oldwater winter sea swim",
+    "lede": "The oldest swimmer was ninety-one; the money goes to the lifeboat.",
+    "spin": 0.0,
+    "lean": {
+     "econ": 0,
+     "soc": 0
+    },
+    "gov": 0
+   },
+   {
+    "id": "warm",
+    "label": "Warm-hearted",
+    "headline": "Ninety-one and into the waves for the lifeboat",
+    "lede": "Oldwater's oldest swimmer led the way into the cold.",
+    "spin": 0.15,
+    "lean": {
+     "econ": 0,
+     "soc": 0.1
+    },
+    "gov": 0.0
+   },
+   {
+    "id": "wry",
+    "label": "Wry",
+    "headline": "Oldwater swims in winter to pay for its own rescue",
+    "lede": "The lifeboat needs the money; the ministry, apparently, does not.",
+    "spin": 0.35,
+    "lean": {
+     "econ": -0.3,
+     "soc": 0.0
+    },
+    "gov": -0.3
+   }
+  ],
+  "when": {
+   "regions": [
+    "oldwater"
+   ]
+  }
+ },
+ {
+  "id": "ow-ferry-pier",
+  "topic": "weather",
+  "importance": 3,
+  "facts": "Storm waves cracked the end of Oldwater pier; the steamer to Port Selden will land at the fishing jetty until it is repaired, which the council says could take months.",
+  "actors": [
+   "institution:the Oldwater council"
+  ],
+  "groups": [
+   "pensioners",
+   "shopkeepers"
+  ],
+  "slants": [
+   {
+    "id": "straight",
+    "label": "Straight",
+    "headline": "Storm cracks Oldwater pier; steamer moves to the jetty",
+    "lede": "Repairs could take months, the council says.",
+    "spin": 0.0,
+    "lean": {
+     "econ": 0,
+     "soc": 0
+    },
+    "gov": 0
+   },
+   {
+    "id": "trade",
+    "label": "For the traders",
+    "headline": "Cracked pier leaves Oldwater shops waiting for visitors",
+    "lede": "The steamer used to bring the day-trippers to the promenade door.",
+    "spin": 0.35,
+    "lean": {
+     "econ": 0.3,
+     "soc": 0.1
+    },
+    "gov": -0.1
+   },
+   {
+    "id": "gov",
+    "label": "For the government",
+    "headline": "Council moves fast to keep Oldwater steamer running",
+    "lede": "A new landing within a day, and repairs already planned.",
+    "spin": 0.3,
+    "lean": "gov",
+    "gov": 0.5
+   }
+  ],
+  "when": {
+   "regions": [
+    "oldwater"
+   ]
+  }
+ }
+]

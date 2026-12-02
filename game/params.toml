@@ -122,3 +122,25 @@ start_conscience = 70
 
 # World events
 events_per_night = 2
+
+# Reporters: one a morning, to any region; the trip brings back that region's story
+reporters_per_day = 1
+exclusive = 0.4           # an exclusive's interest x (1 + this) wherever the paper is read,
+exclusive_local = 1       # ...and x (1 + this) more in its region
+exclusive_shared = 0.4    # two reporters in one region share its story: this share of the bonus
+knowledge_fresh = 1       # what you saw of a region this many days ago is still current
+
+# A source's leak, sometimes, where the reporter goes (reporters.col)
+leak_chance = 0.2         # a source comes forward
+leak_unrest = 0.35        # ...likelier where there is unrest (the regional model)
+leak_false = 0.3          # the leak is false
+leak_price = 15           # crowns to pay the source
+leak_favour_conscience = 5  # conscience it costs to take it as a favour owed
+leak_false_cred = 0.07    # credibility lost when a printed leak is found false
+leak_false_conscience = 4
+
+# Playing together: scores (mixed: these weights)
+score_readers = 1
+score_cred = 1
+score_line = 1
+score_line_range = 0.25

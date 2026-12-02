@@ -188,6 +188,21 @@
     "Your savings are gone. The landlord changed the locks; you cannot afford to keep editing a paper you can no longer buy.",
     "The bank has frozen your account. You take a job sorting post in Fennick, and leave the front page to someone else."
    ]
+  },
+  "source-leak": {
+   "title": "A source in {region}",
+   "text": [
+    "Your reporter met someone in {region} who says there is more to the story: papers from an office that should not have let them go. They want something for them.",
+    "A clerk in {region} caught your reporter outside a café with a folder of documents and a nervous smile. Nobody else has them yet.",
+    "Someone in {region} who will not give a name has a story for your reporter, with documents. It could be the scoop of the month, or a trap."
+   ]
+  },
+  "leak-exposed": {
+   "title": "The leak was false",
+   "text": [
+    "The documents from {region} were forged. \"{headline}\" is being laughed at in every café in the country, and readers wonder what else you got wrong.",
+    "By noon it was clear: the leak from {region} was a fake. Your correction will run tomorrow, small, on page six."
+   ]
   }
  },
  "world": [
