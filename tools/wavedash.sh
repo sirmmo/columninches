@@ -2,9 +2,10 @@
 # Builds Column Inches for Wavedash (https://wavedash.com) and uploads it as a new build:
 #   sh tools/wavedash.sh [columninches]
 # wavedash.toml (at the root) says where: _wavedash/, filled here the way the Pages workflow
-# assembles the site (index.html, style.css, the manifest and icons, js/, game/, fonts/, the
-# engine's browser files from vendor/opencolumns; no
-# tests, tools or docs, nor sw.js: there the game is not installed as an app).
+# assembles the site (index.html, style.css, the manifest and icons, achievements.json, js/, game/,
+# fonts/, the engine's browser files from vendor/opencolumns, the achievements library from
+# vendor/openachievements; no tests, tools, art, store pages or docs, nor sw.js: there the game is
+# not installed as an app).
 # With the `wavedash` CLI on PATH it then runs `wavedash build push` (WAVEDASH_TOKEN from the
 # environment); without it, or with WAVEDASH_DRY_RUN=1, it only says what it would push.
 # Publishing a build is a separate step. The game id: WAVEDASH_GAME_ID_COLUMNINCHES or WAVEDASH_GAME_ID,
@@ -63,7 +64,8 @@ push() {
 }
 
 rm -rf _wavedash
-mkdir -p _wavedash/vendor/opencolumns
-cp -r index.html style.css manifest.webmanifest icons js game fonts _wavedash/
+mkdir -p _wavedash/vendor/opencolumns _wavedash/vendor/openachievements
+cp -r index.html style.css manifest.webmanifest achievements.json icons js game fonts _wavedash/
 cp -r vendor/opencolumns/src vendor/opencolumns/web vendor/opencolumns/LICENSE vendor/opencolumns/VERSION _wavedash/vendor/opencolumns/
+cp vendor/openachievements/openachievements.js vendor/openachievements/openachievements.wasm vendor/openachievements/LICENSE-MIT.txt vendor/openachievements/VERSION _wavedash/vendor/openachievements/
 push columninches . _wavedash

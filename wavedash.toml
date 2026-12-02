@@ -3,6 +3,6 @@
 # `wavedash project create --title "Column Inches" --team-id <TEAM_ID>`.
 # WAVEDASH_GAME_ID overrides it (the CLI reads it); tools/wavedash.sh also takes WAVEDASH_GAME_ID_COLUMNINCHES
 # (in CI, the repository variable of that name), so the id need not be committed.
-game_id = "SET-ME"
+game_id = "j9748mwge64jzdjxa2nfec3g3x8kayej"
 upload_dir = "_wavedash"
 entrypoint = "index.html"

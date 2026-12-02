@@ -7,6 +7,7 @@ import { createWire, relayUrl, stamp } from '../vendor/opencolumns/src/wire.js';
 import { createOpenRouter, PROBLEMS, costPerDay, costText } from '../vendor/opencolumns/src/openrouter.js';
 import { drawMap, miniCompass } from './map.js';
 import { renderInstall } from './install.js';
+import { trackAchievements } from './achievements.js';
 
 const $ = (s, root = document) => root.querySelector(s);
 const $$ = (s, root = document) => [...root.querySelectorAll(s)];
@@ -41,6 +42,7 @@ let choice = null;             // the answer to the morning's offer
 let titlePrefetch = null;      // { seed, sources, promise, result }
 let wire = null;               // the engine's wire client
 let models = [];               // OpenRouter's public list, for the picker
+let ach = null;                // the achievements tracker (js/achievements.js)
 
 // The player's own OpenRouter account (?openrouter=<url> points it at a test double).
 const openrouter = createOpenRouter({
@@ -201,7 +203,7 @@ function enterNewsroom() {
 function doPrint() {
   if (!layout.lead && !confirm('The lead slot is empty. Print anyway?')) return;
   try {
-    engine.print(st, layout);
+    ach.printed(st, layout, () => engine.print(st, layout));
   } catch (e) {
     toast(String(e.message || e));
     return;
@@ -222,7 +224,7 @@ async function doNext() {
   btn.textContent = 'Setting the type…';
   const live = await wire.liveFor(st, st.day + 1, seat());
   const before = V().paper;
-  engine.nextDay(st, { live: live.stories, choices: choice ? { [seat()]: choice } : {} });
+  ach.morning(st, choice, () => engine.nextDay(st, { live: live.stories, choices: choice ? { [seat()]: choice } : {} }));
   source = live.stories ? live.source : live.source === 'off' ? 'off' : 'archive';
   if (choice === 'accept' && V().paper !== before) note('offer-accepted');
   else if (choice === 'decline') note('offer-declined');
@@ -611,6 +613,8 @@ function bindEvents() {
   $('#picker-remove').addEventListener('click', () => { if (pickerSlot) unplace(pickerSlot); hideOverlay('#picker'); });
   $('#btn-menu').addEventListener('click', () => { $('#m-seed').textContent = st.seed; renderLive(); showOverlay('#menu'); });
   $('#m-help').addEventListener('click', () => { hideOverlay('#menu'); showOverlay('#help'); });
+  $('#m-ach').addEventListener('click', () => { hideOverlay('#menu'); window.openachievements?.showList(); });
+  $('#btn-ach').addEventListener('click', () => window.openachievements?.showList());
   $('#m-save').addEventListener('click', downloadSave);
   $('#btn-save').addEventListener('click', downloadSave);
   $('#m-title').addEventListener('click', () => { hideOverlay('#menu'); showTitle(); });
@@ -622,7 +626,7 @@ function bindEvents() {
     });
   }
   addEventListener('keydown', (e) => {
-    if (e.key !== 'Escape') return;
+    if (e.key !== 'Escape' || window.openachievements?.isListOpen()) return;
     for (const id of ['#picker', '#menu', '#help']) if (!$(id).hidden) hideOverlay(id);
     if (selected) pickStory(selected);
   });
@@ -747,6 +751,8 @@ async function boot() {
   try {
     engine = await engineFromUrl(new URL('../game/', import.meta.url));
     W = engine.world;
+    // Only the player's own prints and mornings are reported (see js/achievements.js).
+    ach = trackAchievements(engine, () => window.openachievements);
   } catch (e) {
     document.body.append(h('p', { class: 'fatal' }, `The game could not be loaded: ${e.message}`));
     window.WavedashHook?.ready();

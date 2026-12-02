@@ -1,0 +1,46 @@
+{
+  "game": "columninches",
+  "stats": [
+    { "id": "editions_printed", "name": "Editions printed" },
+    { "id": "straight_stories", "name": "Stories told straight" },
+    { "id": "slanted_stories", "name": "Stories given a slant" },
+    { "id": "best_circulation", "name": "Best circulation (copies in a morning)", "kind": "best" },
+    { "id": "elections_covered", "name": "Elections covered" }
+  ],
+  "achievements": [
+    { "id": "HOT_OFF_THE_PRESS", "title": "Hot Off the Press", "description": "Print your first edition.",
+      "icon": "icons/achievements/hot-off-the-press.png", "stat": "editions_printed", "threshold": 1 },
+    { "id": "THIRTY_MORNINGS", "title": "Thirty Mornings", "description": "Print the thirtieth edition of a month.",
+      "icon": "icons/achievements/thirty-mornings.png" },
+    { "id": "JUST_THE_FACTS", "title": "Just the Facts", "description": "Fill all seven slots of the front page and tell every story straight.",
+      "icon": "icons/achievements/just-the-facts.png" },
+    { "id": "ELECTION_EVE", "title": "On the Eve of the Poll", "description": "On the night of an election, print a full front page told entirely straight.",
+      "icon": "icons/achievements/election-eve.png" },
+    { "id": "PAPER_OF_RECORD", "title": "Paper of Record", "description": "Raise the paper's credibility above 90.",
+      "icon": "icons/achievements/paper-of-record.png" },
+    { "id": "EVERY_BREAKFAST_TABLE", "title": "On Every Breakfast Table", "description": "Sell 45,000 copies in a morning.",
+      "icon": "icons/achievements/every-breakfast-table.png", "stat": "best_circulation", "threshold": 45000 },
+    { "id": "PASSED_BY_THE_CENSOR", "title": "Passed by the Censor", "description": "Still be at your desk the morning the censor leaves the newsroom.",
+      "icon": "icons/achievements/passed-by-the-censor.png" },
+    { "id": "THE_PAPER_ENDORSES", "title": "The Paper Endorses", "description": "Lean your campaign pages toward a party, then see it lead the next government.",
+      "icon": "icons/achievements/the-paper-endorses.png" },
+    { "id": "KINGMAKER", "title": "Kingmaker", "description": "Move opinion until an election turns out the government your pages leaned against.",
+      "icon": "icons/achievements/kingmaker.png" },
+    { "id": "UNDER_NEW_MANAGEMENT", "title": "Under New Management", "description": "See the paper sold, and still edit it five editions later.",
+      "icon": "icons/achievements/under-new-management.png" },
+    { "id": "POACHED", "title": "Poached", "description": "Go to work for a rival paper.",
+      "icon": "icons/achievements/poached.png" },
+    { "id": "STOP_THE_PRESSES", "title": "Stop the Presses", "description": "Anger the ministry until it stops your presses.",
+      "icon": "icons/achievements/stop-the-presses.png" },
+    { "id": "LIVE_WIRE", "title": "Live on the Wire", "description": "Print an edition from a live wire, written for that day.",
+      "icon": "icons/achievements/live-wire.png" },
+    { "id": "THE_DIRECTORATE", "title": "The Directorate", "description": "Be at your desk on the night of a coup.", "secret": true,
+      "icon": "icons/achievements/the-directorate.png" },
+    { "id": "CLEAR_YOUR_DESK", "title": "Clear Your Desk", "description": "Get the sack within your first week.", "secret": true,
+      "icon": "icons/achievements/clear-your-desk.png" }
+  ],
+  "platforms": {
+    "wavedash": { "game_id": "j9748mwge64jzdjxa2nfec3g3x8kayej" },
+    "badgecollector": { "client": "columninches" }
+  }
+}

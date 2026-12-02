@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Column Inches itch.io cover</title>
+<!-- itch.io cover, 630 × 500: the cover art recomposed; the title (the masthead) and nothing else in words. -->
+<link rel="stylesheet" href="art.css">
+</head>
+<body>
+<div class="wood"></div>
+<script type="module">
+import { frontPage, opinionMap, press, splash, pencil } from './scene.js';
+window.ready = false;
+const add = (node, css) => { Object.assign(node.style, css); document.body.append(node); return node; };
+add(frontPage({ width: 420, seed: 3, title: '', marks: false }), { left: '330px', top: '20px', transform: 'rotate(14deg)' }).classList.add('old');
+add(frontPage({ width: 486, seed: 12 }), { left: '14px', top: '70px', transform: 'rotate(-2deg)', transformOrigin: '50% 0' });
+add(opinionMap({ size: 196, seed: 4 }), { left: '412px', top: '262px', transform: 'rotate(8deg)' });
+add(splash({ size: 110, seed: 21 }), { left: '330px', top: '400px', opacity: '.92' });
+add(pencil({ length: 220 }), { left: '400px', top: '448px', transform: 'rotate(-24deg)' });
+add(press({ width: 630, height: 92 }), { left: '0', top: '-12px' });
+const light = document.createElement('div'); light.className = 'light'; document.body.append(light);
+await document.fonts.load("80px Maguntia");
+window.ready = true;
+</script>
+</body>
+</html>

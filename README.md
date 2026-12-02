@@ -50,6 +50,53 @@ The save is kept in the browser. *Download the save* (menu or end screen) gives 
 the seed and the log of your choices, which *Options › Load a saved game* replays exactly.
 `?seed=<anything>` starts a given country; `?relay=off` leaves the relay out.
 
+## Achievements
+
+Fifteen achievements (two of them secret) and five stats, listed in `achievements.json`; the
+newsroom's menu and the title screen open the list, and an unlock shows a clipping in the corner.
+They are kept and reported by [openachievements](https://ingmmo.com/openachievements/)
+(`vendor/openachievements/`, its browser host and WebAssembly core): saved in this browser
+(`localStorage`, `openachievements:columninches`), sent to Wavedash when the game runs there, and,
+if the player opts in from the list with an email (hashed in the browser, never stored), pinned as
+badges on their wall at [Badge Collector](https://badgecollector.org) (client `columninches`).
+
+| Achievement | When |
+|---|---|
+| Hot Off the Press | the first edition printed (stat `editions_printed` ≥ 1) |
+| Thirty Mornings | the 30th edition of a month printed |
+| Just the Facts | an edition with all seven slots filled, every story straight (spin ≤ 0.1) |
+| On the Eve of the Poll | the same, printed on the night of an election (or a snap election) |
+| Paper of Record | credibility above 90 after an edition |
+| On Every Breakfast Table | 45,000 copies in a morning (stat `best_circulation`) |
+| Passed by the Censor | a censor in the newsroom before an edition, gone after it, and you still at your desk |
+| The Paper Endorses | an election won by the party nearest your pages' mean lean over the campaign (the last three editions up to election night), if they leaned at all (≥ 0.12 from the centre): it leads the new government |
+| Kingmaker | an election changes the government; run again without noise on the groups' positions when the old government took office, it would have stayed; and your pages over its term leaned nearer the new government than the old |
+| Under New Management | the paper sold, and five editions later you still edit it |
+| Poached | hired by a rival: an offer accepted, or the sack with a rival taking you on |
+| Stop the Presses | the ministry stops the presses |
+| Live on the Wire | an edition printed from a live wire (your OpenRouter account or the relay) |
+| The Directorate (secret) | a coup on the night of one of your editions |
+| Clear Your Desk (secret) | the sack by day 7 (the warnings come two days apart, so day 6 is the earliest) |
+
+Stats: editions printed, stories told straight, stories given a slant, best circulation, elections
+covered. They count across games.
+
+`js/achievements.js` decides what to report. The newsroom runs each print and each morning through
+it (`printed`, `morning`); during those it listens to the engine's events (`on('election')`,
+`'government'`, `'event'`, `'decision'`, `'over'`) and compares the state before and after. Outside
+them it ignores the engine, so a game replayed from a save, the simulator and the tests earn
+nothing; it never changes the rules' results (its only note, a sale's day, is kept in `st.ach`, which
+the engine never reads), and if reporting fails the game goes on. `tests/achievements.test.mjs`
+checks that, with a fake in place of the library.
+
+The icons (`icons/achievements/*.png`, 256 × 256) are ink stamps on newsprint, drawn as SVG in
+`art/achievements/icons.mjs` and rendered with `tools/render-art.mjs` (Playwright), which also
+writes the same stamps as Badge Collector's badge art (`art/badges/`). To add an achievement: add it
+to `achievements.json` (with `stat` and `threshold` for a count), unlock it in `js/achievements.js`,
+draw its icon, then `openachievements check achievements.json`; for Wavedash,
+`openachievements wavedash achievements.json` writes the Developer Portal's import, and
+`openachievements badgecollector …` the badges for Badge Collector.
+
 ## Live news with your own OpenRouter account
 
 *Live news: connect OpenRouter* (title screen, or the newsroom's menu) signs you in to
@@ -246,18 +293,26 @@ Plain HTML, CSS and JavaScript modules, no build step.
 npm test                       # the rules, the archive, the wire, and the sixteen recorded games replayed identically
 npm run check                  # the game folder loads and checks
 npm run simulate -- --games 40 # strategies played many times (--set name=value, --strategies, --papers)
+node tools/render-art.mjs http://127.0.0.1:8840/   # the icons and the covers, with Playwright (see the file)
 npm ci --prefix vendor/opencolumns/relay && npm run test:relay   # the relay, against a mock of OpenRouter
 sh tools/vendor-opencolumns.sh ../opencolumns                    # copy a newer engine into vendor/
 ```
 
 - `game/` the game folder (above); `js/main.js` the newsroom; `js/map.js` the opinion map;
-  `js/install.js` the app install; `js/wavedash.js` the Wavedash hook.
+  `js/install.js` the app install; `js/wavedash.js` the Wavedash hook; `js/achievements.js` what the
+  player's editions earn (above), with `achievements.json`.
+- `vendor/openachievements/` the openachievements browser host and core, built by its
+  `tools/build-web.sh` (its commit in `vendor/openachievements/VERSION`).
+- `art/` the sources of the achievement icons and the store art, rendered by `tools/render-art.mjs`;
+  `store/` the store pages' cover art, screenshots and preview video (see `store/README.md`; not part
+  of the game's builds).
 - `vendor/opencolumns/` the engine, copied by `tools/vendor-opencolumns.sh` from an OpenColumns
   checkout (its version and commit in `vendor/opencolumns/VERSION`); nothing in it is edited here.
 - `tests/replay.test.mjs` plays the games recorded with the rules before the split
   (`tests/fixtures/`, made by `tests/fixtures/record-legacy.mjs` at commit d714b68) and checks that
   every day comes out the same.
-- `tools/wavedash.sh` and `tools/itch.sh` build the Wavedash and itch.io uploads (without `sw.js`;
+- `tools/wavedash.sh` and `tools/itch.sh` build the Wavedash and itch.io uploads (with
+  `achievements.json` and the library; without `sw.js`, `art/` or `store/`;
   the game id for Wavedash is `game_id` in `wavedash.toml` or `WAVEDASH_GAME_ID_COLUMNINCHES`; the
   itch.io page is `sirmmo/columninches`). The GitHub Actions workflows test, deploy to Pages at
   https://ingmmo.com/columninches/ (stamping `sw.js` with the commit), and upload to Wavedash and
@@ -270,7 +325,9 @@ Inspired by Lucas Pope's The Republia Times (2012).
 Design, code and the archive's stories: Marco Montanari, with Claude (Anthropic). Live stories are
 written by the model you pick with your OpenRouter account, or the one configured on the relay.
 The engine is [OpenColumns](https://ingmmo.com/opencolumns/) (GPL-3.0-or-later), whose night runs
-on a JavaScript port of [GlassBox](https://crates.io/crates/glassbox).
+on a JavaScript port of [GlassBox](https://crates.io/crates/glassbox). Achievements:
+[openachievements](https://ingmmo.com/openachievements/), MIT or Apache-2.0
+(`vendor/openachievements/LICENSE-MIT.txt`).
 
 Fonts, under the SIL Open Font License (texts in `fonts/`): Newsreader by Production Type,
 UnifrakturMaguntia by j. 'mach' wust, Courier Prime by Alan Dague-Greene for Quote-Unquote Apps.

@@ -43,9 +43,10 @@ jobs:
       - uses: actions/checkout@v4
       - name: Assemble site
         run: |
-          mkdir -p _site/vendor/opencolumns
-          cp -r index.html style.css manifest.webmanifest sw.js icons js game fonts _site/
+          mkdir -p _site/vendor/opencolumns _site/vendor/openachievements
+          cp -r index.html style.css manifest.webmanifest achievements.json sw.js icons js game fonts _site/
           cp -r vendor/opencolumns/src vendor/opencolumns/web vendor/opencolumns/LICENSE vendor/opencolumns/VERSION _site/vendor/opencolumns/
+          cp vendor/openachievements/openachievements.js vendor/openachievements/openachievements.wasm vendor/openachievements/LICENSE-MIT.txt vendor/openachievements/VERSION _site/vendor/openachievements/
           sed -i "s/__BUILD__/${GITHUB_SHA::12}/" _site/sw.js
           touch _site/.nojekyll
       - uses: actions/configure-pages@v5

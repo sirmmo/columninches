@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Column Inches cover</title>
+<!-- Wavedash cover art, 1920 × 1080: the title (the masthead) and nothing else in words. -->
+<link rel="stylesheet" href="art.css">
+</head>
+<body>
+<div class="wood"></div>
+<script type="module">
+import { frontPage, opinionMap, press, splash, pencil } from './scene.js';
+window.ready = false;
+const add = (node, css) => { Object.assign(node.style, css); document.body.append(node); return node; };
+add(frontPage({ width: 760, seed: 3, title: '', marks: false }), { left: '-170px', top: '190px', transform: 'rotate(-13deg)' }).classList.add('old');
+add(splash({ size: 180, seed: 40 }), { left: '170px', top: '640px', opacity: '.85' });
+add(splash({ size: 300, seed: 9 }), { left: '1500px', top: '-10px', opacity: '.9' });
+add(opinionMap({ size: 470, seed: 4 }), { left: '1370px', top: '360px', transform: 'rotate(7deg)' });
+add(frontPage({ width: 900, seed: 12 }), { left: '470px', top: '214px', transform: 'rotate(-2.2deg)', transformOrigin: '50% 0' });
+add(splash({ size: 240, seed: 21 }), { left: '1180px', top: '840px', opacity: '.92' });
+add(pencil({ length: 520 }), { left: '1280px', top: '930px', transform: 'rotate(-24deg)' });
+add(press({ width: 1920, height: 250 }), { left: '0', top: '-20px' });
+const light = document.createElement('div'); light.className = 'light'; document.body.append(light);
+await document.fonts.load("158px Maguntia");
+window.ready = true;
+</script>
+</body>
+</html>
