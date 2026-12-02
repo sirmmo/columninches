@@ -6,7 +6,9 @@ which go on the front page, how big, and how each one is told. Every slant moves
 costs a little of the trust that makes the moving possible.
 
 The owner wants the paper on their line. The government wants less criticism. The readers want the
-truth, mostly. Thirty editions; elections on days 10, 20 and 30.
+truth, mostly. Thirty editions; elections on days 10, 20 and 30. Each morning you may send a reporter
+anywhere in the country for a story nobody else has. Or play together: rival papers in the same
+streets, on one device or online.
 
 The stories come from a hand-written archive of 264, or are written for that day's state of the
 country by a language model: through your own OpenRouter account if you connect it, else through
@@ -45,6 +47,85 @@ picked up on the next start with a connection.
    (diamond) and the government's (square). Under a censor, the harshest slants are struck out.
 4. **Print.** Below the page, a forecast says how the owner, the ministry and your credibility will
    take it. The morning-after report tells you what happened, and what happened overnight.
+
+Before the page, each morning: **send your reporter** (below).
+
+## Reporters and the map of Ardesca
+
+Beside the page, *The map of Ardesca* (the *Ardesca* tab on a phone) shows the eight regions, drawn
+as a survey map: what you have seen today, what you saw days ago (hatched, with its age), your home
+town, unrest, the papers' home towns. A region opens its page.
+
+- **One reporter a morning.** Send them to any region: the trip comes back at once with that
+  region's story, on your wire, marked *Exclusive*. From `game/stories/local.json` (five stories
+  from each region, 40 in all), or written for that region by the model when live news is on.
+- **An exclusive sells better**: its interest counts 1.4 times wherever the paper is read, and 2.4
+  times in its own region (in the one-paper game, for each reader group by the share of it that lives
+  there). If a rival's reporter went to the same region that day, the story is *Shared*: the same
+  story for both, and its bonus is 0.4 of that.
+- **The region's page** shows what the reporter saw: each group living there, how it leans and its
+  mood toward the government, unrest and what the town is following (in the regional model), and the
+  papers sold there with their copies there and what they led with. A region you have not visited
+  since yesterday shows your last numbers, greyed, with their age ("as seen 4 days ago"); your home
+  region is always up to date.
+- **Leaks.** One trip in five (more where there is unrest, in the regional model that playing
+  together uses) a source offers documents nobody else has:
+  pay 15 crowns, take them as a favour owed (5 of conscience), or leave them. Three in ten are false;
+  a false one printed is found out that night: 7 points of credibility and 4 of conscience. (These are
+  in `game/reporters.col` and `params.toml`.)
+
+The one-paper game is the released game: local stories reach its wire only with a reporter, so a game
+in which you never send one plays exactly as before, and old saves replay the same.
+
+## Playing together
+
+*Play together* on the title screen. Four papers can play, each with its own masthead, owner, line,
+home and regions, each a person's or the computer's:
+
+| Paper | Printed in | Owner | Sold in |
+|---|---|---|---|
+| The Lantern | Port Selden | Cornelius Pell, shipping and property | Port Selden, Saltreach, Hallow Vale, Oldwater, the Marrows |
+| The Clarion | Kessick | the Clarion Mutual, a readers' mutual | Kessick, Port Selden, Oldwater, Saltreach, the Marrows |
+| The Courier | Lisle | the Dunmore Trust, a charitable trust | Lisle, Fennick, Port Selden, Oldwater |
+| The Ledger | Fennick | Fennick Partners, an investment house | Fennick, Port Selden, the Marrows, Lisle |
+
+(The Tidings stays free: rivals' offers and hires come from a paper nobody plays.) Choose who edits
+each (you, a person, the computer, or nobody), the length (10, 20 or 30 days), how the winner is
+decided and the seed. The game uses the regional model: each region is a market of its own, a paper
+finds readers only where it is sold, and where several are sold the readers who would take them all
+are shared out. Elections are decided by everyone's pages together.
+
+- **A day.** Each editor reads their own morning-after report and **the other papers**: the rivals'
+  front pages as printed that morning, with their exclusives, leaks and how far each story was
+  spun (their sales and owners stay private). Then the reporter, then the page.
+- **On this device.** A *Pass to the editor of…* curtain in the paper's colour comes down between
+  editors; when the last is done, every paper is printed, the night falls, and the first editor's
+  curtain comes down for the next morning. The game saves itself (`columninches.together` in
+  `localStorage`); *Continue together* on the title screen goes back to it. With live news on, the
+  wire is written for every paper.
+- **Online.** *Open an online room* gives a code and an invite link (`?join=CODE`); friends sit at
+  the papers you left for a person, the computer takes the rest. Pace: no time limit, or 3, 5 or 10
+  minutes a day. Everyone lays out at once; the day ends when everyone has sent their page to press,
+  or when the clock runs out (an unfinished page goes out as it stands; an editor who has lost the
+  line does not hold the day up). A reload, or a line that comes back, rebuilds the game from the
+  room's log, half-made page and all. After each day every browser sends a fingerprint of its game,
+  and the server has everyone replay it if they differ.
+- **The live wire online.** The host's browser, if the host has connected OpenRouter, writes each next
+  day's wire for every paper (and a local story from every region, for the reporters), puts it in the
+  relay's story store and shares its key with the room; every browser fetches the same stories. Without
+  a key, or if the store cannot be reached, the game plays from the archive, which deals identically
+  everywhere (a day's wire is live only if its key reached the room before the day began).
+- **The winner**: most readers (copies over the whole game), most believed (credibility through the
+  game, less for a paper that closed early), the country nearest your owner's line (how far opinion
+  moved toward it: 50 if it did not move), or a mix of the three, weighed alike. The end screen ranks
+  the papers.
+- **Computer papers** lay out with the simulator's `partisan`, `balanced` or `straight` strategies,
+  send their reporters where they sell and have looked least lately, and answer their choices; every
+  browser computes the same pages.
+
+Online games go through the Lilienstern game server (`wss://lilienstern.fantasymaps.org/ws`;
+`?server=ws://…/ws` uses another, for tests). If it can't be reached, the page says so, and playing
+together on one device still works, offline too. Playing together earns no achievements.
 
 The save is kept in the browser. *Download the save* (menu or end screen) gives a small JSON file,
 the seed and the log of your choices, which *Options › Load a saved game* replays exactly.
@@ -199,13 +280,16 @@ strategies (straight, the owner's line, the government's, the opposition's...) t
 of the eight regions (Port Selden, Kessick, Hallow Vale, Lisle, Saltreach, the Marrows, Fennick,
 Oldwater) a market of its own, with opinion and moods as GlassBox maps that spread between
 neighbouring regions and unrest that builds where moods sour; try it with
-`npm run simulate -- --set model=regional`.
+`npm run simulate -- --set model=regional`. Playing together uses it, where each paper's regions
+matter: `npm run simulate -- --set model=regional --papers lantern,clarion,courier,ledger --reporters
+--match partisan:balanced:straight:owner` (the results are in OpenColumns' documentation, Measuring).
 
 ## The game folder and the archive
 
 `game/` is an OpenColumns game folder: `game.toml` (the country, its axes, reader groups, regions,
-parties, owners, papers, the front page's slots and flags), `params.toml` (every number), the night
-in `.col` scripts, `country.gbx` (GlassBox rules), and the content. `npm run check` loads it and
+parties, owners, papers, the front page's slots and flags; each region's outline and the coast,
+for the map of Ardesca), `params.toml` (every number), the night in `.col` scripts (`reporters.col`:
+sources and their leaks), `country.gbx` (GlassBox rules), and the content. `npm run check` loads it and
 lists what it declares, or every problem with its file and line.
 
 `game/stories/<topic>.json`: 264 stories, 22 in each of 12 topics (politics, economy, labour,
@@ -218,20 +302,32 @@ campaign, a strike, a censor, a junta, a sale of the paper...). `game/events.jso
 titles and texts (what they do is in the `.col` scripts), `game/report.json` the morning-after lines
 and `game/endings.json` the endings. The engine checks it all when it loads the game, as the tests do.
 
+`game/stories/local.json`: 40 local stories, five from each region (`"when": { "regions": [...] }`),
+each set there with local people and stakes, a straight slant and slanted ones for and against the
+government and toward every side of the map: what a reporter brings back.
+
 ## The relay
 
-The relay is optional now that players can bring their own key; it is how the game offers live
-news with its own key. It is OpenColumns' relay (`vendor/opencolumns/relay/server.mjs`), run with
-this game folder, a small Node 22 service that asks a language model, through OpenRouter's
-OpenAI-compatible API (the `openai` package), for the next day's wire and for endings. It builds
-the same prompts as the game does with the player's key (from `game/game.toml`'s world and its
-`[relay]` voice), word for word the prompts of the relay before the split.
+The relay is OpenColumns' relay (`vendor/opencolumns/relay/server.mjs`), run with this game folder,
+a small Node 22 service. It has two jobs:
+
+- **The story store** for games played online: `POST /store` takes a day's wires (checked against the
+  game's story rules, at most 384 kB) and returns their SHA-256; `GET /wire/<key>` gives them back. It
+  needs no key, and runs as it is deployed now: **store only**, without the game's own key.
+- **Live news with the game's own key**, optional now that players can bring their own: with the
+  secret `openrouter_key` it asks a language model, through OpenRouter's OpenAI-compatible API (the
+  `openai` package), for the next day's wire, local stories and endings. It builds the same prompts as
+  the game does with the player's key (from `game/game.toml`'s world and its `[relay]` voice), word for
+  word the prompts of the relay before the split. Without the key these answer 503.
 
 - `POST /wire` takes a compact state (day, seed, the government and its line, the owner and theirs,
   each group's position and mood, what is happening, recent headlines and events, topics used
   lately) and returns `{ stories: [...] }`: 8-12 stories in exactly the bank's shape.
+- `POST /local` takes the same and `regions`, and returns one local story from each.
 - `POST /ending` takes the game's summary and returns `{ title, paragraphs }`.
-- `GET /healthz`: the model, whether structured output is on, today's count of model calls.
+- `POST /store`, `GET /wire/<key>`: the story store.
+- `GET /healthz`: the model (none without a key), whether it has a key, the store, today's count of
+  model calls.
 
 The game asks for tomorrow's wire in the background while you lay out today's (and again, if an
 election or a coup changed the government overnight), from your OpenRouter account if connected,
@@ -262,6 +358,8 @@ silently; the wire's stamp says which.
 | `CACHE_DIR` / `CACHE_MAX` | none / 500 | answers cached by a hash of the request, in memory and on a volume |
 | `ALLOWED_ORIGINS` | as above | comma-separated |
 | `MAX_BODY` | 16384 | bytes |
+| `STORE_DIR` / `STORE_MAX` | none / 2000 | the story store's volume, and wires kept in memory |
+| `STORE_BODY` / `STORE_PER_IP` / `FETCH_PER_IP` | 393216 / 120 / 1200 | a stored wire's size; stores and fetches per IP per window |
 
 A wire is about 3,000 tokens in and 6,000-8,000 out; multiply by your model's price on OpenRouter to
 size `DAILY_CAP`. The same seed and state (rounded) reuse the cached answer.
@@ -270,13 +368,18 @@ size `DAILY_CAP`. The same seed and state (rounded) reuse the cached answer.
 `basic`):
 
 ```sh
+sh tools/deploy-relay.sh      # builds relay/Dockerfile (the engine's relay + game/), deploys deploy/stack.yml
+                              # as the stack "columninches": the store only, no key needed
+curl https://columninches.fantasymaps.org/healthz      # "key": false, "store": true
+
+# Later, with the game's own key (deploy/stack.keyed.yml on top):
 printf %s 'sk-or-v1-…' | docker secret create openrouter_key -
-sh tools/deploy-relay.sh      # builds relay/Dockerfile (the engine's relay + game/), deploys deploy/stack.yml as the stack "columninches"
-curl https://columninches.fantasymaps.org/healthz
+RELAY_KEYED=1 sh tools/deploy-relay.sh
 ```
 
 The key is read from the secret file `/run/secrets/openrouter_key` (or `OPENROUTER_API_KEY` when
-run by hand). Locally, against a mock of the model's API:
+run by hand); stored wires and cached answers live in the stack's `cache` volume (`/data/store`,
+`/data/cache`). Locally, against a mock of the model's API:
 
 ```sh
 node vendor/opencolumns/relay/test/mock-upstream.mjs 8831 game &
@@ -290,7 +393,7 @@ python3 -m http.server 8000      # then open http://127.0.0.1:8000/?relay=http:/
 Plain HTML, CSS and JavaScript modules, no build step.
 
 ```sh
-npm test                       # the rules, the archive, the wire, and the sixteen recorded games replayed identically
+npm test                       # the rules, the archive, the wire, playing together, and the sixteen recorded games replayed identically
 npm run check                  # the game folder loads and checks
 npm run simulate -- --games 40 # strategies played many times (--set name=value, --strategies, --papers)
 node tools/render-art.mjs http://127.0.0.1:8840/   # the icons and the covers, with Playwright (see the file)
@@ -299,8 +402,11 @@ sh tools/vendor-opencolumns.sh ../opencolumns                    # copy a newer 
 ```
 
 - `game/` the game folder (above); `js/main.js` the newsroom; `js/map.js` the opinion map;
-  `js/install.js` the app install; `js/wavedash.js` the Wavedash hook; `js/achievements.js` what the
-  player's editions earn (above), with `achievements.json`.
+  `js/country.js` the map of Ardesca and the papers' looks; `js/together.js` playing together (the
+  setup, the hot seat's curtain, online rooms, the end's ranking) on the engine's `table.js`;
+  `js/net.js` the line to the game server; `js/install.js` the app install; `js/wavedash.js` the
+  Wavedash hook; `js/achievements.js` what the player's editions earn (above), with
+  `achievements.json`.
 - `vendor/openachievements/` the openachievements browser host and core, built by its
   `tools/build-web.sh` (its commit in `vendor/openachievements/VERSION`).
 - `art/` the sources of the achievement icons and the store art, rendered by `tools/render-art.mjs`;
