@@ -6,6 +6,8 @@ import { engineFromUrl } from '../vendor/opencolumns/src/browser.js';
 import { createWire, relayUrl, stamp } from '../vendor/opencolumns/src/wire.js';
 import { createOpenRouter, PROBLEMS, costPerDay, costText } from '../vendor/opencolumns/src/openrouter.js';
 import { drawMap, miniCompass } from './map.js';
+import { drawCountry, leans, moodWord, looks } from './country.js';
+import { initTogether } from './together.js';
 import { renderInstall } from './install.js';
 import { trackAchievements } from './achievements.js';
 
@@ -43,6 +45,11 @@ let titlePrefetch = null;      // { seed, sources, promise, result }
 let wire = null;               // the engine's wire client
 let models = [];               // OpenRouter's public list, for the picker
 let ach = null;                // the achievements tracker (js/achievements.js)
+let solo = null;               // the one-paper game's engine, while playing together uses another
+let mode = null;               // playing together (js/together.js): null for the one-paper game
+let together = null;           // js/together.js's controller
+let region = null;             // the region whose page is open
+let filing = false;            // a reporter out, waiting for a live story
 
 // The player's own OpenRouter account (?openrouter=<url> points it at a test double).
 const openrouter = createOpenRouter({
@@ -54,9 +61,10 @@ const openrouter = createOpenRouter({
   callbackUrl: new URL('vendor/opencolumns/web/openrouter-callback.html', document.baseURI).href,
 });
 
-const V = () => engine.view(st);
-const seat = () => st.seats[0];
-const fill = (text, extra) => engine.fill(st, text, extra);
+const seat = () => (mode ? mode.seat : st.seats[0]);
+const V = () => engine.view(st, seat());
+const fill = (text, extra) => engine.fill(st, text, extra, seat());
+const blocked = (k) => engine.blocked(st, k, seat());
 
 // ---------------------------------------------------------------------------------------------
 // Small helpers
@@ -83,6 +91,7 @@ function govWord(g) {
 }
 const signed = (n, digits = 0) => (n > 0 ? '+' : n < 0 ? '−' : '±') + Math.abs(n).toFixed(digits);
 const storyById = (id) => V().wire.find((s) => s.id === id);
+const regionName = (id) => (W.regions.find((r) => r.id === id) || { name: id }).name;
 const slotOf = (storyId) => W.slots.find((s) => layout[s.id] && layout[s.id].story === storyId);
 const topicName = (t) => W.topics[t];
 
@@ -120,6 +129,7 @@ function randomSeed() {
 // Saving
 
 function save() {
+  if (mode) { mode.save?.(); return; }
   try { localStorage.setItem(SAVE_KEY, JSON.stringify({ state: st, layout, source })); } catch { /* private mode: no saves */ }
 }
 /** The saved game, if any. A save from before the engine (state v1) is played again from its log. */
@@ -191,17 +201,60 @@ function enterNewsroom() {
   $('#title').hidden = true;
   $('#end').hidden = true;
   $('#app').hidden = false;
-  setWireSource(V().wireSource === 'live' ? source : wire.sources.length ? 'archive' : 'off');
+  if (mode) setWireSource(V().wireSource === 'live' ? 'relay' : 'archive');
+  else setWireSource(V().wireSource === 'live' ? source : wire.sources.length ? 'archive' : 'off');
   render();
   save();
+  if (mode) return;
   if (st.phase === 'report') showReport();
   else if (st.phase === 'over') showEnd();
   else startPrefetch();
   window.WavedashHook?.ready();
 }
 
+// ---------------------------------------------------------------------------------------------
+// Playing together: js/together.js drives the newsroom through this.
+
+function leaveTogether() {
+  together?.leave();
+  mode = null;
+  if (solo) { engine = solo.engine; W = solo.W; }
+  st = null;
+  layout = {};
+  filing = false;
+  region = null;
+  document.body.classList.remove('together');
+  delete document.body.dataset.paper;
+}
+
+const api = {
+  get engine() { return engine; },
+  get st() { return st; },
+  get W() { return W; },
+  get solo() { return solo; },
+  get mode() { return mode; },
+  /** Into the newsroom with a game played together: its engine, its state, and the mode. */
+  play(e, s, m) {
+    engine = e; W = e.world; st = s; mode = m;
+    layout = {}; selected = null; filing = false; region = null;
+    document.body.classList.add('together');
+    for (const id of ['#report', '#picker', '#region', '#leak', '#papers']) hideOverlay(id);
+    enterNewsroom();
+  },
+  render() { if (st && !$('#app').hidden) render(); },
+  showReport, showEnd, showRivals, showLeak, afterTrip, openRegion, toast, showOverlay, hideOverlay, showTitle,
+  leave() { leaveTogether(); showTitle(); },
+  randomSeed, dateOf, regionName, setWireSource, h, $, $$,
+  get wire() { return wire; },
+  relay: RELAY,
+  openrouter,
+  query: QUERY,
+};
+
+
 function doPrint() {
   if (!layout.lead && !confirm('The lead slot is empty. Print anyway?')) return;
+  if (mode) { mode.done(); return; }
   try {
     ach.printed(st, layout, () => engine.print(st, layout));
   } catch (e) {
@@ -218,6 +271,7 @@ function doPrint() {
 
 async function doNext() {
   const btn = $('#btn-next');
+  if (mode) { hideOverlay('#report'); if (st.phase === 'over') showEnd(); else mode.morningRead?.(); return; }
   if (st.phase === 'over') { hideOverlay('#report'); showEnd(); return; }
   if (V().pending && !choice) { toast('Answer the offer first.'); return; }
   btn.disabled = true;
@@ -248,11 +302,15 @@ function note(id) {
 // Drawing the newsroom
 
 function render() {
+  if (mode) layout = mode.page();
   renderBar();
   renderWire();
   renderPage();
   renderForecastAndMap();
   renderStatus();
+  renderMorning();
+  renderCountry();
+  mode?.renderBar?.();
 }
 
 function renderBar() {
@@ -270,11 +328,13 @@ function renderBar() {
   $('#g-savings').textContent = v.you.savings;
   $('#g-conscience').textContent = `conscience ${Math.round(v.you.conscience)}`;
   const paper = W.papers[v.paper];
+  $('#page').dataset.paper = v.paper;
+  document.body.dataset.paper = v.paper;
   $('#paper-name').textContent = paper.name;
   $('#ear-left').textContent = paper.motto;
   $('#ear-right').textContent = v.flags.censor ? 'Passed by the Ministry of Information' : `Owner: ${W.owners[v.owner.id].name}`;
   $('#dl-no').textContent = `No. ${4400 + v.day}`;
-  $('#dl-date').textContent = `${W.country.capital}, ${dateOf(v.day)}`;
+  $('#dl-date').textContent = `${paper.home ? regionName(paper.home) : W.country.capital}, ${dateOf(v.day)}`;
   $('#page').classList.toggle('censored', !!v.flags.censor);
 }
 
@@ -282,12 +342,14 @@ function renderWire() {
   const list = $('#wire-list');
   list.replaceChildren();
   const v = V();
-  const order = [...v.wire].sort((a, b) => b.importance - a.importance);
+  // The reporter's exclusive (and a leak) first, then the biggest stories.
+  const order = [...v.wire].sort((a, b) => (v.scoops[b.id] ? 1 : 0) - (v.scoops[a.id] ? 1 : 0) || b.importance - a.importance);
   let free = 0;
   for (const s of order) {
     const at = slotOf(s.id);
     if (!at) free++;
     const groups = s.groups.map((g) => W.groups[g].name).join(', ');
+    const sc = v.scoops[s.id];
     const li = h('li', {
       class: `tape${at ? ' used' : ''}${selected === s.id ? ' picked' : ''}`,
       draggable: 'true', tabindex: '0', 'data-story': s.id,
@@ -296,7 +358,8 @@ function renderWire() {
     h('div', { class: 'tape-head' },
       h('span', { class: 'tape-topic' }, topicName(s.topic).toUpperCase()),
       h('span', { class: 'tape-imp', title: `Importance ${s.importance} of 5` }, dots(s.importance)),
-      v.wireSource === 'live' ? h('span', { class: 'tape-live' }, 'LIVE') : null),
+      sc ? h('span', { class: `tape-scoop ${sc.leak ? 'leak' : sc.shared ? 'shared' : ''}`, title: sc.leak ? 'A source\'s leak: nobody else has it, and it may be false' : sc.shared ? 'Another paper\'s reporter was there too: a shared story sells less' : 'Your reporter\'s exclusive: it sells better' }, `${sc.leak ? 'LEAK' : sc.shared ? 'SHARED' : 'EXCLUSIVE'} · ${regionName(sc.region)}`) : null,
+      v.wireSource === 'live' && !s.id.startsWith('local-') && !sc ? h('span', { class: 'tape-live' }, 'LIVE') : null),
     h('p', { class: 'tape-facts' }, fill(s.facts)),
     h('div', { class: 'tape-foot' },
       h('span', { class: 'tape-groups' }, `Read by: ${groups}`),
@@ -365,11 +428,17 @@ function placeStory(slotId, storyId) {
     if (!layout[from.id]) delete layout[from.id];
   }
   const keep = prev && prev.story === storyId ? prev.slant : null;
-  const straight = s.slants.find((k) => k.spin <= 0.1 && !engine.blocked(st, k)) || s.slants.find((k) => !engine.blocked(st, k));
+  const straight = s.slants.find((k) => k.spin <= 0.1 && !blocked(k)) || s.slants.find((k) => !blocked(k));
   layout[slotId] = { story: storyId, slant: keep || (from && from.id !== slotId ? (layout[slotId]?.slant || straight.id) : straight.id) };
   if (from && from.id !== slotId) layout[slotId].slant = (from && prevSlant(from.id, storyId)) || layout[slotId].slant;
   selected = null;
   $('#placing').hidden = true;
+  commit();
+}
+
+/** The page changed: playing together it goes to the table (or the room) as commands. */
+function commit() {
+  if (mode) mode.setPage(layout);
   render();
   save();
 }
@@ -378,8 +447,7 @@ function prevSlant(slotId, storyId) { return moving.get(storyId) || null; }
 
 function unplace(slotId) {
   delete layout[slotId];
-  render();
-  save();
+  commit();
 }
 
 function slotTapped(slotId) {
@@ -390,7 +458,7 @@ function slotTapped(slotId) {
 
 function renderForecastAndMap() {
   let pv = null;
-  try { pv = engine.preview(st, layout); } catch { pv = null; }
+  try { pv = engine.preview(st, layout, seat()); } catch { pv = null; }
   drawMap($('#map'), V(), W, { lean: pv && pv.lean });
   const f = $('#forecast');
   f.replaceChildren();
@@ -426,6 +494,203 @@ function renderStatus() {
   top.forEach((e) => e.remove());
 }
 
+
+// ---------------------------------------------------------------------------------------------
+// The morning: the reporter, a source's offer, (playing together) the other papers
+
+function renderMorning() {
+  const box = $('#morning');
+  box.replaceChildren();
+  const v = V();
+  if (!st || st.phase !== 'layout' || v.over) return;
+  const line = (cls, ...kids) => box.append(h('div', { class: `morning-line ${cls}` }, ...kids));
+  if (engine.rules.reporters.perDay > 0 && W.regions.length) {
+    if (filing) line('out', h('span', { class: 'm-tag' }, 'Reporter'), `On the way to ${regionName(filing)}…`);
+    else if (!v.sent.length) {
+      line('free', h('span', { class: 'm-tag' }, 'Reporter'), 'Your reporter is free this morning. ',
+        h('button', { class: 'btn small', onclick: () => showCountry() }, 'Send them out ▸'));
+    } else {
+      for (const r of v.sent) {
+        const id = Object.keys(v.scoops).find((k) => v.scoops[k].region === r && !v.scoops[k].leak);
+        const story = id && storyById(id);
+        const sc = id && v.scoops[id];
+        line(sc && sc.shared ? 'shared' : 'back', h('span', { class: 'm-tag' }, 'Reporter'),
+          `Back from ${regionName(r)}${story ? ': ' : '.'}`, story ? h('b', {}, `“${fill(story.slants[0].headline)}”`) : '',
+          story ? h('span', { class: 'm-note' }, sc.shared ? ' Another paper\'s reporter was there too: shared.' : ' An exclusive.') : '',
+          h('button', { class: 'btn ghost small', onclick: () => openRegion(r) }, `${regionName(r)} ▸`));
+      }
+    }
+  }
+  if (v.pending && v.pending.kind === 'leak') {
+    line('leak', h('span', { class: 'm-tag' }, 'Source'), `${v.pending.title}. `, h('button', { class: 'btn small', onclick: showLeak }, 'Hear them out'));
+  } else if (mode && v.pending && v.pending.kind === 'offer') {
+    const ev = v.report && v.report.events.find((e) => e.choices);
+    line('offer', h('span', { class: 'm-tag' }, 'Offer'), ev ? `${ev.title}. ` : 'A rival\'s offer. ',
+      ...(ev ? ev.choices.map((c) => h('button', { class: 'btn small', onclick: () => { mode.choose(c.id); } }, c.label)) : []));
+  }
+  if (mode) {
+    const out = engine.frontPages(st).some((f) => f.seat !== seat());
+    line('rivals', h('span', { class: 'm-tag' }, 'Rivals'), out ? 'The other papers are out. ' : 'The other papers come out tomorrow. ',
+      h('button', { class: 'btn ghost small', onclick: showRivals, disabled: !out }, 'Read them ▸'));
+  }
+}
+
+function homesInPlay() {
+  return st.seats.filter((s) => !st.desks[s].over || s === seat()).map((s) => ({ paper: st.desks[s].paper, region: W.papers[st.desks[s].paper].home }));
+}
+const soldIn = (paper) => (W.rules.market.mode === 'national' || W.papers[paper].regions.includes('*') ? W.regionIds : W.papers[paper].regions);
+
+function renderCountry() {
+  if (!W.regions.length || !st) return;
+  const v = V();
+  drawCountry($('#country'), W, { knowledge: engine.knowledge(st, seat()), paper: v.paper, homes: mode ? homesInPlay() : [{ paper: v.paper, region: W.papers[v.paper].home }], sold: soldIn(v.paper), selected: region, onPick: openRegion });
+  const free = st.phase === 'layout' && !v.over && v.sent.length < engine.rules.reporters.perDay && !filing;
+  $('#country-hint').textContent = free ? 'Choose a region: see what you know of it, and send your reporter there.' : 'Choose a region to see what you know of it.';
+}
+
+function setSide(view) {
+  $('#side').dataset.view = view;
+  for (const b of $$('.side-tabs button')) { b.classList.toggle('on', b.dataset.view === view); b.setAttribute('aria-selected', b.dataset.view === view ? 'true' : 'false'); }
+}
+function showCountry() {
+  setSide('country');
+  if (matchMedia('(max-width: 759px)').matches) setTab('country');
+  else $('#side').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+
+/** A region's page: who lives there, their mood, unrest, the papers there, and the reporter. */
+function openRegion(id) {
+  region = id;
+  const r = W.regions.find((x) => x.id === id);
+  const k = engine.knowledge(st, seat())[id];
+  const v = V();
+  const seen = k.age !== null;
+  $('#region-title').textContent = r.name.replace(/^the /, 'The ');
+  $('#region-sub').textContent = k.home ? 'Home · always up to date' : k.sent ? 'Your reporter is here today' : k.current ? 'Seen today' : seen ? `Seen ${k.age} day${k.age === 1 ? '' : 's'} ago` : 'Not seen yet';
+  const body = $('#region-body');
+  body.replaceChildren();
+  body.className = `region-body${seen && !k.current ? ' stale' : ''}${!seen ? ' unseen' : ''}`;
+  if (seen && !k.current) body.append(h('div', { class: 'stale-stamp' }, `As seen ${k.age} day${k.age === 1 ? '' : 's'} ago`));
+  if (r.places.length) body.append(h('p', { class: 'region-places' }, r.places.join(' · ')));
+  // Who lives there.
+  const pop = Object.entries(r.population).filter(([, n]) => n > 0).sort((a, b) => b[1] - a[1]);
+  const total = pop.reduce((a, [, n]) => a + n, 0);
+  const who = h('table', { class: 'who' }, h('thead', {}, h('tr', {}, h('th', {}, 'Who lives here'), h('th', {}, 'Households'), h('th', {}, 'Lean'), h('th', {}, 'Mood'))));
+  const tb = h('tbody');
+  for (const [g, n] of pop) {
+    const x = seen && k.groups[g];
+    const [mw, mc] = x ? moodWord(x.mood) : ['?', ''];
+    tb.append(h('tr', {}, h('th', {}, W.groups[g].name), h('td', {}, h('span', {}, (n * 1000).toLocaleString('en')), h('i', { class: 'popbar', style: `width:${Math.round((n / total) * 100)}%` })),
+      h('td', {}, x ? leans(W, x.pos) : '?'), h('td', { class: `mood ${mc}` }, mw)));
+  }
+  who.append(tb);
+  body.append(who);
+  if (!seen) body.append(h('p', { class: 'hint' }, 'Nobody from the paper has been here yet: send your reporter to see how they lean, how they feel about the government, and how the papers sell.'));
+  if (seen) {
+    const going = h('div', { class: 'going' });
+    if (k.unrest !== null && k.unrest !== undefined) {
+      going.append(h('div', { class: 'meter' }, h('span', {}, 'Unrest'), h('span', { class: 'meter-track' }, h('i', { style: `width:${Math.min(100, Math.round(k.unrest * 10))}%` })), h('b', {}, k.unrest > 5 ? 'high' : k.unrest > 2 ? 'rising' : 'calm')));
+    }
+    const topics = Object.entries(k.interest || {}).filter(([, x]) => x > 0.2).map(([t]) => W.topics[t]);
+    if (engine.game.gb.maps.some((m) => m.id.startsWith('Interest.'))) going.append(h('p', {}, h('b', {}, 'Talking about: '), topics.length ? topics.join(', ') : 'nothing in particular'));
+    body.append(going);
+    const rows = Object.entries(k.papers || {});
+    if (rows.length) {
+      const t = h('table', { class: 'region-papers' }, h('thead', {}, h('tr', {}, h('th', {}, 'Papers here'), h('th', {}, 'Copies'), h('th', {}, 'Their lead'))));
+      const tb2 = h('tbody');
+      for (const [s, p] of rows.sort((a, b) => (b[1].sold === false ? -1 : b[1].sales || 0) - (a[1].sold === false ? -1 : a[1].sales || 0))) {
+        tb2.append(h('tr', { 'data-paper': p.paper }, h('th', {}, h('span', { class: 'paper-chip', style: `--c:${looks(p.paper).colour}` }, W.papers[p.paper].name), s === seat() ? ' (yours)' : ''),
+          h('td', {}, p.sold === false ? 'not sold here' : p.sales === null ? '—' : p.sales.toLocaleString('en')), h('td', { class: 'their-lead' }, p.lead ? `“${p.lead}”` : '—')));
+      }
+      t.append(tb2);
+      body.append(t);
+    }
+  }
+  const btn = $('#btn-send');
+  const can = st.phase === 'layout' && !v.over && v.sent.length < engine.rules.reporters.perDay && !filing && !(mode && mode.busy);
+  btn.hidden = !engine.rules.reporters.perDay;
+  btn.disabled = !can || v.sent.includes(id);
+  btn.textContent = v.sent.includes(id) ? 'Your reporter is here' : can ? 'Send the reporter here' : 'Your reporter is out today';
+  $('#region-note').textContent = can ? 'The trip comes back this morning with the region\'s story.' : '';
+  showOverlay('#region');
+  renderCountry();
+}
+
+async function sendReporter(id) {
+  if (filing || !id) return;
+  hideOverlay('#region');
+  region = null;
+  if (mode) { mode.send(id); return; }
+  filing = id;
+  renderMorning();
+  renderCountry();
+  let live = null;
+  if (wire.sources.length) live = await wire.scoop(st, seat(), id, 8000).catch(() => null);
+  filing = false;
+  let res;
+  try {
+    res = engine.send(st, seat(), id, live ? { story: live } : {});
+  } catch (e) {
+    toast(String(e.message || e));
+    render();
+    return;
+  }
+  afterTrip(res, id);
+}
+
+/** The reporter is back (also called by js/together.js when the table has the trip). */
+function afterTrip(res, id) {
+  render();
+  save();
+  if (res && res.story) toast(`From ${regionName(id)}: “${fill(res.story.slants[0].headline)}”${res.shared ? ' (shared with another paper)' : ' (exclusive)'}`, 5500);
+  if (V().pending && V().pending.kind === 'leak') setTimeout(showLeak, 400);
+}
+
+function showLeak() {
+  const p = V().pending;
+  if (!p || p.kind !== 'leak') return;
+  $('#leak-title').textContent = p.title;
+  $('#leak-sub').textContent = regionName(p.region);
+  $('#leak-body').replaceChildren(
+    h('p', { class: 'leak-text' }, p.text),
+    h('div', { class: 'teletype' }, h('div', { class: 'tt-head' }, `${topicName(p.story.topic).toUpperCase()} · ${dots(p.story.importance)} · NOBODY ELSE HAS IT`), h('p', {}, fill(p.story.facts))),
+    h('p', { class: 'hint' }, 'Taken, it goes on today\'s wire, yours alone. If it is false and you print it, it will be found out tonight.'),
+    h('div', { class: 'choices' }, ...p.choices.map((c) => h('button', { class: 'btn', 'data-choice': c.id, onclick: () => decideLeak(c.id) }, c.label))));
+  showOverlay('#leak');
+}
+
+function decideLeak(id) {
+  hideOverlay('#leak');
+  if (mode) { mode.choose(id); return; }
+  try { engine.decide(st, seat(), id); } catch (e) { toast(String(e.message || e)); }
+  render();
+  save();
+  if (V().wire.some((s) => V().scoops[s.id] && V().scoops[s.id].leak)) toast('The leak is on your wire.');
+}
+
+/** The other papers' front pages, as printed (their reports stay private). */
+function showRivals() {
+  const fronts = engine.frontPages(st).filter((f) => f.seat !== seat());
+  const list = $('#papers-list');
+  list.replaceChildren();
+  $('#papers-sub').textContent = fronts.length ? `This morning's editions (day ${fronts[0].day}): what they printed and how they told it. Their sales and their owners' moods are their own business.` : 'The other papers come out tomorrow morning.';
+  for (const f of fronts) {
+    const paper = W.papers[f.paper];
+    const item = (slot) => f.items.find((x) => x.slot === slot);
+    const story = (x, cls) => (x ? h('div', { class: `mini-story ${cls}` },
+      h('div', { class: 'kicker' }, h('span', {}, topicName(x.topic)), x.scoop ? h('span', { class: `tape-scoop ${x.scoop}` }, `${x.scoop === 'leak' ? 'LEAK' : x.scoop === 'shared' ? 'SHARED' : 'EXCLUSIVE'} · ${regionName(x.region)}`) : null, h('span', { class: `spin ${spinWord(x.spin)[1]}` }, spinWord(x.spin)[0])),
+      h('h4', { class: 'hl' }, x.headline), cls !== 'brief' ? h('p', { class: 'lede' }, x.lede) : null,
+      x.exposed ? h('div', { class: 'exposed' }, 'Found false') : null) : h('div', { class: `mini-story ${cls} empty` }, 'Left empty'));
+    list.append(h('article', { class: 'mini-paper broadsheet', 'data-paper': f.paper },
+      h('div', { class: 'masthead' }, h('div', { class: 'ears' }, h('span', {}, paper.motto), h('span', {}, `Printed in ${regionName(paper.home)}`)), h('h3', { class: 'mini-name' }, paper.name),
+        h('div', { class: 'dateline' }, h('span', {}, `Day ${f.day}`), h('span', {}, f.over ? 'Its last edition' : `Owner: ${W.owners[st.desks[f.seat].owner.id].name}`))),
+      story(item(W.leadSlot), 'lead'),
+      h('div', { class: 'mini-cols' }, ...W.slots.filter((x) => x.id !== W.leadSlot && x.w >= 0.5).map((x) => story(item(x.id), 'col'))),
+      h('div', { class: 'mini-briefs' }, ...W.slots.filter((x) => x.w < 0.5).map((x) => story(item(x.id), 'brief')))));
+  }
+  showOverlay('#papers');
+}
+
 // ---------------------------------------------------------------------------------------------
 // The slant picker
 
@@ -440,7 +705,7 @@ function openPicker(slotId) {
   ul.replaceChildren();
   for (const k of s.slants) {
     const [word, cls] = spinWord(k.spin);
-    const no = engine.blocked(st, k);
+    const no = blocked(k);
     const lean = engine.leanOf(st, k);
     const li = h('li', { class: `slant${k.id === p.slant ? ' on' : ''}${no ? ' struck' : ''}` },
       h('button', { class: 'slant-pick', disabled: no, 'aria-pressed': k.id === p.slant ? 'true' : 'false', onclick: () => chooseSlant(k.id) },
@@ -458,8 +723,7 @@ function chooseSlant(id) {
   if (!pickerSlot || !layout[pickerSlot]) return;
   layout[pickerSlot].slant = id;
   hideOverlay('#picker');
-  render();
-  save();
+  commit();
 }
 
 // ---------------------------------------------------------------------------------------------
@@ -498,11 +762,18 @@ function showReport() {
     if (e.choices && v.pending) {
       const box = h('div', { class: 'choices' });
       for (const c of e.choices) {
-        box.append(h('button', { class: `btn${choice === c.id ? ' on' : ''}`, 'data-choice': c.id, onclick: () => { choice = c.id; $$('.choices .btn').forEach((b) => b.classList.toggle('on', b.dataset.choice === c.id)); } }, c.label));
+        box.append(h('button', { class: `btn${choice === c.id ? ' on' : ''}`, 'data-choice': c.id, onclick: () => { choice = c.id; $$('.choices .btn').forEach((b) => b.classList.toggle('on', b.dataset.choice === c.id)); if (mode) mode.choose(c.id); } }, c.label));
       }
       clip.append(box);
     }
     ev.append(clip);
+  }
+  $('#btn-rivals').hidden = !mode;
+  if (mode) {
+    $('#report-wire').textContent = mode.reportNote ? mode.reportNote() : '';
+    $('#btn-next').textContent = st.phase === 'over' ? 'The results' : 'To the newsroom';
+    showOverlay('#report');
+    return;
   }
   $('#report-wire').textContent = st.phase === 'over' ? '' : wire.sources.length ? 'The night wire is coming in…' : '';
   if (wire.sources.length && st.phase !== 'over') {
@@ -533,6 +804,7 @@ function electionBars(el) {
 // The end
 
 function showEnd() {
+  if (mode) { together.showEnd(); return; }
   const end = st.endingText || engine.ending(st);
   const sum = engine.summary(st);
   $('#app').hidden = true;
@@ -578,6 +850,8 @@ function showOverlay(sel) { $(sel).hidden = false; $(sel).querySelector('button'
 function hideOverlay(sel) { $(sel).hidden = true; }
 function setTab(tab) {
   $('#desk').dataset.tab = tab;
+  if (tab === 'country') setSide('country');
+  else if (tab === 'map') setSide('opinion');
   for (const b of $$('#tabs button')) b.classList.toggle('on', b.dataset.tab === tab);
 }
 
@@ -608,26 +882,37 @@ function bindEvents() {
     }
   });
   $('#btn-print').addEventListener('click', doPrint);
+  $('#btn-send').addEventListener('click', () => sendReporter(region));
+  $('#btn-rivals').addEventListener('click', showRivals);
+  $('#btn-together').addEventListener('click', () => together?.open());
+  $('#btn-continue-together').addEventListener('click', () => together?.resume());
+  for (const b of $$('.side-tabs button')) b.addEventListener('click', () => setSide(b.dataset.view));
+  $('#region').addEventListener('click', (e) => { if (e.target.id === 'region' || e.target.closest('[data-close]')) { region = null; renderCountry(); } });
   $('#btn-next').addEventListener('click', doNext);
   $('#placing-cancel').addEventListener('click', () => pickStory(selected));
   $('#picker-remove').addEventListener('click', () => { if (pickerSlot) unplace(pickerSlot); hideOverlay('#picker'); });
-  $('#btn-menu').addEventListener('click', () => { $('#m-seed').textContent = st.seed; renderLive(); showOverlay('#menu'); });
+  $('#btn-menu').addEventListener('click', () => { $('#m-seed').textContent = st.seed; $('#m-save').hidden = !!mode; renderLive(); showOverlay('#menu'); });
   $('#m-help').addEventListener('click', () => { hideOverlay('#menu'); showOverlay('#help'); });
   $('#m-ach').addEventListener('click', () => { hideOverlay('#menu'); window.openachievements?.showList(); });
   $('#btn-ach').addEventListener('click', () => window.openachievements?.showList());
   $('#m-save').addEventListener('click', downloadSave);
   $('#btn-save').addEventListener('click', downloadSave);
   $('#m-title').addEventListener('click', () => { hideOverlay('#menu'); showTitle(); });
-  $('#btn-again').addEventListener('click', () => { try { localStorage.removeItem(SAVE_KEY); } catch { /* fine */ } st = null; showTitle(); });
+  $('#btn-again').addEventListener('click', () => {
+    if (mode) { together.finish(); return; }
+    try { localStorage.removeItem(SAVE_KEY); } catch { /* fine */ }
+    st = null;
+    showTitle();
+  });
   for (const o of $$('.overlay')) {
     o.addEventListener('click', (e) => {
-      if (e.target === o && o.id !== 'report') hideOverlay(`#${o.id}`);
+      if (e.target === o && !['report', 'leak', 'curtain', 'lobby'].includes(o.id)) hideOverlay(`#${o.id}`);
       if (e.target.closest('[data-close]')) hideOverlay(`#${o.id}`);
     });
   }
   addEventListener('keydown', (e) => {
     if (e.key !== 'Escape' || window.openachievements?.isListOpen()) return;
-    for (const id of ['#picker', '#menu', '#help']) if (!$(id).hidden) hideOverlay(id);
+    for (const id of ['#picker', '#menu', '#help', '#region', '#papers']) if (!$(id).hidden) hideOverlay(id);
     if (selected) pickStory(selected);
   });
   for (const b of $$('#tabs button')) b.addEventListener('click', () => setTab(b.dataset.tab));
@@ -666,7 +951,9 @@ function showTitle() {
   $('#app').hidden = true;
   $('#end').hidden = true;
   $('#title').hidden = false;
-  for (const id of ['#report', '#picker', '#menu']) hideOverlay(id);
+  for (const id of ['#report', '#picker', '#menu', '#region', '#leak', '#papers', '#curtain', '#lobby', '#together']) hideOverlay(id);
+  if (mode) leaveTogether();
+  $('#btn-continue-together').hidden = !together?.saved();
   const s = loadSave();
   $('#btn-continue').hidden = !(s && s.state.phase !== 'over');
   if (s && s.state.phase !== 'over') $('#btn-continue').textContent = `Continue (${W.papers[engine.view(s.state).paper].name}, day ${s.state.day})`;
@@ -686,6 +973,12 @@ window.__columninches = {
   place(slotId, storyId, slantId) { placeStory(slotId, storyId); if (slantId) { layout[slotId].slant = slantId; render(); } },
   print: doPrint,
   next: (c) => { if (c) choice = c; return doNext(); },
+  send: sendReporter,
+  decide: decideLeak,
+  openRegion,
+  showRivals,
+  get mode() { return mode; },
+  get together() { return together; },
   begin,
   relay: RELAY,
   openrouter,
@@ -751,6 +1044,7 @@ async function boot() {
   try {
     engine = await engineFromUrl(new URL('../game/', import.meta.url));
     W = engine.world;
+    solo = { engine, W };
     // Only the player's own prints and mornings are reported (see js/achievements.js).
     ach = trackAchievements(engine, () => window.openachievements);
   } catch (e) {
@@ -768,9 +1062,12 @@ async function boot() {
     toast('Connected: live news from your OpenRouter account.');
     restartWire();
   }, (e) => toast(String(e.message || e)));
+  together = initTogether(api);
   renderLive();
   showTitle();
   window.WavedashHook?.ready();
+  // ?join=CODE goes straight into an online room.
+  if (QUERY.get('join')) together.join(QUERY.get('join'), true);
   // Open a game straight away with ?play (scripted checks) or ?seed=… plus ?play.
   if (QUERY.has('play')) begin($('#seed').value);
 }

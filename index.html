@@ -35,11 +35,14 @@
     <div class="title-body">
       <p>The Republic of Ardesca is small, argumentative and entirely fictional. Its people read the morning paper, and the morning paper is yours: every night the wire brings stories, and you choose which go on the front page, how big, and how they are told.</p>
       <p>Thirty editions. Every slant moves somebody. Every lie costs you a little of the trust that makes the moving possible.</p>
+      <p>Each morning you may send a reporter anywhere in the country for a story nobody else has. Or play together: rival papers in the same streets, on one device or online.</p>
       <p class="title-credit">Inspired by Lucas Pope's <i>The Republia Times</i>, with the news written by a language model.</p>
     </div>
     <div class="title-actions">
       <button id="btn-new" class="btn big">New game</button>
+      <button id="btn-together" class="btn big">Play together</button>
       <button id="btn-continue" class="btn" hidden>Continue</button>
+      <button id="btn-continue-together" class="btn" hidden>Continue together</button>
       <button id="btn-help" class="btn ghost">How to play</button>
       <button id="btn-ach" class="btn ghost">Achievements</button>
     </div>
@@ -83,6 +86,8 @@
     </section>
 
     <section id="page-col" aria-label="The front page">
+      <div id="table-bar" hidden></div>
+      <div id="morning" aria-live="polite"></div>
       <div id="placing" hidden><span>Placing: <b id="placing-what"></b> — tap a slot.</span><button id="placing-cancel" class="btn ghost small">Cancel</button></div>
       <article id="page" class="broadsheet">
         <div class="masthead">
@@ -106,16 +111,31 @@
       </div>
     </section>
 
-    <aside id="side" class="panel" aria-label="The opinion map">
-      <h2 class="panel-title">The opinion map</h2>
-      <svg id="map" role="img" aria-label="Reader groups on the two political axes"></svg>
-      <div class="map-key">
-        <span><i class="k-dot"></i>reader group (inked: reads us)</span>
-        <span><i class="k-owner"></i>owner's line</span>
-        <span><i class="k-gov"></i>government</span>
-        <span><i class="k-page"></i>today's page</span>
+    <aside id="side" class="panel" aria-label="Maps" data-view="opinion">
+      <div class="side-tabs" role="tablist">
+        <button role="tab" data-view="opinion" class="on">The opinion map</button>
+        <button role="tab" data-view="country">The map of Ardesca</button>
       </div>
-      <dl id="status"></dl>
+      <div class="view-opinion">
+        <svg id="map" role="img" aria-label="Reader groups on the two political axes"></svg>
+        <div class="map-key">
+          <span><i class="k-dot"></i>reader group (inked: reads us)</span>
+          <span><i class="k-owner"></i>owner's line</span>
+          <span><i class="k-gov"></i>government</span>
+          <span><i class="k-page"></i>today's page</span>
+        </div>
+        <dl id="status"></dl>
+      </div>
+      <div class="view-country">
+        <svg id="country" role="group" aria-label="The map of Ardesca: choose a region"></svg>
+        <div class="map-key country-key">
+          <span><i class="k-current"></i>seen today</span>
+          <span><i class="k-stale"></i>last seen days ago</span>
+          <span><i class="k-home"></i>home</span>
+          <span><i class="k-unrest">✸</i>unrest</span>
+        </div>
+        <p id="country-hint" class="panel-hint">Choose a region to see what you know of it, and send your reporter there.</p>
+      </div>
     </aside>
   </main>
 
@@ -123,6 +143,7 @@
     <button data-tab="wire">Wire <span id="tab-wire-n"></span></button>
     <button data-tab="page" class="on">Page</button>
     <button data-tab="map">Map</button>
+    <button data-tab="country">Ardesca</button>
   </nav>
 </div>
 
@@ -134,6 +155,79 @@
     <h3 class="picker-h">How do we tell it?</h3>
     <ul id="picker-list"></ul>
     <div class="picker-foot"><button class="btn ghost small" id="picker-remove">Take it off the page</button></div>
+  </div>
+</div>
+
+<!-- A region's page: what the paper knows of it, and the reporter -->
+<div id="region" class="overlay" hidden>
+  <div class="memo region-memo" role="dialog" aria-modal="true" aria-labelledby="region-title">
+    <button class="close" data-close aria-label="Close">×</button>
+    <div class="memo-head"><h2 id="region-title"></h2><span id="region-sub"></span></div>
+    <div id="region-body"></div>
+    <div class="memo-foot"><span id="region-note" class="hint"></span><button id="btn-send" class="btn big">Send the reporter here</button></div>
+  </div>
+</div>
+
+<!-- A source's offer -->
+<div id="leak" class="overlay" hidden>
+  <div class="memo leak-memo" role="dialog" aria-modal="true" aria-labelledby="leak-title">
+    <div class="memo-head"><h2 id="leak-title">A source</h2><span id="leak-sub"></span></div>
+    <div id="leak-body"></div>
+  </div>
+</div>
+
+<!-- The other papers' front pages, this morning -->
+<div id="papers" class="overlay" hidden>
+  <div class="papers-card" role="dialog" aria-modal="true" aria-labelledby="papers-title">
+    <button class="close" data-close aria-label="Close">×</button>
+    <h2 id="papers-title">The other papers</h2>
+    <p id="papers-sub" class="hint"></p>
+    <div id="papers-list"></div>
+  </div>
+</div>
+
+<!-- Playing together: the setup -->
+<div id="together" class="overlay" hidden>
+  <div class="memo together-memo" role="dialog" aria-modal="true" aria-labelledby="together-title">
+    <button class="close" data-close aria-label="Close">×</button>
+    <h2 id="together-title">Play together</h2>
+    <p class="hint">Rival papers in Ardesca, sold in the same streets, fighting for the same readers and moving the same elections. Each paper is a person's, or the computer's.</p>
+    <div id="together-papers"></div>
+    <div class="together-grid">
+      <label>Length <select id="t-days"><option value="10">10 days (one election)</option><option value="20">20 days (two)</option><option value="30" selected>30 days (three)</option></select></label>
+      <label>Winner <select id="t-scoring">
+        <option value="mix" selected>A mix of all three</option>
+        <option value="readers">Most readers</option>
+        <option value="cred">Most believed</option>
+        <option value="line">The country nearest the owner's line</option>
+      </select></label>
+      <label>Seed <input id="t-seed" type="text" maxlength="40" spellcheck="false"></label>
+      <label class="online-only">Pace online <select id="t-pace">
+        <option value="wait">No time limit</option><option value="limit-180">3 minutes a day</option>
+        <option value="limit-300" selected>5 minutes a day</option><option value="limit-600">10 minutes a day</option>
+      </select></label>
+    </div>
+    <p id="t-error" class="error" role="alert"></p>
+    <div class="title-actions">
+      <button id="t-local" class="btn big">Play on this device</button>
+      <button id="t-host" class="btn big">Open an online room</button>
+    </div>
+    <div class="join-row"><label>Have a room code? <input id="t-code" type="text" maxlength="8" spellcheck="false" autocapitalize="characters"></label><button id="t-join" class="btn">Join</button></div>
+  </div>
+</div>
+
+<!-- Playing online: the room before the game -->
+<div id="lobby" class="overlay" hidden>
+  <div class="memo lobby-memo" role="dialog" aria-modal="true" aria-labelledby="lobby-title"><div id="lobby-box"></div></div>
+</div>
+
+<!-- Playing on one device: pass it to the next editor -->
+<div id="curtain" class="overlay curtain" hidden>
+  <div class="curtain-card" role="dialog" aria-modal="true" aria-labelledby="curtain-title">
+    <p class="curtain-kicker" id="curtain-kicker"></p>
+    <h2 id="curtain-title" class="curtain-title"></h2>
+    <p id="curtain-text"></p>
+    <button id="curtain-go" class="btn big"></button>
   </div>
 </div>
 
@@ -150,6 +244,7 @@
     <div id="report-events"></div>
     <div class="memo-foot">
       <span id="report-wire"></span>
+      <button id="btn-rivals" class="btn ghost" hidden>The other papers</button>
       <button id="btn-next" class="btn big">Next edition</button>
     </div>
   </div>
@@ -170,6 +265,7 @@
       </div>
     </div>
     <p id="end-source" class="hint"></p>
+    <section id="end-ranking" hidden></section>
     <div class="title-actions">
       <button id="btn-again" class="btn big">Another month</button>
       <button id="btn-save" class="btn ghost">Download the save</button>
@@ -204,6 +300,20 @@
       <li><b>Choose the slant.</b> Tap a placed story to choose how it is told: straight, for or against the government, for the workers, for business, law and order, liberty... Each slant shows how far it bends the facts and where it sits on the map (dot), against the owner's line (diamond) and the government's (square).</li>
       <li><b>Print.</b> The morning after tells you what happened: copies sold, trust won or lost, the owner's mood, the ministry's.</li>
     </ol>
+    <h3>Your reporter and the map of Ardesca</h3>
+    <ul class="help-list">
+      <li><b>Each morning, send your reporter</b> to one of Ardesca's eight regions (the map of Ardesca, beside the page, or the <i>Ardesca</i> tab on a phone). The trip comes back at once with that region's story, on your wire, marked <i>Exclusive</i>.</li>
+      <li><b>An exclusive sells better</b>: everywhere your paper is read, and most of all in its own region. If a rival's reporter went to the same region that day, you share the story (<i>Shared</i>) and it sells less.</li>
+      <li><b>The region's page</b> shows what your reporter saw: who lives there and how they lean, their mood toward the government, unrest, what the town is following, and (playing together) the rival papers' sales there and what they led with. Regions you have not visited lately show your last numbers, greyed, with their age; your home region is always up to date.</li>
+      <li><b>Leaks.</b> Sometimes a source in the region offers more: documents nobody else has, for money or a favour owed (your conscience). Three in ten are false, and a false one, printed, is found out that night: it costs credibility.</li>
+    </ul>
+    <h3>Playing together</h3>
+    <ul class="help-list">
+      <li><b>Rival papers</b> in the same country: the Lantern (Port Selden), the Clarion (Kessick), the Courier (Lisle) and the Ledger (Fennick), each with its own owner and line, each sold in its own regions. Where two are sold, the readers who would take both are shared out; the elections are decided by everyone's pages together.</li>
+      <li><b>On one device</b> each editor lays out in turn behind a <i>Pass to</i> curtain; <b>online</b> everyone lays out at once, and the day ends when all are done or the clock runs out (an unfinished page goes out as it stands). Empty seats are the computer's.</li>
+      <li><b>Every morning</b> you see your own report, and the other papers' front pages as they were printed (their figures stay private).</li>
+      <li><b>The winner</b>, as chosen at the start: most readers (copies over the whole game), most believed (credibility, kept to the end), the country moved nearest your owner's line, or a mix of the three.</li>
+    </ul>
     <h3>What matters</h3>
     <ul class="help-list">
       <li><b>Circulation:</b> important stories on topics readers follow, in big slots. Dull, repetitive pages and missed big stories lose readers.</li>
