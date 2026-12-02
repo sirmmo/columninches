@@ -1,7 +1,12 @@
 # The relay as a Docker Swarm stack behind Traefik (tools/deploy-relay.sh deploys it).
-# It needs the external secret `openrouter_key` (the OpenRouter API key):
+# As it is, it runs WITHOUT a model key: it keeps the story store for games played online
+# (POST /store, GET /wire/<key>) and answers 503 to /wire, /local and /ending, so the game uses
+# the player's own OpenRouter key or the archive. To let it write the wire with the game's own key,
+# deploy deploy/stack.keyed.yml on top (RELAY_KEYED=1 sh tools/deploy-relay.sh), with the external
+# secret `openrouter_key`:
 #   printf %s 'sk-or-v1-...' | docker secret create openrouter_key -
-# Answers are cached in the `cache` volume, so a redeploy does not pay for them again.
+# Answers and stored wires live in the `cache` volume (/data/cache, /data/store), so a redeploy
+# keeps them.
 version: "3.8"
 
 services:
@@ -20,8 +25,12 @@ services:
       UPSTREAM_TIMEOUT_MS: "60000"
       CACHE_DIR: /data/cache
       CACHE_MAX: "500"
-    secrets:
-      - openrouter_key            # read from /run/secrets/openrouter_key
+      # The story store: a game day's wires, by the hash of their text (about 60 kB each).
+      STORE_DIR: /data/store
+      STORE_MAX: "2000"            # kept in memory as well
+      STORE_BODY: "393216"         # bytes a stored wire may take
+      STORE_PER_IP: "120"          # wires stored per IP per window (an online game stores one a day)
+      FETCH_PER_IP: "1200"         # wires fetched per IP per window
     volumes:
       - cache:/data
     networks:
@@ -40,10 +49,6 @@ services:
         - traefik.http.routers.columninches.entrypoints=websecure
         - traefik.http.routers.columninches.tls.certresolver=basic
         - traefik.http.services.columninches.loadbalancer.server.port=8080
-
-secrets:
-  openrouter_key:
-    external: true
 
 networks:
   traefik-public:

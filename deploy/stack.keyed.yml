@@ -1,0 +1,15 @@
+# On top of deploy/stack.yml: the relay with the game's own OpenRouter key, so it writes the wire
+# and endings for players without their own key (and still keeps the story store). It needs the
+# external secret `openrouter_key`:
+#   printf %s 'sk-or-v1-...' | docker secret create openrouter_key -
+#   RELAY_KEYED=1 sh tools/deploy-relay.sh
+version: "3.8"
+
+services:
+  relay:
+    secrets:
+      - openrouter_key            # read from /run/secrets/openrouter_key
+
+secrets:
+  openrouter_key:
+    external: true
